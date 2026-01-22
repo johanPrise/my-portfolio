@@ -1,5 +1,5 @@
 import React from 'react'
-import {WindowControls} from "#components/index.js";
+import {WindowControls, ProtectedImage} from "#components/index.js";
 import WindowWrapper from "#hoc/WindowWrapper.jsx";
 import useWindowStore from "#store/window.js";
 
@@ -18,7 +18,7 @@ const Image = () => {
 
             <div className={"bg-black flex-1 flex items-center justify-center p-4 overflow-auto min-w-[400px] min-h-[300px]"}>
                 {data?.imageUrl ? (
-                    <img
+                    <ProtectedImage
                         src={data.imageUrl}
                         alt={data.name || "Image"}
                         className={"max-w-full max-h-full object-contain"}
@@ -33,3 +33,4 @@ const Image = () => {
 
 const ImageWindow = WindowWrapper(Image, "imgfile");
 export default ImageWindow
+

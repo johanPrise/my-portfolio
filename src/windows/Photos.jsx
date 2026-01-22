@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { WindowControls } from "#components/index.js";
+import { WindowControls, ProtectedImage } from "#components/index.js";
 import { locations, photosLinks } from "#constants/index.js";
 import WindowWrapper from "#hoc/WindowWrapper.jsx";
 import useWindowStore from "#store/window.js";
@@ -106,7 +106,7 @@ const Photos = () => {
                                     onClick={() => handleImageClick(image)}
                                     className="cursor-pointer hover:opacity-80 transition-opacity"
                                 >
-                                    <img 
+                                    <ProtectedImage 
                                         src={image.url} 
                                         alt={image.name}
                                         loading="lazy"
@@ -129,7 +129,7 @@ const Photos = () => {
                                     onClick={() => handleImageClick(image)}
                                     className="cursor-pointer hover:opacity-80 transition-opacity"
                                 >
-                                    <img 
+                                    <ProtectedImage 
                                         src={image.url} 
                                         alt={image.name}
                                         className="w-full h-16 object-cover rounded"
