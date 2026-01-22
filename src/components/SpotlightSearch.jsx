@@ -15,9 +15,11 @@ function flattenLocations() {
         results.push({
           id: item.id,
           name: item.name,
+          nameKey: item.nameKey, // Added nameKey
           type: item.kind || parent?.type || '',
           icon: item.icon,
           parent: parent?.name || null,
+          parentKey: parent?.nameKey || null, // Added parentKey
           fileType: item.fileType,
           imageUrl: item.imageUrl,
           href: item.href,
@@ -89,9 +91,14 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
             desc = item.description;
         }
 
+        // Resolve name
+        const name = item.nameKey ? t(item.nameKey) : item.name;
+        // Resolve parent name
+        const parentName = item.parentKey ? t(item.parentKey) : item.parent;
+
         return (
-            item.name.toLowerCase().includes(q) ||
-            (item.parent && item.parent.toLowerCase().includes(q)) ||
+            name.toLowerCase().includes(q) ||
+            (parentName && parentName.toLowerCase().includes(q)) ||
             (desc.join(' ').toLowerCase().includes(q))
         );
       }).slice(0, 8)
@@ -168,8 +175,8 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
               >
                 <img src={item.icon} alt="icon" className="w-7 h-7 rounded-lg shadow group-hover:scale-110 group-hover:rotate-3 transition-transform" />
                 <div>
-                  <div className="font-semibold text-base text-gray-900 dark:text-white drop-shadow-sm">{item.name}</div>
-                  {item.parent && <div className="text-xs text-gray-500 dark:text-gray-400">{item.parent}</div>}
+                  <div className="font-semibold text-base text-gray-900 dark:text-white drop-shadow-sm">{item.nameKey ? t(item.nameKey) : item.name}</div>
+                  {item.parent && <div className="text-xs text-gray-500 dark:text-gray-400">{item.parentKey ? t(item.parentKey) : item.parent}</div>}
                 </div>
               </li>
             ))}
