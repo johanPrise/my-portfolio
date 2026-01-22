@@ -349,15 +349,6 @@ const ABOUT_LOCATION = {
             imageUrl: "/images/yorick-2.png",
         },
         {
-            id: "2.3",
-            name: "me2u.png",
-            icon: "/images/image.png",
-            kind: "file",
-            fileType: "img",
-            position: "top-52 left-80",
-            imageUrl: "/images/yorick-3.png",
-        },
-        {
             id: "2.4",
             name: "about-me.txt",
             icon: "/images/txt.png",
