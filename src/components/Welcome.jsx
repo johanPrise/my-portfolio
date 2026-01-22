@@ -1,6 +1,7 @@
 import React, {useRef} from 'react'
 import {useGSAP} from "@gsap/react";
 import gsap from "gsap";
+import { useTranslation } from 'react-i18next';
 
 const FONT_WEIGHTS = {
     subtitle: {min:100, max: 400, default:100},
@@ -59,6 +60,7 @@ const setupTextHover = (container, type) => {
 const Welcome = () => {
     const titleRef = useRef(null);
     const subtitleRef = useRef(null);
+    const { t, i18n } = useTranslation();
 
     useGSAP(() => {
         const titleCleanup = setupTextHover(titleRef.current, "title");
@@ -68,10 +70,10 @@ const Welcome = () => {
             titleCleanup();
             subtitleCleanup();
         }
-    })
+    }, [i18n.language])
     return (
         <section id={'welcome'}>
-            <p ref={subtitleRef}>{renderText("Hey, I'm Johan Priso! Welcome to my", "text-3xl font-georama", 100,)}</p>
+            <p ref={subtitleRef}>{renderText(t('welcome'), "text-3xl font-georama", 100,)}</p>
             <h1 ref={titleRef} className={"mt-7"}>{renderText("Portfolio", "text-9xl italic font-georama")}</h1>
 
             <div className={"small-screen"}>

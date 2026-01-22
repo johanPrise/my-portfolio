@@ -38,37 +38,43 @@ const navIcons = [
 const dockApps = [
     {
         id: "finder",
-        name: "Portfolio", // was "Finder"
+        name: "Portfolio", 
+        nameKey: "dock.portfolio",
         icon: "finder.png",
         canOpen: true,
     },
     {
         id: "safari",
-        name: "Veille Tech", // was "Safari"
+        name: "Veille Tech", 
+        nameKey: "dock.veille",
         icon: "safari.png",
         canOpen: true,
     },
     {
         id: "photos",
-        name: "Gallery", // was "Photos"
+        name: "Gallery", 
+        nameKey: "dock.gallery",
         icon: "photos.png",
         canOpen: true,
     },
     {
         id: "contact",
-        name: "Contact", // or "Get in touch"
+        name: "Contact", 
+        nameKey: "dock.contact",
         icon: "contact.png",
         canOpen: true,
     },
     {
         id: "terminal",
-        name: "Skills", // was "Terminal"
+        name: "Skills", 
+        nameKey: "dock.skills",
         icon: "terminal.png",
         canOpen: true,
     },
     {
         id: "trash",
-        name: "Fun Zone", // Easter Egg!
+        name: "Fun Zone", 
+        nameKey: "dock.funzone",
         icon: "trash.png",
         canOpen: true,
     },
@@ -193,6 +199,7 @@ const WORK_LOCATION = {
     id: 1,
     type: "work",
     name: "Work",
+    nameKey: "dock.work",
     icon: "/icons/work.svg",
     kind: "folder",
     children: [
@@ -212,12 +219,7 @@ const WORK_LOCATION = {
                     kind: "file",
                     fileType: "txt",
                     position: "top-5 left-10",
-                    description: [
-                        "Scory-Bot est un bot Telegram conçu pour la gestion collaborative de scores et classements d'équipes.",
-                        "Il permet aux utilisateurs de créer des compétitions, suivre les scores en temps réel et gérer des classements de manière interactive.",
-                        "Le bot offre une interface conversationnelle intuitive pour faciliter la gestion d'événements sportifs ou de jeux entre amis.",
-                        "Développé avec Node.js et l'API Telegram Bot, ce projet est actuellement en cours de développement.",
-                    ],
+                    descriptionKey: "data.projects.scorybot.description",
                 },
                 {
                     id: "1.1.2",
@@ -256,12 +258,7 @@ const WORK_LOCATION = {
                     kind: "file",
                     fileType: "txt",
                     position: "top-5 right-10",
-                    description: [
-                        "App-Venture est une plateforme full-stack innovante dédiée au partage d'idées de startups.",
-                        "Les utilisateurs peuvent soumettre leurs concepts entrepreneuriaux, recevoir des feedbacks de la communauté et collaborer sur des projets prometteurs.",
-                        "La plateforme offre un espace sécurisé pour l'échange d'idées avec des fonctionnalités de vote, commentaires et mise en relation.",
-                        "Développé avec la stack MERN (MongoDB, Express, React, Node.js) pour une expérience utilisateur fluide et réactive.",
-                    ],
+                    descriptionKey: "data.projects.appventure.description",
                 },
                 {
                     id: "1.2.2",
@@ -300,12 +297,7 @@ const WORK_LOCATION = {
                     kind: "file",
                     fileType: "txt",
                     position: "top-5 left-10",
-                    description: [
-                        "Blog Full-Stack développé lors de mon stage chez IWOMI Technologies avec un CMS personnalisé.",
-                        "Le projet intègre un chatbot IA pour améliorer l'interaction avec les visiteurs et répondre à leurs questions.",
-                        "Interface d'administration complète pour la gestion des articles, catégories et commentaires.",
-                        "Construit avec la stack MERN (MongoDB, Express, React, Node.js) avec authentification JWT et API RESTful.",
-                    ],
+                    descriptionKey: "data.projects.blogmern.description",
                 },
                 {
                     id: "1.3.2",
@@ -334,6 +326,7 @@ const ABOUT_LOCATION = {
     id: 2,
     type: "about",
     name: "About me",
+    nameKey: "dock.about",
     icon: "/icons/info.svg",
     kind: "folder",
     children: [
@@ -371,14 +364,9 @@ const ABOUT_LOCATION = {
             kind: "file",
             fileType: "txt",
             position: "top-60 left-5",
-            subtitle: "Développeur Full Stack | JavaScript | UX | API",
+            subtitleKey: "data.about.subtitle",
             image: "/images/johan.jpg",
-            description: [
-                "Salut ! Je suis Johan 👋, développeur web Full Stack passionné par la stack MERN.",
-                "Je conçois des interfaces réactives côté frontend et des API RESTful robustes côté backend avec des bases NoSQL.",
-                "Actuellement en 3ᵉ année de bachelor à l'ESGI, j'explore l'innovation avec JavaScript, Angular, WordPress et l'IA.",
-                "Je recherche un stage alterné de six mois en développement Full-Stack ou Frontend pour mettre mes compétences en pratique ! 🚀",
-            ],
+            descriptionKey: "data.about.description",
         },
     ],
 };
@@ -387,6 +375,7 @@ const RESUME_LOCATION = {
     id: 3,
     type: "resume",
     name: "Resume",
+    nameKey: "dock.resume",
     icon: "/icons/file.svg",
     kind: "folder",
     children: [
@@ -406,6 +395,7 @@ const TRASH_LOCATION = {
     id: 4,
     type: "trash",
     name: "Trash",
+    nameKey: "dock.funzone",
     icon: "/icons/trash.svg",
     kind: "folder",
     children: [

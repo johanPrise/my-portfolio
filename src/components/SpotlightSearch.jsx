@@ -3,6 +3,7 @@ import { Search } from 'lucide-react';
 import clsx from 'clsx';
 import { locations } from '#constants/index.js';
 import gsap from 'gsap';
+import { useTranslation } from 'react-i18next';
 
 // Récupère tous les éléments "recherchables" (projets, about, etc.)
 function flattenLocations() {
@@ -21,6 +22,7 @@ function flattenLocations() {
           imageUrl: item.imageUrl,
           href: item.href,
           description: item.description,
+          descriptionKey: item.descriptionKey,
         });
       }
       if (item.children) walk(item.children, item);
@@ -40,6 +42,7 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
   const inputRef = useRef();
   const boxRef = useRef();
   const listRef = useRef();
+  const { t } = useTranslation();
 
   // Animation d'ouverture/fermeture
   useEffect(() => {
@@ -75,13 +78,25 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
     }
     const q = query.toLowerCase();
     setResults(
-      allItems.filter(item =>
-        item.name.toLowerCase().includes(q) ||
-        (item.parent && item.parent.toLowerCase().includes(q)) ||
-        (item.description && item.description.join(' ').toLowerCase().includes(q))
-      ).slice(0, 8)
+      allItems.filter(item => {
+        // Resolve description from key or direct value
+        let desc = [];
+        if (item.descriptionKey) {
+            const translated = t(item.descriptionKey, { returnObjects: true });
+            if (Array.isArray(translated)) desc = translated;
+            else if (typeof translated === 'string') desc = [translated];
+        } else if (item.description) {
+            desc = item.description;
+        }
+
+        return (
+            item.name.toLowerCase().includes(q) ||
+            (item.parent && item.parent.toLowerCase().includes(q)) ||
+            (desc.join(' ').toLowerCase().includes(q))
+        );
+      }).slice(0, 8)
     );
-  }, [query]);
+  }, [query, t]);
 
   // Ouvre Spotlight avec Cmd+K
   useEffect(() => {
@@ -130,7 +145,7 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
             <input
               ref={inputRef}
               className="flex-1 outline-none text-lg bg-transparent placeholder-gray-400 focus:placeholder-transparent focus:ring-2 focus:ring-blue-400/60 rounded transition-all"
-              placeholder="Recherche rapide (Cmd+K)"
+              placeholder={t('search.placeholder')}
               value={query}
               onChange={e => setQuery(e.target.value)}
               onKeyDown={e => {
@@ -142,7 +157,7 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
           </div>
           <ul ref={listRef} className="max-h-72 overflow-y-auto divide-y divide-white/10 dark:divide-neutral-700/40">
             {results.length === 0 && query && (
-              <li className="text-gray-400 py-3 text-center">Aucun résultat</li>
+              <li className="text-gray-400 py-3 text-center">{t('search.noResults')}</li>
             )}
             {results.map(item => (
               <li

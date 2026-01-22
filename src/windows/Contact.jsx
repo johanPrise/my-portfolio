@@ -2,13 +2,15 @@ import React from 'react'
 import {WindowControls} from "#components/index.js";
 import {socials} from "#constants/index.js";
 import WindowWrapper from "#hoc/WindowWrapper.jsx";
+import { useTranslation } from 'react-i18next';
 
 const Contact = () => {
+    const { t } = useTranslation();
     return (
         <>
             <div id={"window-header"}>
                 <WindowControls target={"contact"}/>
-                <h2>Contact Me</h2>
+                <h2>{t('contact.title')}</h2>
             </div>
 
             <div className={"p-5 space-y-5"}>

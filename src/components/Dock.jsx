@@ -4,10 +4,12 @@ import {Tooltip} from "react-tooltip";
 import {dockApps} from "#constants/index.js";
 import {useGSAP} from "@gsap/react";
 import useWindowStore from "#store/window";
+import { useTranslation } from 'react-i18next';
 
 const Dock = () => {
     const {openWindow, closeWindow, windows} = useWindowStore();
     const dockRef = useRef(null);
+    const { t } = useTranslation();
 
     useGSAP(() => {
         const dock = dockRef.current;
@@ -63,27 +65,28 @@ const Dock = () => {
     return (
         <section id={"dock"}>
             <div ref={dockRef} className={"dock-container"}>
-                {dockApps.map(({id, name, icon, canOpen}) =>(
-
-                    <div key={id} className={"relative flex justify-center"}>
-                        <button type={"button"}
-                        className={"dock-icon"}
-                        aria-label={name}
-                        data-tooltip-id={"dock-tooltip"}
-                        data-tooltip-content={name}
-                        data-tooltip-delay-show={150}
-                        disabled={!canOpen}
-                        onClick={() => toggleApp({id, canOpen})}>
-                            <img
-                                src={`/images/${icon}`}
-                                alt={name}
-                                loading={"lazy"}
-                                className={canOpen ? "" : "opacity-60"}
-                            />
-                        </button>
-                    </div>
-
-                ))}
+                {dockApps.map(({id, name, nameKey, icon, canOpen}) => {
+                    const translatedName = nameKey ? t(nameKey) : name;
+                    return (
+                        <div key={id} className={"relative flex justify-center"}>
+                            <button type={"button"}
+                            className={"dock-icon"}
+                            aria-label={translatedName}
+                            data-tooltip-id={"dock-tooltip"}
+                            data-tooltip-content={translatedName}
+                            data-tooltip-delay-show={150}
+                            disabled={!canOpen}
+                            onClick={() => toggleApp({id, canOpen})}>
+                                <img
+                                    src={`/images/${icon}`}
+                                    alt={translatedName}
+                                    loading={"lazy"}
+                                    className={canOpen ? "" : "opacity-60"}
+                                />
+                            </button>
+                        </div>
+                    );
+                })}
 
                 <Tooltip id={"dock-tooltip"} place={"top"} className={"tooltip"} />
             </div>

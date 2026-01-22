@@ -3,8 +3,10 @@ import WindowWrapper from "#hoc/WindowWrapper.jsx";
 import {WindowControls} from "#components/index.js";
 import {ChevronLeft, ChevronRight, PanelLeft, ShieldHalf, Share, Plus, Search, Copy, ExternalLink, BookOpen, Code, Sparkles} from "lucide-react"
 import {blogPosts} from "#constants/index.js";
+import { useTranslation } from 'react-i18next';
 
 const Safari = () => {
+    const { t } = useTranslation();
     return (
         <>
             <div id={"window-header"}>
@@ -36,9 +38,9 @@ const Safari = () => {
                 <div className="bento-header">
                     <div className="flex items-center gap-2">
                         <Sparkles className="w-5 h-5 text-purple-500" />
-                        <h2>Ma Veille Tech</h2>
+                        <h2>{t('safari.title')}</h2>
                     </div>
-                    <p>Ressources que je recommande</p>
+                    <p>{t('safari.subtitle')}</p>
                 </div>
 
                 {/* Bento Grid */}

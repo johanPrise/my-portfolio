@@ -1,0 +1,89 @@
+{
+  "search": {
+     "placeholder": "Recherche rapide (Cmd+K)",
+    "tooltip": "Recherche rapide : cliquez ici<br/>ou tapez <b>{{shortcut}}</b>",
+    "esc": "esc",
+    "noResults": "Aucun résultat"
+  },
+  "navbar": {
+    "title": "Portfolio de Johan",
+    "projects": "Projets",
+    "contact": "Contact",
+    "resume": "CV",
+    "language": {
+      "tooltip": "Passer en Anglais"
+    }
+  },
+  "finder": {
+    "favorites": "Favoris",
+    "work": "Travail"
+  },
+  "safari": {
+    "title": "Ma Veille Tech",
+    "subtitle": "Ressources que je recommande"
+  },
+  "contact": {
+    "title": "Me Contacter"
+  },
+  "terminal": {
+    "title": "Stack Technique",
+    "category": "Catégorie",
+    "technologies": "Technologies"
+  },
+  "photos": {
+    "title": "Catégories",
+    "noImage": "Aucune image dans cette catégorie"
+  },
+  "trash": {
+    "welcome": "Bienvenue dans ma zone secrète de dev"
+  },
+  "data": {
+    "about": {
+      "subtitle": "Développeur Full Stack | JavaScript | UX | API",
+      "description": [
+        "Salut ! Je suis Johan 👋, développeur web Full Stack passionné par la stack MERN.",
+        "Je conçois des interfaces réactives côté frontend et des API RESTful robustes côté backend avec des bases NoSQL.",
+        "Actuellement en 3ᵉ année de bachelor à l'ESGI, j'explore l'innovation avec JavaScript, Angular, WordPress et l'IA.",
+        "Je recherche un stage alterné de six mois en développement Full-Stack ou Frontend pour mettre mes compétences en pratique ! 🚀"
+      ]
+    },
+    "projects": {
+      "scorybot": {
+        "description": [
+          "Scory-Bot est un bot Telegram conçu pour la gestion collaborative de scores et classements d'équipes.",
+          "Il permet aux utilisateurs de créer des compétitions, suivre les scores en temps réel et gérer des classements de manière interactive.",
+          "Le bot offre une interface conversationnelle intuitive pour faciliter la gestion d'événements sportifs ou de jeux entre amis.",
+          "Développé avec Node.js et l'API Telegram Bot, ce projet est actuellement en cours de développement."
+        ]
+      },
+      "appventure": {
+        "description": [
+          "App-Venture est une plateforme full-stack innovante dédiée au partage d'idées de startups.",
+          "Les utilisateurs peuvent soumettre leurs concepts entrepreneuriaux, recevoir des feedbacks de la communauté et collaborer sur des projets prometteurs.",
+          "La plateforme offre un espace sécurisé pour l'échange d'idées avec des fonctionnalités de vote, commentaires et mise en relation.",
+          "Développé avec la stack MERN (MongoDB, Express, React, Node.js) pour une expérience utilisateur fluide et réactive."
+        ]
+      },
+      "blogmern": {
+        "description": [
+          "Blog Full-Stack développé lors de mon stage chez IWOMI Technologies avec un CMS personnalisé.",
+          "Le projet intègre un chatbot IA pour améliorer l'interaction avec les visiteurs et répondre à leurs questions.",
+          "Interface d'administration complète pour la gestion des articles, catégories et commentaires.",
+          "Construit avec la stack MERN (MongoDB, Express, React, Node.js) avec authentification JWT et API RESTful."
+        ]
+      }
+    }
+  },
+  "welcome": "Hé, je suis Johan Priso ! Bienvenue sur mon",
+  "dock": {
+    "portfolio": "Portfolio",
+    "veille": "Veille Tech",
+    "gallery": "Galerie",
+    "contact": "Me Contacter",
+    "skills": "Compétences",
+    "funzone": "Zone Fun",
+    "resume": "CV",
+    "work": "Projets",
+    "about": "À Propos"
+  }
+}

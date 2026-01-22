@@ -3,13 +3,15 @@ import WindowWrapper from "#hoc/WindowWrapper.jsx";
 import {techStack} from "#constants/index.js";
 import {Check, Flag} from "lucide-react";
 import { WindowControls} from "#components/index.js";
+import { useTranslation } from 'react-i18next';
 
 const Terminal = () => {
+    const { t } = useTranslation();
     return (
         <>
         <div id={"window-header"}>
             <WindowControls target="terminal"/>
-            <h2>Tech Stack</h2>
+            <h2>{t('terminal.title')}</h2>
         </div>
         <div className={"techstack"}>
             <p>
@@ -18,8 +20,8 @@ const Terminal = () => {
             </p>
 
             <div className={"label"}>
-                <p className={"w-32"}>Category</p>
-                <p>Technologies</p>
+                <p className={"w-32"}>{t('terminal.category')}</p>
+                <p>{t('terminal.technologies')}</p>
             </div>
             <ul className={"content"}>
                 {techStack.map(({category, items}) => (

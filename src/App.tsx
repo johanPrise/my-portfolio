@@ -1,16 +1,16 @@
 import './App.css'
 import {Dock, Home, Navbar, Welcome} from '#components'
 import {Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos, Trash} from '#windows'
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import SpotlightSearch from "#components/SpotlightSearch.jsx";
 import useWindowStore from "#store/window.js";
 
 function App() {
-  const spotlightRef = useRef();
+  const spotlightRef = useRef<any>(null);
   const { openWindow } = useWindowStore();
 
   // Ouvre la bonne fenêtre selon le type d'item
-  const handleSpotlightSelect = (item) => {
+  const handleSpotlightSelect = (item: any) => {
     if (!item) return;
     if (item.fileType === 'img') {
       openWindow('imgfile', item);
@@ -43,6 +43,7 @@ function App() {
 
   return (
         <main>
+            {/* @ts-ignore */}
             <SpotlightSearch ref={spotlightRef} onSelect={handleSpotlightSelect} />
             <Navbar onSearchClick={() => spotlightRef.current?.open()} />
             <Welcome />

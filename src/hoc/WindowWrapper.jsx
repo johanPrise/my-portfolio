@@ -2,7 +2,7 @@ import React, {useRef} from 'react'
 import useWindowStore from "#store/window.js";
 import {useGSAP} from "@gsap/react";
 import { gsap } from "gsap";
-import { Draggable } from "gsap/Draggable";
+import { Draggable } from "gsap/all";
 
 // Enregistrer le plugin Draggable
 gsap.registerPlugin(Draggable);

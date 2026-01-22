@@ -2,7 +2,7 @@ import React from 'react'
 import clsx from "clsx";
 import {useGSAP} from "@gsap/react";
 import {locations} from "#constants/index.js";
-import { Draggable } from "gsap/Draggable";
+import { Draggable } from "gsap/all";
 import useWindowStore from "#store/window.js";
 import useLocationStore from "#store/location.js";
 

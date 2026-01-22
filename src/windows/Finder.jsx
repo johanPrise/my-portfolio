@@ -1,16 +1,18 @@
 import React from 'react'
-import WindowWrapper from "#hoc/WindowWrapper.jsx";
 import {WindowControls} from "#components/index.js";
+import WindowWrapper from "#hoc/WindowWrapper.jsx";
 import {Search} from "lucide-react";
 import {locations} from "#constants/index.js";
 import {useGSAP} from "@gsap/react";
 import useLocationStore from "#store/location.js";
 import clsx from "clsx";
 import useWindowStore from "#store/window.js";
+import { useTranslation } from 'react-i18next';
 
 const Finder = () => {
     const {openWindow} = useWindowStore()
     const {activeLocation, setActiveLocation} = useLocationStore();
+    const { t } = useTranslation();
 
     const openItem = (item) => {
         if(item.fileType === "pdf") return openWindow("resume");
@@ -23,7 +25,7 @@ const Finder = () => {
     const renderList = (name, items) => (
 
         <div>
-            <h3>{name}</h3>
+            <h3>{t(`finder.${name.toLowerCase()}`, { defaultValue: name })}</h3>
 
             <ul>
 
@@ -39,7 +41,7 @@ const Finder = () => {
                 )}
             >
                 <img src={item.icon} className={"w-4"} alt={item.name} />
-                <p className={"text-sm font-medium truncate"}>{item.name}</p>
+                <p className={"text-sm font-medium truncate"}>{item.nameKey ? t(item.nameKey) : item.name}</p>
             </li>
 
     ))}

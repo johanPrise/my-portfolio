@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { WindowControls } from "#components/index.js";
 import WindowWrapper from "#hoc/WindowWrapper.jsx";
 import { Trash2, RefreshCw, Coffee, Bug, Code, Zap, Heart } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 const funContent = [
     {
@@ -55,6 +56,7 @@ const funContent = [
 ];
 
 const Trash = () => {
+    const { t } = useTranslation();
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isSpinning, setIsSpinning] = useState(false);
 
@@ -84,7 +86,7 @@ const Trash = () => {
                     <Trash2 className="w-8 h-8 text-purple-500" />
                     <div>
                         <h3>Easter Egg trouvé ! 🥚</h3>
-                        <p>Bienvenue dans ma zone secrète de dev</p>
+                        <p>{t('trash.welcome')}</p>
                     </div>
                 </div>
 

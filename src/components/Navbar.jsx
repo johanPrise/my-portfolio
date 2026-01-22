@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {navIcons, navLinks} from "#constants/index.js";
 import useWindowStore from "#store/window.js";
 import dayjs from "dayjs";
+import { useTranslation, Trans } from 'react-i18next';
 
 const getShortcut = () => {
     if (navigator.platform.includes('Mac')) return 'Cmd + K';
@@ -12,6 +13,8 @@ const Navbar = ({ onSearchClick }) => {
     const {openWindow} = useWindowStore();
     const [currentTime, setCurrentTime] = useState(dayjs());
     const [showTip, setShowTip] = useState(false);
+    const [hoveredIcon, setHoveredIcon] = useState(null);
+    const { t, i18n } = useTranslation();
 
     useEffect(() => {
         // Met à jour l'heure chaque seconde
@@ -28,17 +31,22 @@ const Navbar = ({ onSearchClick }) => {
         if (showTip) return () => clearTimeout(timer);
     }, [showTip]);
 
+    const handleLanguageSwitch = () => {
+        const newLang = i18n.language === 'fr' ? 'en' : 'fr';
+        i18n.changeLanguage(newLang);
+    };
+
     return (
         <nav>
             <div>
                 <img src={"/images/logo.svg"} alt="logo" />
-                <p className={"font-bold"}>Johan's Portfolio</p>
+                <p className={"font-bold"}>{t('navbar.title')}</p>
 
                 <ul>
                     {
                         navLinks.map(({id, name, href, type}) => (
                           <li key={id} onClick={() => openWindow(type)}>
-                              <a href={href}>{name}</a>
+                              <a href={href}>{t(`navbar.${name.toLowerCase()}`, { defaultValue: name })}</a>
                           </li>
                         ))
                     }
@@ -53,14 +61,27 @@ const Navbar = ({ onSearchClick }) => {
                                 src={img}
                                 className={"icon-hover"}
                                 alt={`icon-${id}`}
-                                onClick={id === 2 ? () => { onSearchClick(); setShowTip(false); } : undefined}
-                                style={id === 2 ? { cursor: 'pointer' } : {}}
-                                onMouseEnter={id === 2 ? () => setShowTip(true) : undefined}
-                                onMouseLeave={id === 2 ? () => setShowTip(false) : undefined}
+                                onClick={
+                                    id === 2 ? () => { onSearchClick(); setShowTip(false); } :
+                                    id === 4 ? handleLanguageSwitch :
+                                    undefined
+                                }
+                                style={id === 2 || id === 4 ? { cursor: 'pointer' } : {}}
+                                onMouseEnter={id === 2 || id === 4 ? () => { setHoveredIcon(id); setShowTip(true); } : undefined}
+                                onMouseLeave={id === 2 || id === 4 ? () => { setHoveredIcon(null); setShowTip(false); } : undefined}
                             />
-                            {id === 2 && showTip && (
-                                <div style={{position:'absolute', top:'2.5rem', left:'50%', transform:'translateX(-50%)', zIndex:1000}} className="bg-black text-white text-xs rounded px-3 py-2 shadow-xl animate-fade-in">
-                                    Recherche rapide : cliquez ici<br/>ou tapez <b>{getShortcut()}</b>
+                            {id === 2 && showTip && hoveredIcon === 2 && (
+                                <div style={{position:'absolute', top:'2.5rem', left:'50%', transform:'translateX(-50%)', zIndex:1000}} className="bg-black text-white text-xs rounded px-3 py-2 shadow-xl animate-fade-in w-max">
+                                    <Trans
+                                        i18nKey="search.tooltip"
+                                        values={{ shortcut: getShortcut() }}
+                                        components={{ b: <b />, br: <br /> }}
+                                    />
+                                </div>
+                            )}
+                             {id === 4 && showTip && hoveredIcon === 4 && (
+                                <div style={{position:'absolute', top:'2.5rem', left:'50%', transform:'translateX(-50%)', zIndex:1000}} className="bg-black text-white text-xs rounded px-3 py-2 shadow-xl animate-fade-in w-max">
+                                    {t('navbar.language.tooltip')}
                                 </div>
                             )}
                         </li>

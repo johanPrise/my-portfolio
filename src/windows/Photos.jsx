@@ -3,6 +3,7 @@ import { WindowControls } from "#components/index.js";
 import { locations, photosLinks } from "#constants/index.js";
 import WindowWrapper from "#hoc/WindowWrapper.jsx";
 import useWindowStore from "#store/window.js";
+import { useTranslation } from 'react-i18next';
 
 // Fonction pour collecter toutes les images des locations
 const collectAllImages = () => {
@@ -45,6 +46,7 @@ const Photos = () => {
     const { openWindow } = useWindowStore();
     const allImages = useMemo(() => collectAllImages(), []);
     const [activeCategory, setActiveCategory] = useState('all');
+    const { t } = useTranslation();
 
     // Catégories dynamiques basées sur les images collectées
     const categories = useMemo(() => {
@@ -76,7 +78,7 @@ const Photos = () => {
             <div className={"flex h-80"}>
                 {/* Sidebar */}
                 <div className={"sidebar"}>
-                    <h2>Catégories</h2>
+                    <h2>{t('photos.title')}</h2>
                     <ul>
                         {categories.map((cat) => (
                             <li 
@@ -114,7 +116,7 @@ const Photos = () => {
                         </ul>
                     ) : (
                         <div className="flex items-center justify-center h-full text-gray-400">
-                            <p>Aucune image dans cette catégorie</p>
+                            <p>{t('photos.noImage')}</p>
                         </div>
                     )}
                     
