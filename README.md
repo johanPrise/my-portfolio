@@ -1,73 +1,69 @@
-# React + TypeScript + Vite
+# Portfolio - Johan Priso
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to my interactive portfolio, designed to mimic a macOS desktop experience directly in the browser.
 
-Currently, two official plugins are available:
+![Portfolio Preview](./public/images/johan.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Technologies
 
-## React Compiler
+This project is built with a modern stack focusing on performance and interactivity:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+*   **Framework**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
+*   **Language**: JavaScript / TypeScript
+*   **Styling**: [Tailwind CSS](https://tailwindcss.com/) + Custom CSS
+*   **Animations**: [GSAP](https://gsap.com/) (GreenSock Animation Platform)
+*   **Icons**: [Lucide React](https://lucide.dev/)
+*   **Internationalization**: [i18next](https://www.i18next.com/)
 
-## Expanding the ESLint configuration
+## ✨ Key Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+*   **MacOS-like Interface**:
+    *   **Dock**: Animated dock with magnifying effect on hover.
+    *   **Spotlight Search**: Quick search (`Cmd+K` / `Ctrl+K`) to navigate projects and apps.
+    *   **Window Management**: Draggable, minimizing, and maximizing windows.
+*   **Interactive Apps**:
+    *   **Finder**: Navigate through project files and personal info.
+    *   **Safari**: "Tech Watch" with curated resources.
+    *   **Terminal**: Displaying tech stack with a CLI feel.
+    *   **Photos**: Gallery with categorization.
+    *   **Trash**: A "Fun Zone" with jokes and facts.
+*   **Internationalization (i18n)**:
+    *   Full English/French translation support.
+    *   Language toggle in the top navigation bar.
+    *   Dynamic content translation (titles, descriptions, search data, dock tooltips).
+    *   Persistent language preference detection.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🌍 Internationalization (i18n) setup
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Usage of `i18next` allows seamless switching between English (`en`) and French (`fr`).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+-   **Locales**: Translation files are located in `src/locales/`.
+-   **Dynamic Data**: Project descriptions and other data-driven texts use Translation Keys (`nameKey`, `descriptionKey`) in `src/constants/index.js` to support switching.
+-   **Animation**: The `Welcome` component includes GSAP animations that reactively replay when the language changes.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠️ Installation & Setup
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1.  **Clone the repository**
+    ```bash
+    git clone https://github.com/johanPrise/my-portfolio.git
+    cd my-portfolio
+    ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+2.  **Install dependencies**
+    ```bash
+    npm install
+    ```
+
+3.  **Run locally**
+    ```bash
+    npm run dev
+    ```
+
+4.  **Build for production**
+    ```bash
+    npm run build
+    ```
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
