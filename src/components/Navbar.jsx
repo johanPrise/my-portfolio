@@ -57,19 +57,20 @@ const Navbar = ({ onSearchClick }) => {
                 <ul>
                     {navIcons.map(({id, img}) => (
                         <li key={id} style={{position: 'relative'}}>
-                            <img
-                                src={img}
-                                className={"icon-hover"}
-                                alt={`icon-${id}`}
-                                onClick={
-                                    id === 2 ? () => { onSearchClick(); setShowTip(false); } :
-                                    id === 4 ? handleLanguageSwitch :
-                                    undefined
-                                }
-                                style={id === 2 || id === 4 ? { cursor: 'pointer' } : {}}
-                                onMouseEnter={id === 2 || id === 4 ? () => { setHoveredIcon(id); setShowTip(true); } : undefined}
-                                onMouseLeave={id === 2 || id === 4 ? () => { setHoveredIcon(null); setShowTip(false); } : undefined}
-                            />
+                            {id === 2 || id === 4 ? (
+                                <button
+                                    type="button"
+                                    onClick={id === 2 ? () => { onSearchClick(); setShowTip(false); } : handleLanguageSwitch}
+                                    onMouseEnter={() => { setHoveredIcon(id); setShowTip(true); }}
+                                    onMouseLeave={() => { setHoveredIcon(null); setShowTip(false); }}
+                                    className="bg-transparent border-none p-0 cursor-pointer"
+                                    aria-label={id === 2 ? t('search.ariaLabel', 'Search') : t('navbar.language.ariaLabel', 'Switch language')}
+                                >
+                                    <img src={img} className="icon-hover" alt={`icon-${id}`} />
+                                </button>
+                            ) : (
+                                <img src={img} className="icon-hover" alt={`icon-${id}`} />
+                            )}
                             {id === 2 && showTip && hoveredIcon === 2 && (
                                 <div style={{position:'absolute', top:'2.5rem', left:'50%', transform:'translateX(-50%)', zIndex:1000}} className="bg-black text-white text-xs rounded px-3 py-2 shadow-xl animate-fade-in w-max">
                                     <Trans

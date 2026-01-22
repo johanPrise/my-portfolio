@@ -133,11 +133,11 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
   return (
     <>
       {/* Overlay */}
-      {open && <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 transition-opacity" onClick={() => setOpen(false)} />}
+      {open && <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[9999] transition-opacity" onClick={() => setOpen(false)} />}
       {/* Spotlight */}
       <div
         className={clsx(
-          'fixed left-1/2 top-32 z-50 w-full max-w-xl -translate-x-1/2',
+          'fixed left-1/2 top-32 z-[9999] w-full max-w-xl -translate-x-1/2',
           open ? '' : 'pointer-events-none opacity-0',
         )}
         style={{ transition: 'opacity 0.2s' }}
