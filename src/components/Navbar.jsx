@@ -3,14 +3,16 @@ import {navIcons, navLinks} from "#constants/index.js";
 import useWindowStore from "#store/window.js";
 import dayjs from "dayjs";
 import { useTranslation, Trans } from 'react-i18next';
+import useSpotlightStore from "#store/spotlight.js";
 
 const getShortcut = () => {
     if (navigator.platform.includes('Mac')) return 'Cmd + K';
     return 'Ctrl + K';
 };
 
-const Navbar = ({ onSearchClick }) => {
+const Navbar = () => {
     const {openWindow} = useWindowStore();
+    const { open: openSpotlight } = useSpotlightStore();
     const [currentTime, setCurrentTime] = useState(dayjs());
     const [showTip, setShowTip] = useState(false);
     const [hoveredIcon, setHoveredIcon] = useState(null);
@@ -60,13 +62,23 @@ const Navbar = ({ onSearchClick }) => {
                             {id === 2 || id === 4 ? (
                                 <button
                                     type="button"
-                                    onClick={id === 2 ? () => { onSearchClick(); setShowTip(false); } : handleLanguageSwitch}
+                                    onClick={() => {
+                                        console.log('Button clicked, id:', id);
+                                        if (id === 2) { 
+                                            console.log('Calling openSpotlight');
+                                            openSpotlight(); 
+                                            setShowTip(false); 
+                                        } else {
+                                            console.log('Calling handleLanguageSwitch');
+                                            handleLanguageSwitch();
+                                        }
+                                    }}
                                     onMouseEnter={() => { setHoveredIcon(id); setShowTip(true); }}
                                     onMouseLeave={() => { setHoveredIcon(null); setShowTip(false); }}
-                                    className="bg-transparent border-none p-0 cursor-pointer"
+                                    className="bg-transparent border-none p-1 cursor-pointer"
                                     aria-label={id === 2 ? t('search.ariaLabel', 'Search') : t('navbar.language.ariaLabel', 'Switch language')}
                                 >
-                                    <img src={img} className="icon-hover" alt={`icon-${id}`} />
+                                    <img src={img} className="icon-hover pointer-events-none" alt={`icon-${id}`} />
                                 </button>
                             ) : (
                                 <img src={img} className="icon-hover" alt={`icon-${id}`} />

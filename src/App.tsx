@@ -1,12 +1,10 @@
 import './App.css'
 import {Dock, Home, Navbar, Welcome} from '#components'
-import {Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos, Trash} from '#windows'
-import { useRef } from 'react';
+import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos, Trash } from '#windows';
 import SpotlightSearch from "#components/SpotlightSearch.jsx";
 import useWindowStore from "#store/window.js";
 
 function App() {
-  const spotlightRef = useRef<any>(null);
   const { openWindow } = useWindowStore();
 
   // Ouvre la bonne fenêtre selon le type d'item
@@ -44,8 +42,8 @@ function App() {
   return (
         <main>
             {/* @ts-ignore */}
-            <SpotlightSearch ref={spotlightRef} onSelect={handleSpotlightSelect} />
-            <Navbar onSearchClick={() => spotlightRef.current?.open()} />
+            <SpotlightSearch onSelect={handleSpotlightSelect} />
+            <Navbar />
             <Welcome />
             <Dock />
             <Terminal />

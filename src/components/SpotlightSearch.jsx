@@ -1,9 +1,10 @@
-import React, { useState, useRef, useEffect, forwardRef, useImperativeHandle } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Search } from 'lucide-react';
 import clsx from 'clsx';
 import { locations } from '#constants/index.js';
 import gsap from 'gsap';
 import { useTranslation } from 'react-i18next';
+import useSpotlightStore from "#store/spotlight.js";
 
 // Récupère tous les éléments "recherchables" (projets, about, etc.)
 function flattenLocations() {
@@ -37,8 +38,8 @@ function flattenLocations() {
 const allItems = flattenLocations();
 
 
-const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
-  const [open, setOpen] = useState(false);
+const SpotlightSearch = ({ onSelect }) => {
+  const { isOpen, close, toggle } = useSpotlightStore();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const inputRef = useRef();
@@ -48,7 +49,7 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
 
   // Animation d'ouverture/fermeture
   useEffect(() => {
-    if (open) {
+    if (isOpen) {
       gsap.fromTo(
         boxRef.current,
         { scale: 0.92, opacity: 0, filter: 'blur(8px)' },
@@ -60,7 +61,7 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
         gsap.to(boxRef.current, { scale: 0.92, opacity: 0, filter: 'blur(8px)', duration: 0.22, ease: 'power2.in' });
       }
     }
-  }, [open]);
+  }, [isOpen]);
 
   // Animation sur les résultats
   useEffect(() => {
@@ -110,35 +111,30 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
     const handler = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setOpen(o => !o);
+        toggle();
       }
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') close();
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, []);
+  }, [toggle, close]);
 
   const handleSelect = (item) => {
-    setOpen(false);
+    close();
     setQuery('');
     setResults([]);
     if (onSelect) onSelect(item);
   };
 
-  useImperativeHandle(ref, () => ({
-    open: () => setOpen(true),
-    close: () => setOpen(false),
-  }));
-
   return (
     <>
       {/* Overlay */}
-      {open && <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[9999] transition-opacity" onClick={() => setOpen(false)} />}
+      {isOpen && <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[9999] transition-opacity" onClick={close} />}
       {/* Spotlight */}
       <div
         className={clsx(
           'fixed left-1/2 top-32 z-[9999] w-full max-w-xl -translate-x-1/2',
-          open ? '' : 'pointer-events-none opacity-0',
+          isOpen ? '' : 'pointer-events-none opacity-0',
         )}
         style={{ transition: 'opacity 0.2s' }}
       >
@@ -185,6 +181,6 @@ const SpotlightSearch = forwardRef(({ onSelect }, ref) => {
       </div>
     </>
   );
-});
+};
 
 export default SpotlightSearch;
