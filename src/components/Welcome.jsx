@@ -1,4 +1,4 @@
-import React, {useRef} from 'react'
+import React, {useRef, useState, useEffect} from 'react'
 import {useGSAP} from "@gsap/react";
 import gsap from "gsap";
 import { useTranslation } from 'react-i18next';
@@ -57,12 +57,55 @@ const setupTextHover = (container, type) => {
     }
 };
 
+const useTypingEffect = (text, speed = 50, delay = 500) => {
+    const [displayedText, setDisplayedText] = useState('');
+    const [isComplete, setIsComplete] = useState(false);
+
+    useEffect(() => {
+        setDisplayedText('');
+        setIsComplete(false);
+        
+        const timeout = setTimeout(() => {
+            let currentIndex = 0;
+            const interval = setInterval(() => {
+                if (currentIndex < text.length) {
+                    setDisplayedText(text.slice(0, currentIndex + 1));
+                    currentIndex++;
+                } else {
+                    setIsComplete(true);
+                    clearInterval(interval);
+                }
+            }, speed);
+            return () => clearInterval(interval);
+        }, delay);
+
+        return () => clearTimeout(timeout);
+    }, [text, speed, delay]);
+
+    return { displayedText, isComplete };
+};
+
 const Welcome = () => {
     const titleRef = useRef(null);
     const subtitleRef = useRef(null);
+    const containerRef = useRef(null);
     const { t, i18n } = useTranslation();
+    
+    const welcomeText = t('welcome');
+    const { displayedText, isComplete } = useTypingEffect(welcomeText, 60, 300);
 
     useGSAP(() => {
+        if (containerRef.current) {
+            gsap.fromTo(containerRef.current, 
+                { opacity: 0, y: 30 },
+                { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }
+            );
+        }
+    }, []);
+
+    useGSAP(() => {
+        if (!isComplete) return;
+        
         const titleCleanup = setupTextHover(titleRef.current, "title");
         const subtitleCleanup = setupTextHover(subtitleRef.current, "subtitle");
 
@@ -70,14 +113,35 @@ const Welcome = () => {
             titleCleanup();
             subtitleCleanup();
         }
-    }, [i18n.language])
+    }, [i18n.language, isComplete])
+
+    useGSAP(() => {
+        if (isComplete && titleRef.current) {
+            gsap.fromTo(titleRef.current,
+                { opacity: 0, y: 20, scale: 0.95 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }
+            );
+        }
+    }, [isComplete]);
+
     return (
-        <section id={'welcome'}>
-            <p ref={subtitleRef}>{renderText(t('welcome'), "text-3xl font-georama", 100,)}</p>
-            <h1 ref={titleRef} className={"mt-7"}>{renderText("Portfolio", "text-9xl italic font-georama")}</h1>
+        <section id={'welcome'} ref={containerRef}>
+            <div className="welcome-gradient" />
+            <p ref={subtitleRef} className="relative z-10">
+                {isComplete 
+                    ? renderText(welcomeText, "text-3xl font-georama", 100)
+                    : <span className="text-3xl font-georama" style={{ fontVariationSettings: "'wght' 100" }}>
+                        {displayedText}
+                        <span className="typing-cursor">|</span>
+                      </span>
+                }
+            </p>
+            <h1 ref={titleRef} className={"mt-7 relative z-10"} style={{ opacity: isComplete ? 1 : 0 }}>
+                {renderText("Portfolio", "text-9xl italic font-georama")}
+            </h1>
 
             <div className={"small-screen"}>
-                <p>Ce portfolio est conçu pour les écrans desktop/tablette uniquement</p>
+                <p>{t('welcome.mobileWarning', 'Ce portfolio est conçu pour les écrans desktop/tablette uniquement')}</p>
             </div>
         </section>
     )

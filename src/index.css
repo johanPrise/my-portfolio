@@ -11,6 +11,11 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
+    transition: filter 0.3s ease;
+}
+
+html.dark body {
+    filter: brightness(0.85);
 }
 
 @theme {
@@ -37,7 +42,7 @@ body {
     }
 
     nav {
-        @apply fixed top-0 left-0 w-full z-50 flex justify-between items-center bg-white/50 backdrop-blur-3xl p-2 px-5 select-none;
+        @apply fixed top-0 left-0 w-full z-50 flex justify-between items-center bg-white/50 backdrop-blur-3xl p-2 px-5 select-none transition-colors duration-300;
 
         div {
             @apply flex items-center max-sm:w-full max-sm:justify-center gap-5;
@@ -59,6 +64,32 @@ body {
             @apply text-sm font-medium text-black;
         }
     }
+
+    .dark nav {
+        @apply bg-gray-900/60;
+
+        p, a, time {
+            @apply text-white;
+        }
+
+        .icon-hover {
+            @apply invert;
+        }
+    }
+
+    .mobile-menu {
+        @apply fixed top-12 left-0 right-0 z-40 bg-gray-900/95 backdrop-blur-xl p-4 border-b border-white/10;
+        animation: slideDown 0.2s ease-out;
+    }
+
+    .mobile-menu-content {
+        @apply max-w-md mx-auto;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
 }
 
 @layer components {
@@ -68,6 +99,19 @@ body {
 
     #welcome {
         @apply text-gray-200 flex flex-col justify-center items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none max-sm:h-screen max-sm:w-full max-sm:px-10;
+        position: relative;
+
+        .welcome-gradient {
+            @apply absolute inset-0 -z-10 opacity-30 rounded-3xl;
+            background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.3) 0%, rgba(168, 85, 247, 0.2) 30%, transparent 70%);
+            filter: blur(60px);
+            animation: pulse-gradient 4s ease-in-out infinite;
+        }
+
+        .typing-cursor {
+            @apply text-blue-400 font-light;
+            animation: blink 0.8s step-end infinite;
+        }
 
         .small-screen {
             @apply sm:hidden m-7 bg-red-300/20 backdrop-blur-lg p-3 rounded-md absolute top-10;
@@ -76,6 +120,16 @@ body {
                 @apply flex-1 text-[16px] text-center font-roboto text-gray-400;
             }
         }
+    }
+
+    @keyframes blink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+    }
+
+    @keyframes pulse-gradient {
+        0%, 100% { transform: scale(1); opacity: 0.3; }
+        50% { transform: scale(1.1); opacity: 0.5; }
     }
 
     #dock {
@@ -96,6 +150,38 @@ body {
                 @apply object-cover object-center;
             }
         }
+
+        .dock-indicator {
+            @apply w-1 h-1 rounded-full bg-white/80 mt-1 shadow-sm;
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+        }
+
+        .dock-separator {
+            @apply w-px h-10 bg-white/30 mx-1 self-center;
+        }
+    }
+
+    .dark #dock .dock-container {
+        @apply bg-gray-900/40;
+    }
+
+    .window-dialog {
+        @apply rounded-xl overflow-hidden transition-shadow duration-200;
+    }
+
+    .window-focused {
+        @apply ring-1 ring-black/5;
+    }
+
+    .window-unfocused {
+        @apply opacity-95;
+    }
+
+    .window-resizable {
+        resize: both;
+        overflow: auto;
+        min-width: 300px;
+        min-height: 200px;
     }
 
     #window-controls {
@@ -540,5 +626,48 @@ body {
                 }
             }
         }
+    }
+}
+
+/* Accessibility improvements */
+@layer utilities {
+    .focus-ring {
+        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2;
+    }
+}
+
+/* Global focus-visible styles */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+    @apply outline-none ring-2 ring-blue-500/70 ring-offset-2 ring-offset-transparent rounded;
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+    @apply absolute -top-10 left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-[10000] transition-all;
+}
+
+.skip-link:focus {
+    @apply top-4;
+}
+
+/* Improved contrast for text */
+.dark .text-gray-400 {
+    @apply text-gray-300;
+}
+
+.dark .text-gray-500 {
+    @apply text-gray-400;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

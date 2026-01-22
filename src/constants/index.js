@@ -27,7 +27,7 @@ const navIcons = [
     },
     {
         id: 3,
-        img: "/icons/user.svg",
+        img: "/icons/globe.svg",
     },
     {
         id: 4,

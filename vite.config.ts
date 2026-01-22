@@ -17,7 +17,7 @@ export default defineConfig({
             '#store': resolve(dirname(fileURLToPath(import.meta.url)), 'src/store'),
             '#hoc': resolve(dirname(fileURLToPath(import.meta.url)), 'src/hoc'),
             '#windows': resolve(dirname(fileURLToPath(import.meta.url)), 'src/windows'),
-            // Forcer la résolution de Draggable
+            '#hooks': resolve(dirname(fileURLToPath(import.meta.url)), 'src/hooks'),
             'gsap/draggable': 'gsap/Draggable',
         }
     }
