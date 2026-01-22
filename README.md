@@ -2,8 +2,6 @@
 
 Welcome to my interactive portfolio, designed to mimic a macOS desktop experience directly in the browser.
 
-![Portfolio Preview](./public/images/johan.jpg)
-
 ## 🚀 Technologies
 
 This project is built with a modern stack focusing on performance and interactivity:
