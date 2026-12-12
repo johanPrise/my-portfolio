@@ -1,11 +1,13 @@
 import React from 'react'
 import clsx from "clsx";
 import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
 import {locations} from "#constants/index.js";
 import { Draggable } from "gsap/all";
 import useWindowStore from "#store/window.js";
 import useLocationStore from "#store/location.js";
 
+gsap.registerPlugin(Draggable);
 
 const projects = locations.work?.children ?? [];
 const Home = () => {

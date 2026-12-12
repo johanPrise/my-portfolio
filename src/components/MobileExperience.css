@@ -1,0 +1,20 @@
+.mobile-experience button,
+.mobile-experience a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-experience button {
+    cursor: pointer;
+}
+
+.mobile-experience a:hover,
+.mobile-experience button:hover {
+    filter: brightness(1.08);
+}
+
+@media (hover: none) {
+    .mobile-experience a:hover,
+    .mobile-experience button:hover {
+        filter: none;
+    }
+}

@@ -1,11 +1,22 @@
 import './App.css'
+import { lazy, Suspense } from 'react'
 import {Dock, Home, Navbar, Welcome} from '#components'
-import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos, Trash } from '#windows';
+import MobileExperience from '#components/MobileExperience.jsx'
 import SpotlightSearch from "#components/SpotlightSearch.jsx";
 import useWindowStore from "#store/window.js";
 
+const Finder = lazy(() => import('#windows/Finder.jsx'));
+const Resume = lazy(() => import('#windows/Resume.jsx'));
+const Safari = lazy(() => import('#windows/Safari.jsx'));
+const Terminal = lazy(() => import('#windows/Terminal.jsx'));
+const Text = lazy(() => import('#windows/Text.jsx'));
+const Image = lazy(() => import('#windows/Image.jsx'));
+const Contact = lazy(() => import('#windows/Contact.jsx'));
+const Photos = lazy(() => import('#windows/Photos.jsx'));
+const Trash = lazy(() => import('#windows/Trash.jsx'));
+
 function App() {
-  const { openWindow } = useWindowStore();
+  const { openWindow, windows } = useWindowStore();
 
   // Ouvre la bonne fenêtre selon le type d'item
   const handleSpotlightSelect = (item: any) => {
@@ -41,21 +52,24 @@ function App() {
 
   return (
         <main>
+          <div className="desktop-experience">
             {/* @ts-ignore */}
             <SpotlightSearch onSelect={handleSpotlightSelect} />
             <Navbar />
             <Welcome />
             <Dock />
-            <Terminal />
-            <Safari/>
-            <Resume/>
-            <Finder/>
-            <Text/>
-            <Image/>
-            <Contact/>
-            <Photos/>
-            <Trash/>
+            {windows.terminal.isOpen && <Suspense fallback={null}><Terminal /></Suspense>}
+            {windows.safari.isOpen && <Suspense fallback={null}><Safari /></Suspense>}
+            {windows.resume.isOpen && <Suspense fallback={null}><Resume /></Suspense>}
+            {windows.finder.isOpen && <Suspense fallback={null}><Finder /></Suspense>}
+            {windows.txtfile.isOpen && <Suspense fallback={null}><Text /></Suspense>}
+            {windows.imgfile.isOpen && <Suspense fallback={null}><Image /></Suspense>}
+            {windows.contact.isOpen && <Suspense fallback={null}><Contact /></Suspense>}
+            {windows.photos.isOpen && <Suspense fallback={null}><Photos /></Suspense>}
+            {windows.trash.isOpen && <Suspense fallback={null}><Trash /></Suspense>}
             <Home/>
+          </div>
+          <MobileExperience />
         </main>
   )
 }

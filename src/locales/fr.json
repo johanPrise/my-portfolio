@@ -37,6 +37,35 @@
   "trash": {
     "welcome": "Bienvenue dans ma zone secrète de dev"
   },
+  "mobile": {
+    "navigationLabel": "Navigation principale",
+    "homeTab": "Accueil",
+    "projectsTab": "Projets",
+    "resumeTab": "CV",
+    "contactTab": "Contact",
+    "moreTab": "Plus",
+    "homeEyebrow": "Portfolio interactif",
+    "homeTitle": "Johan Priso",
+    "role": "Développeur Full-Stack",
+    "homeDescription": "Découvrez mes projets, mon CV et mes compétences.",
+    "homeProjects": "Voir les projets",
+    "homeResume": "Consulter mon CV",
+    "homeContact": "Me contacter",
+    "projectsTitle": "Projets sélectionnés",
+    "openProject": "Découvrir le projet",
+    "resumeTitle": "Mon CV",
+    "resumeDescription": "Ouvrez le PDF dans votre navigateur ou téléchargez-le.",
+    "openResume": "Ouvrir le PDF",
+    "downloadResume": "Télécharger le PDF",
+    "contactTitle": "Contact",
+    "contactDescription": "Retrouvez-moi via l’un de ces moyens.",
+    "moreTitle": "Explorer davantage",
+    "galleryTab": "Galerie",
+    "skillsTab": "Compétences",
+    "techWatchTab": "Veille tech",
+    "backToMore": "Retour à Plus",
+    "changeLanguage": "Changer de langue"
+  },
   "data": {
     "about": {
       "subtitle": "Développeur Full Stack | JavaScript | UX | API",
