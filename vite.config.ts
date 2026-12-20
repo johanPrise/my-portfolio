@@ -1,24 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from "@tailwindcss/vite";
-import { resolve, dirname } from 'node:path';
-import {fileURLToPath} from "node:url";
+import tailwindcss from '@tailwindcss/vite'
 
+// Les raccourcis d'import (#components, #store…) sont définis dans package.json, champ « imports »
 export default defineConfig({
-    optimizeDeps: {
-        include: ['gsap', 'gsap/Draggable'],
-        exclude: ['gsap/draggable'], // Exclure la variante en minuscule
-    },
     plugins: [react(), tailwindcss()],
-    resolve: {
-        alias:{
-            '#components': resolve(dirname(fileURLToPath(import.meta.url)), 'src/components'),
-            '#constants': resolve(dirname(fileURLToPath(import.meta.url)), 'src/constants'),
-            '#store': resolve(dirname(fileURLToPath(import.meta.url)), 'src/store'),
-            '#hoc': resolve(dirname(fileURLToPath(import.meta.url)), 'src/hoc'),
-            '#windows': resolve(dirname(fileURLToPath(import.meta.url)), 'src/windows'),
-            // Forcer la résolution de Draggable
-            'gsap/draggable': 'gsap/Draggable',
-        }
-    }
 })

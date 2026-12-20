@@ -3,7 +3,7 @@ import gsap from "gsap";
 import {Tooltip} from "react-tooltip";
 import {dockApps} from "#constants/index.js";
 import {useGSAP} from "@gsap/react";
-import useWindowStore from "#store/window";
+import useWindowStore from "#store/window.js";
 import { useTranslation } from 'react-i18next';
 
 const Dock = () => {
