@@ -1,136 +1,48 @@
-const navLinks = [
-    {
-        id: 1,
-        name: "Projects",
-        type: "finder",
-    },
-    {
-        id: 3,
-        name: "Contact",
-        type: "contact",
-    },
-    {
-        id: 4,
-        name: "Resume",
-        type: "resume",
-    },
-];
-
-const navIcons = [
-    {
-        id: 1,
-        img: "/icons/wifi.svg",
-    },
-    {
-        id: 2,
-        img: "/icons/search.svg",
-    },
-    {
-        id: 3,
-        img: "/icons/user.svg",
-    },
-    {
-        id: 4,
-        img: "/icons/mode.svg",
-    },
-];
+import { Newspaper, Rocket, Trophy } from 'lucide-react'
 
 const dockApps = [
     {
         id: "finder",
-        name: "Portfolio", 
         nameKey: "dock.portfolio",
         icon: "finder.png",
-        canOpen: true,
     },
     {
         id: "safari",
-        name: "Veille Tech", 
         nameKey: "dock.veille",
         icon: "safari.png",
-        canOpen: true,
     },
     {
         id: "photos",
-        name: "Gallery", 
         nameKey: "dock.gallery",
         icon: "photos.png",
-        canOpen: true,
     },
     {
         id: "contact",
-        name: "Contact", 
         nameKey: "dock.contact",
         icon: "contact.png",
-        canOpen: true,
     },
     {
         id: "terminal",
-        name: "Skills", 
         nameKey: "dock.skills",
         icon: "terminal.png",
-        canOpen: true,
     },
     {
-        id: "trash",
-        name: "Fun Zone", 
-        nameKey: "dock.funzone",
-        icon: "trash.png",
-        canOpen: true,
+        id: "resume",
+        nameKey: "dock.resume",
+        icon: "cv.svg",
     },
 ];
 
-const blogPosts = [
-    {
-        id: 1,
-        date: "Ressource",
-        title:
-            "React Documentation - Le guide officiel pour maîtriser React",
-        image: "/images/blog1.png",
-        link: "https://react.dev/learn",
-    },
-    {
-        id: 2,
-        date: "Ressource",
-        title: "Node.js Best Practices - Guide complet des bonnes pratiques Node",
-        image: "/images/blog2.png",
-        link: "https://github.com/goldbergyoni/nodebestpractices",
-    },
-    {
-        id: 3,
-        date: "Ressource",
-        title: "JavaScript.info - Le tutoriel JavaScript moderne et complet",
-        image: "/images/blog3.png",
-        link: "https://javascript.info/",
-    },
+// Apps sans icône fixe dans le dock
+const systemApps = [
+    { id: "aboutmac", nameKey: "aboutMac.title", icon: "about-mac.svg" },
+    { id: "interview", nameKey: "interview.title", icon: "calendar.svg" },
 ];
 
-const techStack = [
-    {
-        category: "Frontend",
-        items: ["React", "Angular", "HTML/CSS", "Tailwind CSS"],
-    },
-    {
-        category: "Backend",
-        items: ["Node.js", "Express", "NestJS"],
-    },
-    {
-        category: "Langages",
-        items: ["JavaScript", "TypeScript", "Python"],
-    },
-    {
-        category: "Styling",
-        items: ["SCSS", "Tailwind CSS", "WordPress/Elementor"],
-    },
-    {
-        category: "Database",
-        items: ["MongoDB", "NoSQL"],
-    },
-    {
-        category: "Dev Tools",
-        items: ["Git", "Docker", "Postman"],
-    },
-];
+const EMAIL = "prisojohan2@gmail.com";
+// Encodé aussi dans public/images/qr-site.svg : refaire l'image si l'adresse change
+const SITE_HOST = "www.johan-priso.dev";
+const RESUME_URL = "/files/resume.pdf";
 
 const socials = [
     {
@@ -145,54 +57,24 @@ const socials = [
         text: "LinkedIn",
         icon: "/icons/linkedin.svg",
         bg: "#0077b5",
-        link: "http://www.linkedin.com/in/johan-yorick-priso-1ba271285",
+        link: "https://www.linkedin.com/in/johan-yorick-priso-1ba271285",
     },
     {
         id: 3,
         text: "Email",
         icon: "/icons/mail.svg",
         bg: "#4bcb63",
-        link: "mailto:prisojohan2@gmail.com",
+        link: `mailto:${EMAIL}`,
     },
 ];
-
-const photosLinks = [
-    {
-        id: 1,
-        icon: "/icons/gicon1.svg",
-        title: "Library",
-    },
-    {
-        id: 2,
-        icon: "/icons/gicon2.svg",
-        title: "Memories",
-    },
-    {
-        id: 3,
-        icon: "/icons/file.svg",
-        title: "Places",
-    },
-    {
-        id: 4,
-        icon: "/icons/gicon4.svg",
-        title: "People",
-    },
-    {
-        id: 5,
-        icon: "/icons/gicon5.svg",
-        title: "Favorites",
-    },
-];
-
 
 export {
-    navLinks,
-    navIcons,
     dockApps,
-    blogPosts,
-    techStack,
+    systemApps,
+    EMAIL,
+    SITE_HOST,
+    RESUME_URL,
     socials,
-    photosLinks,
 };
 
 const WORK_LOCATION = {
@@ -207,10 +89,11 @@ const WORK_LOCATION = {
         {
             id: "1.1",
             name: "Scory-Bot (Telegram Bot)",
+            // Icône posée sur le bureau
+            shortcut: { Icon: Trophy, label: 'Scory-Bot', colors: ['#37aee2', '#1769b5'] },
             icon: "/images/folder.png",
             kind: "folder",
             position: "top-10 left-5",
-            windowPosition: "top-[5vh] left-5",
             children: [
                 {
                     id: "1.1.1",
@@ -246,10 +129,10 @@ const WORK_LOCATION = {
         {
             id: "1.2",
             name: "App-Venture",
+            shortcut: { Icon: Rocket, label: 'App-Venture', colors: ['#ff5c9d', '#c2185b'] },
             icon: "/images/folder.png",
             kind: "folder",
             position: "top-52 right-80",
-            windowPosition: "top-[20vh] left-7",
             children: [
                 {
                     id: "1.2.1",
@@ -285,10 +168,10 @@ const WORK_LOCATION = {
         {
             id: "1.3",
             name: "Blog Full-Stack MERN",
+            shortcut: { Icon: Newspaper, label: 'Blog MERN', colors: ['#34c77b', '#0c7a45'] },
             icon: "/images/folder.png",
             kind: "folder",
             position: "top-10 left-80",
-            windowPosition: "top-[33vh] left-7",
             children: [
                 {
                     id: "1.3.1",
@@ -376,37 +259,6 @@ const RESUME_LOCATION = {
             icon: "/images/pdf.png",
             kind: "file",
             fileType: "pdf",
-            // you can add `href` if you want to open a hosted resume
-            // href: "/your/resume/path.pdf",
-        },
-    ],
-};
-
-const TRASH_LOCATION = {
-    id: 4,
-    type: "trash",
-    name: "Trash",
-    nameKey: "dock.funzone",
-    icon: "/icons/trash.svg",
-    kind: "folder",
-    children: [
-        {
-            id: "4.1",
-            name: "trash1.png",
-            icon: "/images/image.png",
-            kind: "file",
-            fileType: "img",
-            position: "top-10 left-10",
-            imageUrl: "/images/trash-1.png",
-        },
-        {
-            id: "4.2",
-            name: "trash2.png",
-            icon: "/images/image.png",
-            kind: "file",
-            fileType: "img",
-            position: "top-40 left-80",
-            imageUrl: "/images/trash-2.png",
         },
     ],
 };
@@ -415,21 +267,4 @@ export const locations = {
     work: WORK_LOCATION,
     about: ABOUT_LOCATION,
     resume: RESUME_LOCATION,
-    trash: TRASH_LOCATION,
 };
-
-const INITIAL_Z_INDEX = 1000;
-
-const WINDOW_CONFIG = {
-    finder: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    contact: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    resume: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    safari: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    photos: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    terminal: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    txtfile: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    imgfile: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    trash: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-};
-
-export { INITIAL_Z_INDEX, WINDOW_CONFIG };

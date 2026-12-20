@@ -1,11 +1,14 @@
 {
   "search": {
-    "placeholder": "Quick Search (Cmd+K)",
+    "label": "Search",
+    "placeholder": "Search for an app, a skill or a project",
+    "app": "App",
+    "skill": "Skill",
     "tooltip": "Quick Search: click here<br/>or type <b>{{shortcut}}</b>",
-    "esc": "esc",
     "noResults": "No results"
   },
   "navbar": {
+    "menu": "Apple menu",
     "title": "Johan's Portfolio",
     "projects": "Projects",
     "contact": "Contact",
@@ -19,23 +22,52 @@
     "work": "Work"
   },
   "safari": {
-    "title": "My Tech Watch",
-    "subtitle": "Resources I recommend"
+    "title": "My tech watch",
+    "subtitle": "The docs behind my stack, sorted by tech. Open a page to see where I used it.",
+    "favorites": "Favorites",
+    "byTech": "By tech",
+    "all": "All",
+    "search": "Search a tech or a site",
+    "clear": "Clear search",
+    "noResult": "No resource for “{{query}}”.",
+    "back": "Previous page",
+    "forward": "Next page",
+    "sidebar": "Sidebar",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Your browser blocked the copy",
+    "open": "Open website",
+    "practice": "{{name}} in practice"
   },
   "contact": {
+    "heading": "Let's connect!",
+    "text": "A project idea? A bug to solve? Or just want to talk tech? I'm available!",
     "title": "Contact Me"
   },
   "terminal": {
-    "title": "Tech Stack",
-    "category": "Category",
-    "technologies": "Technologies"
+    "title": "Terminal",
+    "placeholder": "Type help, then Enter",
+    "code": "See the code",
+    "list": "List",
+    "view": "View",
+    "game": {
+      "rule": "Restart crashed containers before their bar runs out.",
+      "quit": "Quit",
+      "failures": "Failures",
+      "won": "Johan is in production",
+      "lost": "The server went down",
+      "score": "Containers restarted: {{count}}",
+      "pitch": "The real Johan is looking for a work-study position: 3 weeks at work, 1 week at school.",
+      "resume": "See my resume",
+      "again": "Play again"
+    }
   },
   "photos": {
-    "title": "Categories",
-    "noImage": "No image in this category"
-  },
-  "trash": {
-    "welcome": "Welcome to my secret dev zone"
+    "all": "All",
+    "Projects": "Projects",
+    "About": "About me",
+    "gallery": "Gallery",
+    "title": "Categories"
   },
   "mobile": {
     "navigationLabel": "Main navigation",
@@ -43,37 +75,42 @@
     "projectsTab": "Projects",
     "resumeTab": "CV",
     "contactTab": "Contact",
-    "moreTab": "More",
-    "homeEyebrow": "Interactive portfolio",
+    "galleryTab": "Photos",
+    "skillsTab": "Skills",
+    "techWatchTab": "Tech watch",
+    "aboutTab": "About me",
     "homeTitle": "Johan Priso",
     "role": "Full-Stack Developer",
-    "homeDescription": "Explore my projects, resume and skills.",
-    "homeProjects": "Explore projects",
-    "homeResume": "View my CV",
-    "homeContact": "Contact me",
-    "projectsTitle": "Selected projects",
-    "openProject": "Discover project",
+    "status": "Open to work-study",
+    "searchApps": "Search",
+    "closeSearch": "Close search",
+    "projectsTitle": "Projects",
+    "openProject": "View project",
     "resumeTitle": "My CV",
     "resumeDescription": "Open the PDF in your browser or download a copy.",
     "openResume": "Open PDF",
     "downloadResume": "Download PDF",
     "contactTitle": "Contact",
     "contactDescription": "Find me through one of these channels.",
-    "moreTitle": "Explore more",
-    "galleryTab": "Gallery",
-    "skillsTab": "Skills",
-    "techWatchTab": "Tech watch",
-    "backToMore": "Back to more",
-    "changeLanguage": "Switch language"
+    "changeLanguage": "Switch language",
+    "island": {
+      "open": "See what I am looking for",
+      "live": "Open to work-study",
+      "title": "Full-Stack work-study",
+      "rhythm": "3 weeks work / 1 week school",
+      "contact": "Contact me",
+      "resume": "View my CV",
+      "download": "Downloading CV"
+    }
   },
   "data": {
     "about": {
-      "subtitle": "Full Stack Developer | JavaScript | UX | API",
+      "subtitle": "Full-Stack Developer | React, Node.js | AI and LLMs",
       "description": [
-        "Hi! I'm Johan 👋, a Full Stack web developer passionate about the MERN stack.",
-        "I design responsive frontend interfaces and robust RESTful APIs on the backend with NoSQL databases.",
-        "Currently in my 3rd year of bachelor's at ESGI, I explore innovation with JavaScript, Angular, WordPress, and AI.",
-        "I am looking for a six-month alternating internship in Full-Stack or Frontend development to put my skills into practice! 🚀"
+        "Hi! I'm Johan 👋, a Full-Stack React and Node.js developer, studying for a Master's in Software Architecture at ESGI.",
+        "I have almost 2 years of team experience on applications in production: banking platforms, a tax application and a mobile app used by more than 1,000 people.",
+        "I mostly work with TypeScript, React, Next.js, React Native, Angular and NestJS, and I am learning to design business tools that use AI.",
+        "I am looking for a work-study position (alternance) in Full-Stack or Frontend development: 3 weeks at the company, 1 week at school. 🚀"
       ]
     },
     "projects": {
@@ -90,7 +127,7 @@
           "App-Venture is an innovative full-stack platform dedicated to sharing startup ideas.",
           "Users can submit their entrepreneurial concepts, receive feedback from the community, and collaborate on promising projects.",
           "The platform offers a secure space for exchanging ideas with voting, commenting, and networking features.",
-          "Developed with the MERN stack (MongoDB, Express, React, Node.js) for a fluid and responsive user experience."
+          "Built with Next.js 15, TypeScript, Sanity, NextAuth and Sentry."
         ]
       },
       "blogmern": {
@@ -110,9 +147,104 @@
     "gallery": "Gallery",
     "contact": "Contact",
     "skills": "Skills",
-    "funzone": "Fun Zone",
     "resume": "Resume",
     "work": "Work",
     "about": "About Me"
+  },
+  "window": {
+    "close": "Close window",
+    "minimize": "Minimize to dock",
+    "maximize": "Maximize window",
+    "restore": "Restore size"
+  },
+  "skills": {
+    "production": "On the job",
+    "project": "Project",
+    "learning": "Learning",
+    "assistant": "AI tool",
+    "learningText": "Currently learning: not used on the job yet.",
+    "doc": "Official documentation"
+  },
+  "aboutMac": {
+    "title": "About This Mac",
+    "chip": {
+      "label": "Chip",
+      "value": "React / Node.js, TypeScript"
+    },
+    "memory": {
+      "label": "Memory",
+      "value": "Nearly 2 years of team experience"
+    },
+    "system": {
+      "label": "System",
+      "value": "Master’s in Software Architecture, ESGI"
+    },
+    "rhythm": {
+      "label": "Rhythm",
+      "value": "3 weeks at work, 1 week at school"
+    },
+    "location": {
+      "label": "Location",
+      "value": "Paris area, France"
+    },
+    "resume": "See my resume",
+    "experience": "Experience",
+    "education": "Education"
+  },
+  "widgets": {
+    "pick": "Pick a day",
+    "propose": "Suggest an interview",
+    "available": "Available",
+    "job": "Full‑Stack work‑study",
+    "rhythm": "3 weeks at work, 1 at school",
+    "now": "Right now",
+    "learning": "Learning",
+    "phone": "Continue on your phone",
+    "scan": "Point your camera at the code",
+    "qr": "QR code that opens {{site}}"
+  },
+  "interview": {
+    "title": "Interview",
+    "heading": "Just tell me when to come",
+    "intro": "Suggest a day. I’ll check if I can make it and get back to you.",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "time": "What time?",
+    "where": "Where?",
+    "format": {
+      "onsite": "At your office",
+      "video": "Video call",
+      "phone": "By phone"
+    },
+    "company": "Your company (optional)",
+    "detail": {
+      "onsite": "Address",
+      "video": "Video call link",
+      "phone": "Your phone number"
+    },
+    "missingDate": "Pick a day first.",
+    "missingTime": "Now pick a time.",
+    "summary": "Interview on {{date}} at {{time}}.",
+    "sent": "Your mail app is opening with the message ready. All you have to do is send it. Nothing opens? Copy the message.",
+    "send": "Prepare the email",
+    "copy": "Copy message",
+    "copied": "Copied",
+    "copyFailed": "Your browser blocked the copy",
+    "mail": {
+      "subject": "Interview proposal, {{date}} at {{time}}",
+      "hello": "Hello Johan,",
+      "intro": "We would like to invite you to an interview for a work-study position.",
+      "date": "Date:",
+      "time": "Time:",
+      "format": "Format:",
+      "company": "Company:",
+      "colon": ":",
+      "end": "Could you confirm that you can make it?"
+    }
+  },
+  "gravity": {
+    "start": "Turn gravity on",
+    "reset": "Put everything back",
+    "shake": "Make the icons fall"
   }
 }

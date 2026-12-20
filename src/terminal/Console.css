@@ -1,0 +1,361 @@
+.console,
+.crash-game {
+  --green: #7ee787;
+  --blue: #8ec7ff;
+  --red: #ff8f88;
+  --muted: #a5a5b4;
+
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  background: #16161c;
+  color: #d6d6de;
+  font-family: "Roboto Mono", ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.console-screen {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+}
+
+.console .console-entry + .console-entry {
+  margin-top: 20px;
+}
+
+.console .console-entry > * + * {
+  margin-top: 8px;
+}
+
+.console p {
+  overflow-wrap: anywhere;
+}
+
+.console-user,
+.console [data-tone="success"],
+.console b[data-up="true"] {
+  color: var(--green);
+}
+
+.console [data-tone="title"] {
+  color: #fff;
+  font-size: 1.35em;
+  font-weight: 700;
+}
+
+.console [data-tone="muted"],
+.console-place span {
+  color: var(--muted);
+}
+
+.console [data-tone="error"] {
+  color: var(--red);
+}
+
+.console .console-place {
+  color: #fff;
+  font-weight: 600;
+}
+
+.console-place span,
+.console b {
+  font-weight: 400;
+}
+
+.console a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+}
+
+.console a:hover {
+  text-decoration: underline;
+}
+
+.console-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 2px 0;
+}
+
+.console .console-list button {
+  color: var(--blue);
+  text-align: left;
+}
+
+.console .console-list button:hover {
+  text-decoration: underline;
+}
+
+.console-commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.console .console-commands button {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.console .console-commands button:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.console button,
+.crash-game button {
+  cursor: pointer;
+}
+
+.console :is(button, a):focus-visible,
+.crash-game button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.console .console-shortcuts {
+  flex: none;
+  padding: 10px 20px 0;
+}
+
+.console-input {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px 16px;
+}
+
+.console-input label {
+  flex: none;
+}
+
+.console .console-input input {
+  min-width: 0;
+  flex: 1;
+  padding: 4px 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: #fff;
+  caret-color: var(--green);
+  font: inherit;
+}
+
+.console-input input::placeholder {
+  color: #8d8d9c;
+}
+
+/* Jeu : docker run johan */
+.crash-game {
+  gap: 16px;
+  padding: 20px;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.crash-header,
+.crash-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.crash-game .crash-header button,
+.crash-game .crash-result button {
+  flex: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+.crash-status span {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.crash-status [data-alert="true"] {
+  color: var(--red);
+}
+
+.crash-progress {
+  height: 4px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.crash-progress div {
+  height: 100%;
+  background: var(--green);
+  transform-origin: left;
+}
+
+.crash-grid {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.crash-game .crash-grid button {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 14px;
+  border-radius: 14px;
+  background: #22222b;
+  color: var(--green);
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.crash-grid strong {
+  color: #fff;
+  font-size: 1.15em;
+}
+
+.crash-grid kbd {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  color: var(--muted);
+}
+
+.crash-game .crash-grid button[data-down="true"] {
+  background: #7d1f1b;
+  color: #fff;
+}
+
+.crash-grid button[data-down="true"] kbd {
+  color: #fff;
+}
+
+.crash-grid i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: #ff8f88;
+  transform-origin: left;
+}
+
+.crash-result {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  animation: crash-result 600ms ease-out;
+}
+
+/* Un dernier appui en plein jeu ne doit pas toucher les boutons du résultat */
+@keyframes crash-result {
+  0% { opacity: 0; pointer-events: none; }
+  99% { pointer-events: none; }
+}
+
+.crash-game .crash-result h3 {
+  color: #fff;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.crash-result div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.crash-game .crash-result .crash-primary {
+  background: var(--green);
+  color: #10240f;
+  font-weight: 600;
+}
+
+@media (hover: none) {
+  .crash-grid kbd {
+    display: none;
+  }
+}
+
+/* Sur téléphone : cibles plus hautes, et 16 px pour que Safari ne zoome pas sur le champ */
+.mobile-experience :is(.console, .crash-game) {
+  height: min(66dvh, 600px);
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.mobile-experience .console-screen {
+  padding: 16px;
+}
+
+.mobile-experience .console .console-commands button {
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+.mobile-experience .console .console-list button {
+  min-height: 32px;
+}
+
+.mobile-experience .console .console-shortcuts {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 10px 16px 0;
+  scrollbar-width: none;
+}
+
+.mobile-experience .console-input {
+  padding: 8px 16px 14px;
+}
+
+.mobile-experience .console-input label {
+  font-size: 0;
+}
+
+.mobile-experience .console-input label::after {
+  color: var(--green);
+  content: "%";
+  font-size: 16px;
+}
+
+.mobile-experience .console .console-input input {
+  font-size: 16px;
+}
+
+.mobile-experience .crash-game {
+  padding: 16px;
+}
+
+.mobile-experience .crash-game .crash-header button,
+.mobile-experience .crash-game .crash-result button {
+  min-height: 40px;
+}
+
+.mobile-experience .crash-grid {
+  grid-template-columns: repeat(2, 1fr);
+}

@@ -1,11 +1,14 @@
 {
   "search": {
-     "placeholder": "Recherche rapide (Cmd+K)",
+    "label": "Rechercher",
+    "placeholder": "Rechercher une app, une techno, un projet",
+    "app": "App",
+    "skill": "Compétence",
     "tooltip": "Recherche rapide : cliquez ici<br/>ou tapez <b>{{shortcut}}</b>",
-    "esc": "esc",
     "noResults": "Aucun résultat"
   },
   "navbar": {
+    "menu": "Menu Pomme",
     "title": "Portfolio de Johan",
     "projects": "Projets",
     "contact": "Contact",
@@ -19,23 +22,52 @@
     "work": "Travail"
   },
   "safari": {
-    "title": "Ma Veille Tech",
-    "subtitle": "Ressources que je recommande"
+    "title": "Ma veille tech",
+    "subtitle": "Les docs de ma stack, rangées par techno. Chaque fiche montre où je m’en suis servi.",
+    "favorites": "Favoris",
+    "byTech": "Par techno",
+    "all": "Tout",
+    "search": "Chercher une techno ou un site",
+    "clear": "Effacer la recherche",
+    "noResult": "Aucune ressource pour « {{query}} ».",
+    "back": "Page précédente",
+    "forward": "Page suivante",
+    "sidebar": "Barre latérale",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "copyFailed": "Copie refusée par le navigateur",
+    "open": "Ouvrir le site",
+    "practice": "{{name}} en pratique"
   },
   "contact": {
+    "heading": "Connectons-nous !",
+    "text": "Une idée de projet ? Un bug à résoudre ? Ou juste envie de parler tech ? Je suis disponible !",
     "title": "Me Contacter"
   },
   "terminal": {
-    "title": "Stack Technique",
-    "category": "Catégorie",
-    "technologies": "Technologies"
+    "title": "Terminal",
+    "placeholder": "Tape help, puis Entrée",
+    "code": "Voir le code",
+    "list": "Liste",
+    "view": "Affichage",
+    "game": {
+      "rule": "Relance les conteneurs qui tombent, avant la fin de leur barre.",
+      "quit": "Quitter",
+      "failures": "Pannes",
+      "won": "Johan est en production",
+      "lost": "Le serveur est tombé",
+      "score": "Conteneurs relancés : {{count}}",
+      "pitch": "Le vrai Johan cherche une alternance : 3 semaines en entreprise, 1 semaine à l’école.",
+      "resume": "Voir mon CV",
+      "again": "Rejouer"
+    }
   },
   "photos": {
-    "title": "Catégories",
-    "noImage": "Aucune image dans cette catégorie"
-  },
-  "trash": {
-    "welcome": "Bienvenue dans ma zone secrète de dev"
+    "all": "Toutes",
+    "Projects": "Projets",
+    "About": "À propos",
+    "gallery": "Galerie",
+    "title": "Catégories"
   },
   "mobile": {
     "navigationLabel": "Navigation principale",
@@ -43,37 +75,42 @@
     "projectsTab": "Projets",
     "resumeTab": "CV",
     "contactTab": "Contact",
-    "moreTab": "Plus",
-    "homeEyebrow": "Portfolio interactif",
+    "galleryTab": "Photos",
+    "skillsTab": "Compétences",
+    "techWatchTab": "Veille tech",
+    "aboutTab": "À propos",
     "homeTitle": "Johan Priso",
     "role": "Développeur Full-Stack",
-    "homeDescription": "Découvrez mes projets, mon CV et mes compétences.",
-    "homeProjects": "Voir les projets",
-    "homeResume": "Consulter mon CV",
-    "homeContact": "Me contacter",
-    "projectsTitle": "Projets sélectionnés",
-    "openProject": "Découvrir le projet",
+    "status": "Cherche une alternance",
+    "searchApps": "Rechercher",
+    "closeSearch": "Fermer la recherche",
+    "projectsTitle": "Projets",
+    "openProject": "Voir le projet",
     "resumeTitle": "Mon CV",
     "resumeDescription": "Ouvrez le PDF dans votre navigateur ou téléchargez-le.",
     "openResume": "Ouvrir le PDF",
     "downloadResume": "Télécharger le PDF",
     "contactTitle": "Contact",
     "contactDescription": "Retrouvez-moi via l’un de ces moyens.",
-    "moreTitle": "Explorer davantage",
-    "galleryTab": "Galerie",
-    "skillsTab": "Compétences",
-    "techWatchTab": "Veille tech",
-    "backToMore": "Retour à Plus",
-    "changeLanguage": "Changer de langue"
+    "changeLanguage": "Changer de langue",
+    "island": {
+      "open": "Voir ma recherche d’alternance",
+      "live": "Dispo en alternance",
+      "title": "Alternance Full-Stack",
+      "rhythm": "3 sem. entreprise / 1 sem. école",
+      "contact": "Me contacter",
+      "resume": "Voir mon CV",
+      "download": "Téléchargement du CV"
+    }
   },
   "data": {
     "about": {
-      "subtitle": "Développeur Full Stack | JavaScript | UX | API",
+      "subtitle": "Développeur Full-Stack | React, Node.js | IA et LLM",
       "description": [
-        "Salut ! Je suis Johan 👋, développeur web Full Stack passionné par la stack MERN.",
-        "Je conçois des interfaces réactives côté frontend et des API RESTful robustes côté backend avec des bases NoSQL.",
-        "Actuellement en 3ᵉ année de bachelor à l'ESGI, j'explore l'innovation avec JavaScript, Angular, WordPress et l'IA.",
-        "Je recherche un stage alterné de six mois en développement Full-Stack ou Frontend pour mettre mes compétences en pratique ! 🚀"
+        "Salut ! Je suis Johan 👋, développeur Full-Stack React et Node.js, en Mastère Architecture Logicielle à l'ESGI.",
+        "J'ai près de 2 ans d'expérience en équipe sur des applications en production : plateformes bancaires, application fiscale et application mobile utilisée par plus de 1 000 personnes.",
+        "Je travaille surtout avec TypeScript, React, Next.js, React Native, Angular et NestJS, et j'apprends à concevoir des outils métier qui intègrent l'IA.",
+        "Je recherche une alternance en développement Full-Stack ou Frontend, au rythme de 3 semaines en entreprise et 1 semaine à l'école. 🚀"
       ]
     },
     "projects": {
@@ -90,7 +127,7 @@
           "App-Venture est une plateforme full-stack innovante dédiée au partage d'idées de startups.",
           "Les utilisateurs peuvent soumettre leurs concepts entrepreneuriaux, recevoir des feedbacks de la communauté et collaborer sur des projets prometteurs.",
           "La plateforme offre un espace sécurisé pour l'échange d'idées avec des fonctionnalités de vote, commentaires et mise en relation.",
-          "Développé avec la stack MERN (MongoDB, Express, React, Node.js) pour une expérience utilisateur fluide et réactive."
+          "Développé avec Next.js 15, TypeScript, Sanity, NextAuth et Sentry."
         ]
       },
       "blogmern": {
@@ -110,9 +147,104 @@
     "gallery": "Galerie",
     "contact": "Me Contacter",
     "skills": "Compétences",
-    "funzone": "Zone Fun",
     "resume": "CV",
     "work": "Projets",
     "about": "À Propos"
+  },
+  "window": {
+    "close": "Fermer la fenêtre",
+    "minimize": "Réduire dans le dock",
+    "maximize": "Agrandir la fenêtre",
+    "restore": "Rétablir la taille"
+  },
+  "skills": {
+    "production": "En entreprise",
+    "project": "Projet",
+    "learning": "J’apprends",
+    "assistant": "Outil d’IA",
+    "learningText": "En cours d’apprentissage : pas encore utilisé en entreprise.",
+    "doc": "Documentation officielle"
+  },
+  "aboutMac": {
+    "title": "À propos de ce Mac",
+    "chip": {
+      "label": "Puce",
+      "value": "React / Node.js, TypeScript"
+    },
+    "memory": {
+      "label": "Mémoire",
+      "value": "Près de 2 ans d’expérience en équipe"
+    },
+    "system": {
+      "label": "Système",
+      "value": "Mastère Architecture Logicielle, ESGI"
+    },
+    "rhythm": {
+      "label": "Rythme",
+      "value": "3 semaines en entreprise, 1 semaine à l’école"
+    },
+    "location": {
+      "label": "Emplacement",
+      "value": "Paris et Île-de-France"
+    },
+    "resume": "Voir mon CV",
+    "experience": "Expériences",
+    "education": "Formations"
+  },
+  "widgets": {
+    "pick": "Choisir un jour",
+    "propose": "Proposer un entretien",
+    "available": "Disponible",
+    "job": "Alternance Full‑Stack",
+    "rhythm": "3 sem. entreprise, 1 sem. école",
+    "now": "En ce moment",
+    "learning": "J’apprends",
+    "phone": "Continuez sur votre téléphone",
+    "scan": "Visez le code avec l’appareil photo",
+    "qr": "QR code qui ouvre {{site}}"
+  },
+  "interview": {
+    "title": "Entretien",
+    "heading": "Dites-moi juste quand venir",
+    "intro": "Proposez un jour, je regarde si je peux et je vous réponds.",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "time": "À quelle heure ?",
+    "where": "Où ?",
+    "format": {
+      "onsite": "Dans vos locaux",
+      "video": "En visio",
+      "phone": "Par téléphone"
+    },
+    "company": "Votre entreprise (facultatif)",
+    "detail": {
+      "onsite": "Adresse",
+      "video": "Lien de la visio",
+      "phone": "Votre numéro"
+    },
+    "missingDate": "Choisissez d’abord un jour.",
+    "missingTime": "Il reste à choisir l’heure.",
+    "summary": "Entretien le {{date}} à {{time}}.",
+    "sent": "Votre messagerie s’ouvre avec le message prêt. Il ne reste qu’à l’envoyer. Rien ne s’ouvre ? Copiez le message.",
+    "send": "Préparer l’e-mail",
+    "copy": "Copier le message",
+    "copied": "Copié",
+    "copyFailed": "Copie refusée par le navigateur",
+    "mail": {
+      "subject": "Proposition d’entretien, {{date}} à {{time}}",
+      "hello": "Bonjour Johan,",
+      "intro": "Nous vous proposons un entretien pour une alternance.",
+      "date": "Date :",
+      "time": "Heure :",
+      "format": "Format :",
+      "company": "Entreprise :",
+      "colon": " :",
+      "end": "Pouvez-vous nous confirmer votre présence ?"
+    }
+  },
+  "gravity": {
+    "start": "Activer la gravité",
+    "reset": "Remettre en place",
+    "shake": "Faire tomber les icônes"
   }
 }

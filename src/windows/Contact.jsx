@@ -1,4 +1,3 @@
-import React from 'react'
 import {WindowControls} from "#components/index.js";
 import {socials} from "#constants/index.js";
 import WindowWrapper from "#hoc/WindowWrapper.jsx";
@@ -8,15 +7,15 @@ const Contact = () => {
     const { t } = useTranslation();
     return (
         <>
-            <div id={"window-header"}>
+            <div className="window-header">
                 <WindowControls target={"contact"}/>
                 <h2>{t('contact.title')}</h2>
             </div>
 
-            <div className={"p-5 space-y-5"}>
-                <img src={"/images/johan.jpg"} alt={"Johan Priso"} className={"w-20 rounded-full"} />
-                <h3>Connectons-nous !</h3>
-                <p>Une idée de projet ? Un bug à résoudre ? Ou juste envie de parler tech ? Je suis disponible !</p>
+            <div className={"mx-auto w-full max-w-2xl p-5 space-y-5"}>
+                <img src={"/images/mobile/johan.jpg"} alt={"Johan Priso"} className={"size-20 rounded-full object-cover object-[center_20%]"} />
+                <h3>{t('contact.heading')}</h3>
+                <p>{t('contact.text')}</p>
 
                 <ul>
                     {socials.map(({id, bg, link, icon, text}) => (

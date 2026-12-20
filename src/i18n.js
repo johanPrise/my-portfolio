@@ -5,27 +5,36 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
 
+const resources = {
+  en: { translation: en },
+  fr: { translation: fr },
+};
+
+// Garde <html lang> à jour pour les lecteurs d'écran et la traduction automatique
+i18n.on('languageChanged', (language) => {
+  document.documentElement.lang = language;
+});
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: {
-      en: {
-        translation: en,
-      },
-      fr: {
-        translation: fr,
-      },
-    },
-    lng: 'en', // default starting language
+    resources,
+    supportedLngs: Object.keys(resources),
     fallbackLng: 'en',
-    supportedLngs: ['en', 'fr'],
+    detection: {
+      // Le choix du visiteur d'abord, sinon la langue de son navigateur
+      order: ['localStorage', 'navigator'],
+      // Nouvelle clé : l'ancienne contient 'en' chez tous les anciens visiteurs, sans qu'ils l'aient choisi
+      lookupLocalStorage: 'portfolio-language',
+      caches: ['localStorage'],
+    },
     interpolation: {
-      escapeValue: false, // react already safes from xss
+      escapeValue: false, // React protège déjà le texte affiché
     },
     react: {
-        useSuspense: false
-    }
+      useSuspense: false,
+    },
   });
 
 export default i18n;

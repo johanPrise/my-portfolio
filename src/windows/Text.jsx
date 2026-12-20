@@ -19,7 +19,7 @@ const Text = () => {
 
     return (
         <div className={"flex flex-col h-full"}>
-            <div id={"window-header"}>
+            <div className="window-header">
                 <WindowControls target={"txtfile"} />
                 <h2>{data?.name || "Document.txt"}</h2>
             </div>

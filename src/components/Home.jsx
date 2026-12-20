@@ -1,43 +1,44 @@
-import React from 'react'
-import clsx from "clsx";
-import {useGSAP} from "@gsap/react";
-import gsap from "gsap";
-import {locations} from "#constants/index.js";
-import { Draggable } from "gsap/all";
-import useWindowStore from "#store/window.js";
-import useLocationStore from "#store/location.js";
+import { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import useDesktopGravity from '#gravity/useDesktopGravity.js'
+import Widgets from '#components/Widgets.jsx'
+import { locations } from '#constants/index.js'
+import useDesktopDrag from '#hooks/useDesktopDrag.js'
+import useOpenItem from '#hooks/useOpenItem.js'
+import useGravityStore from '#store/gravity.js'
 
-gsap.registerPlugin(Draggable);
-
-const projects = locations.work?.children ?? [];
 const Home = () => {
-    const {setActiveLocation} = useLocationStore();
-    const {openWindow} = useWindowStore();
+    const root = useRef(null)
+    const { isOn, start, stop } = useGravityStore()
+    const { t } = useTranslation()
+    const openItem = useOpenItem()
+    // Lancée assez fort, une icône s'envole et entraîne tout le bureau
+    const draggables = useDesktopDrag(root, start)
+    useDesktopGravity(root, draggables)
 
-    const handleOpenProjectFinder = (project) => {
-        setActiveLocation(project);
-        openWindow("finder");
-    }
-    useGSAP(() => {
-        Draggable.create(".folder");
-
-
-    }, []);
     return (
-        <section id={"home"}>
-            <ul>
-                {projects.map((project) => (
-                    <li
-                        key={project.id}
-                        className={clsx("group folder", project.windowPosition)}
-                        onDoubleClick={() => handleOpenProjectFinder(project)}
-                    >
-                        <img src={"/images/folder.png"} alt={project.name} />
-                        <p>{project.name}</p>
-                    </li>
-                ))}
+        <section id="home" ref={root}>
+            {isOn && (
+                <button type="button" className="gravity-reset glass-dark" onClick={stop}>{t('gravity.reset')}</button>
+            )}
+            <Widgets />
+            <ul className="project-icons" aria-label={t('dock.work')}>
+                {locations.work.children.map((project) => {
+                    const { Icon, label, colors } = project.shortcut
+                    return (
+                        <li key={project.id}>
+                            <button type="button" className="desktop-item project-icon" onClick={() => openItem(project)}>
+                                <span style={{ backgroundImage: `linear-gradient(${colors.join(', ')})` }}>
+                                    <Icon aria-hidden="true" />
+                                </span>
+                                {label}
+                            </button>
+                        </li>
+                    )
+                })}
             </ul>
         </section>
     )
 }
+
 export default Home

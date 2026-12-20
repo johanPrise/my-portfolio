@@ -68,7 +68,10 @@ body {
     }
 
     nav {
-        @apply fixed top-0 left-0 w-full z-50 flex justify-between items-center bg-white/50 backdrop-blur-3xl p-2 px-5 select-none;
+        @apply fixed top-0 left-0 w-full z-[5000] flex justify-between items-center h-10 px-5 text-white select-none;
+        /* Transparente comme sur macOS ; le léger dégradé garde le texte lisible */
+        background: linear-gradient(rgb(0 0 0 / 0.28), transparent);
+        text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
 
         div {
             @apply flex items-center max-sm:w-full max-sm:justify-center gap-5;
@@ -78,16 +81,25 @@ body {
             }
         }
 
-        ul {
-            @apply flex items-center gap-5 max-sm:hidden;
+        p {
+            @apply font-bold;
+        }
 
-            li a {
-                @apply text-sm cursor-pointer hover:underline focus:underline focus:outline-none transition-all;
-            }
+        ul {
+            @apply flex items-center gap-1 max-sm:hidden;
+        }
+
+        li {
+            @apply relative;
+        }
+
+        /* Les pictogrammes sont noirs dans leurs fichiers */
+        img {
+            filter: brightness(0) invert(1);
         }
 
         time {
-            @apply text-sm font-medium text-black;
+            @apply text-sm font-medium;
         }
     }
 }
@@ -110,10 +122,33 @@ body {
     }
 
     #dock {
-        @apply absolute bottom-5 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
+        @apply absolute bottom-3 left-1/2 -translate-x-1/2 z-[5000] select-none max-sm:hidden;
 
         .dock-container {
-            @apply bg-white/20 backdrop-blur-md justify-between rounded-2xl p-1.5 flex items-end gap-1.5;
+            @apply justify-between rounded-[1.4rem] px-2.5 pt-2 pb-3 flex items-end gap-2;
+            background: linear-gradient(160deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.08) 60%), rgb(255 255 255 / 0.14);
+            box-shadow:
+                inset 1px 1.5px 1px -0.5px rgb(255 255 255 / 0.7),
+                inset -1px -1.5px 1px -0.5px rgb(255 255 255 / 0.4),
+                0 0 0 0.5px rgb(0 0 0 / 0.2),
+                0 10px 30px rgb(0 0 0 / 0.25);
+            backdrop-filter: blur(14px) saturate(1.6);
+        }
+
+        .dock-dot {
+            @apply absolute -bottom-2 left-1/2 size-1 -translate-x-1/2 rounded-full bg-white;
+        }
+
+        .dock-separator {
+            @apply self-stretch w-px mx-1 bg-white/35;
+        }
+
+        .dock-tile {
+            @apply size-14 p-1.5 cursor-pointer;
+
+            img {
+                @apply size-full object-contain;
+            }
         }
 
         .tooltip {
@@ -129,252 +164,342 @@ body {
         }
     }
 
-    #window-controls {
-        @apply flex gap-2;
+    /* Style commun à toutes les fenêtres */
+    .mac-window {
+        @apply absolute bg-white text-gray-900 rounded-2xl overflow-hidden;
+        max-width: calc(100vw - 2rem);
+        top: var(--window-top);
+        /* S'arrête au-dessus du dock */
+        max-height: calc(100dvh - var(--window-top) - 6.5rem);
+        box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.2);
+        transition: box-shadow 200ms ease;
 
-        .close {
-            @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer;
+        &[open] {
+            @apply flex flex-col;
+        }
 
-            &:hover {
-                @apply bg-[#e5574e];
+        &[data-active="true"] {
+            box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.35), 0 24px 60px rgb(0 0 0 / 0.42);
+        }
+
+        > :not(.window-header) {
+            @apply flex-auto min-h-0 overflow-auto;
+        }
+
+        .sidebar {
+            @apply m-2 rounded-xl bg-gray-100;
+        }
+    }
+
+    .genie-stage {
+        @apply fixed inset-0 overflow-hidden pointer-events-none;
+        z-index: 4000;
+
+        > div {
+            @apply absolute top-0 left-0 overflow-hidden;
+            transform-origin: 0 0;
+            will-change: transform;
+        }
+
+        /* Le flou et les transitions, recopiés dans chaque bande, figeraient la page */
+        * {
+            backdrop-filter: none !important;
+            transition: none !important;
+        }
+    }
+
+    .window-controls {
+        @apply flex gap-2 relative z-10;
+
+        button {
+            @apply relative size-3 rounded-full cursor-pointer;
+
+            /* Zone de clic plus large que le bouton */
+            &::after {
+                @apply absolute -inset-1;
+                content: "";
             }
 
             &:focus-visible {
-                @apply outline-none ring-2 ring-[#ff6157] ring-offset-2 ring-offset-white;
+                @apply outline-2 outline-offset-2 outline-blue-500;
             }
+        }
+
+        svg {
+            @apply size-full opacity-0;
+            fill: none;
+            stroke: rgb(0 0 0 / 0.6);
+            stroke-width: 1.3;
+            stroke-linecap: round;
+        }
+
+        &:hover svg,
+        button:focus-visible svg {
+            @apply opacity-100;
+        }
+
+        .close {
+            @apply bg-[#ff6157];
         }
 
         .minimize {
-            @apply size-3.5 rounded-full bg-[#ffc030] cursor-pointer;
-
-            &:hover {
-                @apply bg-[#e6ad2b];
-            }
-
-            &:focus-visible {
-                @apply outline-none ring-2 ring-[#ffc030] ring-offset-2 ring-offset-white;
-            }
+            @apply bg-[#ffc030];
         }
 
         .maximize {
-            @apply size-3.5 rounded-full bg-[#2acb42] cursor-pointer;
-
-            &:hover {
-                @apply bg-[#26b73b];
-            }
-
-            &:focus-visible {
-                @apply outline-none ring-2 ring-[#2acb42] ring-offset-2 ring-offset-white;
-            }
+            @apply bg-[#2acb42];
         }
     }
 
-    #window-header {
-        @apply flex items-center justify-between px-4 py-3 rounded-t-lg bg-gray-50 border-b border-gray-200 select-none text-sm text-gray-400;
+    .mac-window[data-active="false"] .window-controls:not(:hover) button {
+        @apply bg-gray-400/60;
+    }
+
+    .window-header {
+        @apply relative flex flex-none items-center justify-between h-12 px-4 bg-white border-b border-black/8 select-none text-sm text-gray-500 cursor-grab active:cursor-grabbing;
+
+        h2 {
+            @apply absolute left-1/2 -translate-x-1/2 max-w-[60%] truncate text-[13px] font-semibold text-gray-800 pointer-events-none;
+        }
+    }
+
+    .mac-window[data-maximized="true"] .window-header {
+        @apply cursor-default;
+    }
+
+    .resource-icon {
+        @apply grid size-11 flex-none place-items-center rounded-xl;
+
+        img {
+            @apply size-3/5 object-contain;
+        }
     }
 
     #safari {
-        @apply w-4xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        --window-top: 6rem;
+        @apply w-4xl h-[38rem] absolute left-3/12;
+
+        .window-header {
+            @apply gap-4;
+        }
+
+        .browser-tools {
+            @apply flex flex-1 items-center gap-1;
+
+            > button {
+                @apply rounded-md p-1 text-gray-600 cursor-pointer hover:bg-gray-100 disabled:text-gray-300 disabled:cursor-default disabled:hover:bg-transparent;
+            }
+
+            > .window-controls + button {
+                @apply ml-5;
+            }
+
+            svg {
+                @apply size-5;
+            }
+
+            .window-controls svg {
+                @apply size-full;
+            }
+        }
+
+        .browser-tools-end {
+            @apply justify-end;
+        }
 
         .search {
-            @apply flex items-center gap-3 w-2/3 bg-white border border-gray-300 rounded-lg px-3 py-2 transition-colors;
+            @apply flex h-8 w-2/5 items-center gap-2 rounded-full bg-gray-100 px-3 text-gray-500;
 
             &:focus-within {
-                @apply border-blue-500 ring-2 ring-blue-500/30;
+                @apply bg-white outline-2 outline-blue-500;
             }
 
             input {
-                @apply placeholder:text-gray-400 outline-none bg-transparent w-full;
+                @apply w-full min-w-0 bg-transparent text-[13px] text-gray-900 outline-none select-text placeholder:text-gray-500;
+            }
 
-                &:focus {
-                    @apply outline-none caret-blue-500;
+            svg {
+                @apply size-4 flex-none;
+            }
+
+            button {
+                @apply cursor-pointer rounded-full hover:text-gray-900;
+            }
+        }
+
+        .browser {
+            @apply flex overflow-hidden;
+        }
+
+        .sidebar {
+            @apply flex w-48 flex-none flex-col gap-0.5 overflow-y-auto p-3;
+
+            h2 {
+                @apply px-2 pb-1 text-xs font-medium text-gray-500;
+            }
+
+            button {
+                @apply cursor-pointer rounded-md px-2 py-1.5 text-left text-sm text-gray-700 hover:bg-gray-200;
+
+                &[aria-current] {
+                    @apply bg-blue-100 font-medium text-blue-700;
                 }
             }
         }
 
-        .bento-container {
-            @apply bg-gradient-to-br from-slate-50 to-slate-100 p-6;
+        .browser-page {
+            @apply min-w-0 flex-1 overflow-y-auto px-6 pt-4 pb-8;
 
-            .bento-header {
-                @apply mb-5;
+            h2 {
+                @apply text-2xl font-bold;
+            }
 
-                h2 {
-                    @apply text-xl font-bold text-slate-800;
+            h2 + p {
+                @apply mt-1 text-sm text-gray-600;
+            }
+
+            h3 {
+                @apply mt-6 mb-2 text-sm font-semibold text-gray-900;
+            }
+
+            section:first-child h3 {
+                @apply mt-0;
+            }
+        }
+
+        .resource-grid {
+            @apply -mx-2 grid gap-1;
+            grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+
+            button {
+                @apply flex w-full cursor-pointer items-center gap-3 rounded-xl p-2 text-left hover:bg-gray-100;
+            }
+
+            span:last-child {
+                @apply min-w-0;
+            }
+
+            strong,
+            small {
+                @apply block truncate;
+            }
+
+            strong {
+                @apply text-sm font-medium;
+            }
+
+            small {
+                @apply text-xs text-gray-500;
+            }
+        }
+
+        .resource-page {
+            @apply max-w-2xl pt-2;
+
+            header {
+                @apply flex items-center gap-4;
+
+                > div {
+                    @apply min-w-0 flex-1;
                 }
 
                 p {
-                    @apply text-sm text-slate-500 mt-1;
+                    @apply truncate;
+                }
+
+                .resource-icon {
+                    @apply size-16 rounded-2xl;
+                }
+
+                a {
+                    @apply flex flex-none items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700;
                 }
             }
 
-            .bento-grid {
-                @apply grid grid-cols-3 grid-rows-2 gap-3 h-72;
+            section h3 {
+                @apply mt-8;
             }
 
-            .bento-card {
-                @apply relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-300;
-                @apply hover:scale-[1.02] hover:shadow-xl;
+            section p {
+                @apply text-[15px] leading-relaxed text-gray-700;
+            }
 
-                &.bento-card-1 {
-                    @apply col-span-2 row-span-2 bg-gradient-to-br from-violet-500 to-purple-600;
-                }
+            li + li {
+                @apply mt-4;
+            }
 
-                &.bento-card-2 {
-                    @apply col-span-1 row-span-1 bg-gradient-to-br from-emerald-400 to-teal-500;
-                }
+            h4 {
+                @apply text-[15px] font-medium;
 
-                &.bento-card-3 {
-                    @apply col-span-1 row-span-1 bg-gradient-to-br from-amber-400 to-orange-500;
-                }
-
-                .bento-card-bg {
-                    @apply absolute inset-0 opacity-20;
-
-                    img {
-                        @apply w-full h-full object-cover;
-                    }
-                }
-
-                .bento-card-content {
-                    @apply relative z-10 p-4 h-full flex flex-col justify-between text-white;
-
-                    .bento-icon {
-                        @apply w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center;
-                    }
-
-                    h3 {
-                        @apply font-semibold text-sm leading-tight;
-                    }
-
-                    .bento-link {
-                        @apply text-xs opacity-80 flex items-center gap-1 hover:opacity-100 transition-opacity;
-                    }
-                }
-
-                &.bento-card-1 .bento-card-content {
-                    h3 {
-                        @apply text-lg;
-                    }
+                span {
+                    @apply ml-1 text-sm font-normal text-gray-500;
                 }
             }
+        }
+
+        button:focus-visible,
+        .browser a:focus-visible {
+            @apply outline-2 outline-blue-500;
         }
     }
 
     #terminal {
-        @apply w-xl absolute top-32 left-1/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        --window-top: 6rem;
+        @apply w-4xl absolute left-2/12 bg-[#16161c] text-[#d6d6de];
 
-        h2 {
-            @apply font-bold text-sm text-center w-full;
-        }
-
-        .techstack {
-            @apply text-sm font-roboto p-5;
-
-            .label {
-                @apply flex items-center ms-10 mt-7;
-            }
-
-            .content {
-                @apply py-5 my-5 border-y border-dashed space-y-1;
-
-                li {
-                    .check {
-                        @apply text-[#00A154] w-5;
-                    }
-
-                    h3 {
-                        @apply font-semibold text-[#00A154] w-32 ms-5;
-                    }
-
-                    ul {
-                        @apply flex items-center gap-3;
-                    }
-                }
-            }
-
-            .footnote {
-                @apply text-[#00A154] space-y-1;
-
-                p {
-                    @apply flex items-center;
-
-                    svg {
-                        @apply w-5 me-5;
-                    }
-                }
-            }
-        }
-    }
-
-    #trash {
-        @apply w-sm absolute top-40 right-20 bg-gradient-to-br from-slate-900 to-slate-800 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-
-        #window-header {
-            @apply bg-slate-800/50 border-b border-slate-700;
+        .window-header {
+            @apply bg-[#26262e] border-black/40 text-gray-300;
 
             h2 {
-                @apply font-bold text-sm text-center w-full text-white;
+                @apply text-gray-200;
             }
         }
 
-        .trash-content {
-            @apply p-5 space-y-4;
+        .terminal-body {
+            @apply grid grid-cols-[1fr_1.35fr] h-[min(34rem,calc(100vh-14rem))] font-roboto text-[13px] leading-relaxed;
 
-            .trash-header {
-                @apply flex items-center gap-3 text-white;
+            &[data-playing="true"] {
+                @apply grid-cols-1;
+            }
+        }
 
-                h3 {
-                    @apply font-bold text-lg;
-                }
+        .terminal-list {
+            @apply p-5 overflow-y-auto;
+            @apply border-r border-white/10;
+        }
 
-                p {
-                    @apply text-xs text-slate-400;
-                }
+        .terminal-list h3 {
+            @apply mb-1 text-[#a5a5b4];
+        }
+
+        .terminal-list section + section {
+            @apply mt-4;
+        }
+
+        .terminal-list ul {
+            @apply flex flex-wrap gap-x-1 gap-y-0.5 -ml-1.5;
+        }
+
+        .terminal-list button {
+            @apply px-1.5 py-0.5 rounded cursor-pointer text-[#8ec7ff] hover:bg-white/10;
+
+            &[data-level="learning"] {
+                @apply text-[#e3b341];
             }
 
-            .fun-card {
-                @apply bg-slate-700/50 rounded-xl p-4 border border-slate-600 transition-all duration-300;
-
-                &.spinning {
-                    @apply opacity-50 scale-95;
-                }
-
-                .fun-icon {
-                    @apply w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white mb-3;
-                }
-
-                .fun-text {
-                    @apply text-white text-sm leading-relaxed mb-2;
-                }
-
-                .fun-author {
-                    @apply text-xs text-slate-400 italic;
-                }
+            &[aria-pressed="true"] {
+                @apply bg-[#8ec7ff] text-[#16161c] font-semibold;
             }
 
-            .refresh-btn {
-                @apply w-full py-2 px-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-medium text-sm;
-                @apply flex items-center justify-center gap-2 transition-all duration-200;
-                @apply hover:from-purple-600 hover:to-pink-600 hover:shadow-lg;
-                @apply disabled:opacity-50 disabled:cursor-not-allowed;
-            }
-
-            .trash-footer {
-                @apply text-center pt-2 border-t border-slate-700;
-
-                p {
-                    @apply text-xs text-slate-500;
-                }
+            &:focus-visible {
+                @apply outline-2 outline-[#8ec7ff] outline-offset-1;
             }
         }
     }
 
     #contact {
-        @apply max-w-2xl absolute top-60 left-5/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-
-        h2 {
-            @apply font-bold text-sm text-center w-full;
-        }
+        --window-top: 13rem;
+        @apply w-2xl absolute left-4/12;
 
         h3 {
             @apply text-xl font-semibold;
@@ -398,10 +523,11 @@ body {
     }
 
     #photos {
-        @apply max-w-3xl absolute top-96 left-1/2 -translate-y-1/2 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        --window-top: 7rem;
+        @apply w-3xl absolute left-1/4;
 
         .sidebar {
-            @apply w-3/12 flex-none bg-gray-50 border-r border-gray-200 flex flex-col p-5;
+            @apply w-3/12 flex-none flex flex-col p-3;
 
             h2 {
                 @apply text-xs font-medium text-gray-400 mb-1;
@@ -410,10 +536,6 @@ body {
             ul {
                 li {
                     @apply flex space-y-1 items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-colors;
-
-                    &:first-child {
-                        @apply bg-blue-100 text-blue-700;
-                    }
 
                     img {
                         @apply w-4;
@@ -429,10 +551,16 @@ body {
         .gallery {
             @apply p-5;
 
-            ul {
-                @apply grid grid-cols-5 grid-rows-5 gap-2.5;
+            > ul:first-child {
+                @apply grid grid-cols-5 grid-rows-5 gap-2.5 aspect-[4/3];
 
                 li {
+                    @apply min-h-0;
+
+                    > div {
+                        @apply size-full;
+                    }
+
                     img {
                         @apply size-full object-cover rounded-lg;
                     }
@@ -449,7 +577,7 @@ body {
                         @apply row-start-4 row-span-2 col-start-3 col-span-3;
                     }
 
-                    &:last-child {
+                    &:nth-child(4) {
                         @apply row-start-4 row-span-2 col-start-1 col-span-2;
                     }
                 }
@@ -458,20 +586,20 @@ body {
     }
 
     #resume {
-        @apply w-fit h-fit absolute top-16 left-7/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        --window-top: 3.5rem;
+        @apply w-[612px] h-[890px] absolute left-5/12;
 
-        #window-header {
-            h2 {
-                @apply font-bold text-sm text-center flex-1;
-            }
+        .react-pdf__Page {
+            @apply mx-auto w-fit;
         }
     }
 
     #finder {
-        @apply absolute w-3xl h-[70vh] left-40 top-20 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl;
+        --window-top: 5rem;
+        @apply absolute w-3xl h-[70vh] left-52;
 
         .sidebar {
-            @apply w-48 bg-gray-50 border-r border-gray-200 flex flex-col p-5 space-y-3 overflow-y-auto h-full;
+            @apply w-48 flex flex-col p-3 space-y-3 overflow-y-auto;
 
             h3 {
                 @apply text-xs font-medium text-gray-400 mb-1;
@@ -495,7 +623,7 @@ body {
         }
 
         .content {
-            @apply flex-1 p-8 bg-white max-w-2xl relative;
+            @apply flex-1 p-8 bg-white relative;
 
             li {
                 @apply absolute flex items-center flex-col gap-3;
@@ -512,17 +640,17 @@ body {
     }
 
     #txtfile {
-        @apply w-md absolute top-36 right-32 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-
-        h2 {
-            @apply font-bold text-sm text-center w-full;
-        }
+        --window-top: 9rem;
+        @apply w-md absolute;
+        /* À 8rem du bord droit, mais accrochée à gauche : sinon, agrandie, elle sort de l'écran */
+        left: calc(100% - 28rem - 8rem);
     }
 
     #imgfile {
-        @apply w-xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        --window-top: 10rem;
+        @apply w-xl absolute left-2/12;
 
-        #window-header {
+        .window-header {
             p {
                 @apply font-bold text-[#5f6266];
             }
@@ -538,37 +666,539 @@ body {
     }
 
     #home {
-        @apply relative z-0 max-sm:hidden;
+        @apply absolute inset-x-0 top-10 z-0 max-sm:hidden;
+    }
 
-        ul {
+    .project-icons {
+        @apply absolute top-4 right-4 flex flex-col gap-3;
+    }
+
+    .project-icon {
+        @apply flex w-24 cursor-pointer flex-col items-center gap-1.5 rounded-xl p-2 text-center text-[13px] font-medium text-white select-none;
+        text-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
+
+        > span {
+            @apply grid size-14 place-items-center rounded-[0.9rem] shadow-lg;
+        }
+
+        svg {
+            @apply size-7;
+            filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+        }
+
+        &:hover {
+            @apply bg-white/12;
+        }
+    }
+
+    .widgets {
+        @apply absolute top-4 left-5 grid grid-cols-2 gap-4;
+        width: 21rem;
+    }
+
+    .widget {
+        @apply flex h-40 flex-col rounded-[1.4rem] p-4 text-left text-[13px] leading-snug text-white select-none;
+        background: rgb(18 20 60 / 0.55);
+        box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.28), 0 8px 24px rgb(0 0 0 / 0.2);
+
+        strong {
+            @apply text-base leading-tight font-semibold;
+        }
+    }
+
+    .widget-interview {
+        @apply col-span-2 h-44 cursor-pointer flex-row gap-4;
+    }
+
+    .widget-pitch {
+        @apply flex min-w-0 flex-1 flex-col gap-1;
+
+        strong {
+            @apply mt-2;
+        }
+    }
+
+    .widget-action {
+        @apply mt-auto self-start whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#1c1f4a];
+    }
+
+    .widget-calendar {
+        @apply flex w-36 flex-none flex-col;
+
+        > b {
+            @apply mb-1 text-[11px] font-semibold text-[#ff9a92] uppercase;
+        }
+    }
+
+    .widget-days {
+        @apply grid flex-1 grid-cols-7 place-items-center text-[10px] font-medium;
+
+        small {
+            @apply text-white/65;
+        }
+
+        span {
+            @apply grid size-[18px] place-items-center rounded-full text-white/55;
+        }
+
+        [data-date] {
+            @apply text-white hover:bg-white hover:text-[#1c1f4a];
+        }
+
+        [data-today="true"] {
+            @apply bg-[#d92d20] font-bold text-white;
+        }
+
+        [data-proposed="true"] {
+            @apply bg-[#7ee787] font-bold text-[#10240f];
+        }
+    }
+
+    .widget-live {
+        @apply flex items-center gap-1.5 font-medium text-[#7ee787];
+
+        &::before {
+            @apply size-2 rounded-full bg-current;
+            content: "";
+        }
+    }
+
+    .widget-now {
+        @apply col-span-2 cursor-pointer gap-1;
+    }
+
+    .widget-phone {
+        @apply col-span-2 h-auto cursor-grab flex-row items-stretch gap-4 p-3 active:cursor-grabbing;
+
+        img {
+            @apply size-30 flex-none rounded-xl;
+        }
+
+        > span {
+            @apply flex min-w-0 flex-1 flex-col gap-1 py-1;
+        }
+
+        b {
+            @apply mt-auto font-semibold text-[#b9c6ff];
+        }
+    }
+
+    .widget-label {
+        @apply text-[11px] font-semibold text-[#b9c6ff];
+    }
+
+    .widget-tags {
+        @apply mt-auto flex items-center gap-1.5 text-white/80;
+
+        em {
+            @apply rounded-full bg-white/15 px-2 py-0.5 text-xs text-white not-italic;
+        }
+    }
+
+    [data-gravity-item] {
+        @apply cursor-grab touch-none select-none active:cursor-grabbing;
+        will-change: transform;
+    }
+
+    .gravity-reset {
+        @apply fixed top-14 left-1/2 z-10 -translate-x-1/2 cursor-pointer rounded-full px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-white;
+    }
+
+    .desktop-item:focus-visible {
+        @apply outline-2 outline-offset-2 outline-white;
+    }
+
+    /* Le titre au centre garde sa place : une colonne de widgets, puis aucune */
+    @media (max-width: 1240px) {
+        .widgets {
+            @apply grid-cols-1;
+            width: 10rem;
+        }
+
+        .widget-interview {
+            @apply col-span-1 h-auto flex-col;
+        }
+
+        .widget-calendar {
+            @apply h-36 w-full;
+        }
+
+        .widget-now {
+            @apply hidden;
+        }
+
+        .widget-phone {
+            @apply col-span-1 flex-col gap-2;
+
+            img {
+                @apply h-auto w-full;
+            }
+
+            > span > span {
+                @apply hidden;
+            }
+        }
+    }
+
+    /* Écran trop bas : le QR code passerait derrière le dock */
+    @media (max-height: 679px) {
+        .widget-phone {
+            @apply hidden;
+        }
+    }
+
+    @media (max-width: 980px) {
+        .widgets {
+            @apply hidden;
+        }
+    }
+
+    .nav-link,
+    .nav-icon,
+    .apple-menu > button {
+        @apply cursor-pointer rounded-md px-2 py-1 text-sm hover:bg-white/20 aria-expanded:bg-white/25 focus-visible:outline-2 focus-visible:outline-white;
+    }
+
+    .nav-tip {
+        @apply pointer-events-none invisible absolute top-10 left-1/2 block w-max -translate-x-1/2 rounded bg-black px-3 py-2 text-xs text-white shadow-xl;
+        text-shadow: none;
+    }
+
+    .nav-icon:hover + .nav-tip,
+    .nav-icon:focus-visible + .nav-tip {
+        animation: nav-tip 4s;
+    }
+
+    /* Visible 4 secondes, puis l'infobulle se retire */
+    @keyframes nav-tip {
+        from,
+        to {
+            visibility: visible;
+        }
+    }
+
+    .apple-menu {
+        @apply relative;
+    }
+
+    .glass-dark {
+        @apply text-white;
+        background: linear-gradient(160deg, rgb(255 255 255 / 0.1), transparent 45%), rgb(26 26 48 / 0.78);
+        box-shadow:
+            inset 1px 1.5px 1px -0.5px rgb(255 255 255 / 0.4),
+            inset -1px -1px 1px -0.5px rgb(255 255 255 / 0.2),
+            0 0 0 0.5px rgb(0 0 0 / 0.5),
+            0 24px 70px rgb(0 0 0 / 0.5);
+        backdrop-filter: blur(30px) saturate(1.8);
+    }
+
+    .spotlight-layer {
+        @apply fixed inset-0 z-[9999] flex items-start justify-center px-4 pt-[20vh];
+    }
+
+    .spotlight {
+        @apply w-full max-w-3xl overflow-hidden rounded-[1.75rem];
+        animation: spotlight-in 260ms cubic-bezier(0.32, 0.72, 0, 1);
+
+        > p {
+            @apply border-t border-white/15 p-5 text-center text-white/70;
+        }
+    }
+
+    @keyframes spotlight-in {
+        from {
+            opacity: 0;
+            transform: scale(0.94);
+        }
+    }
+
+    .spotlight-field {
+        @apply flex h-16 items-center gap-3.5 px-5;
+
+        svg {
+            @apply size-6 flex-none text-white/70;
+        }
+
+        input {
+            @apply min-w-0 flex-1 bg-transparent text-xl caret-blue-400 outline-none placeholder:text-white/55;
+        }
+
+        button {
+            @apply cursor-pointer rounded-md bg-white/15 px-2 py-0.5 text-xs text-white/80 hover:bg-white/25;
+        }
+    }
+
+    .spotlight-apps {
+        @apply grid grid-cols-8 gap-1 border-t border-white/15 p-3;
+
+        button {
+            @apply flex cursor-pointer flex-col items-center gap-1.5 rounded-xl px-1 py-2 text-center text-xs leading-tight text-white/90 hover:bg-white/12;
+        }
+
+        img {
+            @apply size-11 object-contain;
+        }
+    }
+
+    .spotlight-results {
+        @apply max-h-[50vh] overflow-y-auto border-t border-white/15 p-2;
+
+        li {
+            @apply flex h-12 cursor-pointer items-center gap-3 rounded-xl px-3;
+
+            &[aria-selected="true"] {
+                @apply bg-blue-600;
+            }
+        }
+
+        span {
+            @apply grid size-8 flex-none place-items-center rounded-lg;
+        }
+
+        img {
+            @apply size-7 object-contain;
+        }
+
+        .spotlight-logo img {
+            @apply size-5;
+        }
+
+        strong {
+            @apply min-w-0 flex-1 truncate text-[15px] font-medium;
+        }
+
+        small {
+            @apply text-xs text-white/70;
+        }
+
+        [aria-selected="true"] small {
+            @apply text-white;
+        }
+    }
+
+    .spotlight button:focus-visible {
+        @apply outline-2 outline-white;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .spotlight {
+            animation: none;
+        }
+    }
+
+    .apple-menu-list {
+        @apply absolute top-full left-0 mt-2 flex w-56 flex-col items-stretch gap-0 rounded-xl p-1.5 text-sm;
+        text-shadow: none;
+
+        button {
+            @apply cursor-pointer rounded-md px-2.5 py-1 text-left outline-none hover:bg-blue-600 hover:text-white focus:bg-blue-600 focus:text-white;
+        }
+
+        [role="group"] {
+            @apply flex flex-col items-stretch gap-0;
+        }
+
+        [role="group"] + [role="group"] {
+            @apply mt-1 border-t border-white/20 pt-1;
+        }
+    }
+
+    #interview {
+        --window-top: 6rem;
+        @apply absolute w-3xl left-1/4;
+
+        .interview {
+            @apply grid grid-cols-2;
+        }
+
+        section {
+            @apply p-6;
+        }
+
+        section + section {
+            @apply flex flex-col bg-gray-50;
+        }
+
+        h3 {
+            @apply text-2xl leading-tight font-bold;
+        }
+
+        h3 + p {
+            @apply mt-2 text-sm text-gray-600;
+        }
+
+        h4,
+        label {
+            @apply text-[13px] font-medium text-gray-700;
+        }
+
+        h4 + div {
+            @apply mt-2 mb-5;
+        }
+
+        button:not(.window-controls button) {
+            @apply cursor-pointer disabled:cursor-default;
+        }
+
+        .interview-month {
+            @apply mt-6 mb-3 flex items-center gap-1;
+
+            strong {
+                @apply flex-1 font-semibold first-letter:uppercase;
+            }
+
+            button {
+                @apply rounded-md p-1 hover:bg-gray-100 disabled:bg-transparent disabled:text-gray-300;
+            }
+
+            svg {
+                @apply size-5;
+            }
+        }
+
+        .interview-days {
+            @apply grid grid-cols-7 place-items-center gap-y-1 text-sm;
+
+            span {
+                @apply text-xs text-gray-500;
+            }
+
+            button {
+                @apply size-10 rounded-full font-medium hover:bg-blue-100 disabled:bg-transparent disabled:font-normal disabled:text-gray-400;
+
+                &[data-today="true"] {
+                    @apply text-red-600 ring-1 ring-red-300;
+                }
+
+                &[aria-pressed="true"] {
+                    @apply bg-blue-600 text-white;
+                }
+            }
+        }
+
+        .interview-choices {
+            @apply flex flex-wrap gap-2;
+
+            button {
+                @apply rounded-full bg-white px-3 py-1.5 text-[13px] font-medium ring-1 ring-gray-300 hover:bg-blue-50;
+
+                &[aria-pressed="true"] {
+                    @apply bg-blue-600 text-white ring-blue-600;
+                }
+            }
+        }
+
+        label {
+            @apply mb-3 block;
+        }
+
+        input {
+            @apply mt-1 block w-full rounded-lg bg-white px-3 py-2 text-sm text-gray-900 ring-1 ring-gray-300 outline-none focus:ring-2 focus:ring-blue-500;
+        }
+
+        .interview-summary {
+            @apply mt-auto min-h-10 pt-2 text-[13px] leading-snug text-gray-700;
+        }
+
+        .interview-actions {
+            @apply mt-3 flex flex-wrap gap-2;
+
+            > * {
+                @apply flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium;
+            }
+
+            a,
+            .interview-send {
+                @apply bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-300 disabled:text-gray-600;
+            }
+
+            button:not(.interview-send) {
+                @apply bg-gray-200 hover:bg-gray-300;
+            }
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            @apply outline-2 outline-offset-2 outline-blue-500;
+        }
+    }
+
+    #aboutmac {
+        --window-top: 7rem;
+        @apply absolute w-3xl left-1/4;
+
+        .about-mac {
+            @apply grid grid-cols-2;
+        }
+
+        section {
+            @apply p-6;
+        }
+
+        .about-identity {
+            @apply flex flex-col items-center text-center;
+
+            img {
+                @apply size-28 rounded-full object-cover object-[center_20%];
+            }
+
+            h3 {
+                @apply mt-3 text-2xl font-bold;
+            }
+
+            > p {
+                @apply text-sm text-gray-600;
+            }
+
+            dl {
+                @apply my-5 w-full space-y-2 text-[13px];
+
+                div {
+                    @apply grid grid-cols-[5.5rem_1fr] gap-3;
+                }
+
+                dt {
+                    @apply text-right font-medium;
+                }
+
+                dd {
+                    @apply text-left text-gray-600;
+                }
+            }
+
+            button {
+                @apply mt-auto cursor-pointer rounded-full bg-gray-200 px-4 py-1.5 text-[13px] font-medium hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-blue-500;
+            }
+        }
+
+        .about-career {
+            h3 {
+                @apply mb-3 text-sm font-semibold text-gray-500;
+            }
+
+            ol {
+                @apply mb-6 ml-1.5 space-y-4 border-l border-gray-300 last:mb-0;
+            }
+
             li {
-                @apply absolute z-0 select-none flex items-center flex-col;
+                @apply relative pl-5;
 
-                img {
-                    @apply p-1 rounded-md;
+                &::before {
+                    @apply absolute top-1.5 -left-[5px] size-2.5 rounded-full bg-blue-600;
+                    content: "";
                 }
+            }
 
-                /* Match hover and keyboard focus indicators */
-                &:hover img,
-                &:focus img,
-                &:focus-visible img {
-                    @apply bg-gray-950/10;
-                }
+            h4 {
+                @apply text-sm font-semibold;
+            }
 
-                p {
-                    @apply text-sm text-white text-center px-1 rounded-md transition-colors max-w-40;
-                }
+            p {
+                @apply text-[13px] text-gray-700;
+            }
 
-                &:hover p,
-                &:focus p,
-                &:focus-visible p {
-                    @apply bg-blue-500;
-                }
-
-                /* Visible focus ring for keyboard users */
-                &:focus-visible {
-                    @apply outline-none ring-2 ring-blue-400 ring-offset-2 ring-offset-transparent rounded-md;
-                }
+            time {
+                @apply text-xs text-gray-500;
             }
         }
     }
