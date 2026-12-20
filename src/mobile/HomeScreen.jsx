@@ -1,7 +1,8 @@
-import { ChevronRight, Search } from 'lucide-react'
+import { ChevronRight, Search, Vibrate } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import AppButton from '#mobile/AppButton.jsx'
 import LanguageButton from '#mobile/LanguageButton.jsx'
+import RoundButton from '#mobile/RoundButton.jsx'
 import { DOCK_APPS, HOME_APPS } from '#mobile/apps.js'
 import { PROJECTS, getSummary } from '#mobile/projects.js'
 
@@ -61,7 +62,7 @@ const ProjectsWidget = ({ onOpen }) => {
 }
 
 /** onOpen(element, section, projectId) : ouvre une app depuis l'élément touché. */
-const HomeScreen = ({ homeRef, headingRef, searchButtonRef, inert, onOpen, onSearch, onLanguageSwitch }) => {
+const HomeScreen = ({ homeRef, headingRef, searchButtonRef, inert, gravity, onOpen, onSearch, onLanguageSwitch }) => {
     const { t } = useTranslation()
 
     return (
@@ -72,7 +73,16 @@ const HomeScreen = ({ homeRef, headingRef, searchButtonRef, inert, onOpen, onSea
                 <ProjectsWidget onOpen={onOpen} />
             </div>
 
+            {gravity.isOn && (
+                <button type="button" className="mobile-glass mobile-gravity-reset" onClick={gravity.stop}>
+                    {t('gravity.reset')}
+                </button>
+            )}
+
             <div className="mobile-home-tools">
+                <RoundButton label={t('gravity.shake')} onClick={gravity.start}>
+                    <Vibrate aria-hidden="true" size={20} />
+                </RoundButton>
                 <button type="button" ref={searchButtonRef} className="mobile-glass mobile-search-pill" onClick={onSearch}>
                     <Search aria-hidden="true" size={14} strokeWidth={2.6} />
                     {t('mobile.searchApps')}

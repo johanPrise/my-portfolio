@@ -238,5 +238,10 @@
       "colon": " :",
       "end": "Pouvez-vous nous confirmer votre présence ?"
     }
+  },
+  "gravity": {
+    "start": "Activer la gravité",
+    "reset": "Remettre en place",
+    "shake": "Faire tomber les icônes"
   }
 }

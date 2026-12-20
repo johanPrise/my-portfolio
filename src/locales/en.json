@@ -238,5 +238,10 @@
       "colon": ":",
       "end": "Could you confirm that you can make it?"
     }
+  },
+  "gravity": {
+    "start": "Turn gravity on",
+    "reset": "Put everything back",
+    "shake": "Make the icons fall"
   }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import useGravityStore from '#store/gravity.js'
 import useWindowStore from '#store/window.js'
 
 // Un groupe par bloc, séparés par un trait
@@ -16,6 +17,7 @@ const WINDOW_GROUPS = [
 const AppleMenu = () => {
     const { t } = useTranslation()
     const openWindow = useWindowStore((state) => state.openWindow)
+    const gravity = useGravityStore()
     const [isOpen, setIsOpen] = useState(false)
     const root = useRef(null)
     const trigger = useRef(null)
@@ -44,10 +46,14 @@ const AppleMenu = () => {
         }
     }
 
-    const choose = (windowKey) => {
+    const choose = (action) => {
         setIsOpen(false)
-        openWindow(windowKey)
+        action()
     }
+
+    const renderItem = (label, action) => (
+        <button key={label} type="button" role="menuitem" onClick={() => choose(action)}>{label}</button>
+    )
 
     return (
         <div className="apple-menu" ref={root} onKeyDown={onKeyDown}>
@@ -65,13 +71,14 @@ const AppleMenu = () => {
                 <div className="apple-menu-list glass-dark" role="menu">
                     {WINDOW_GROUPS.map((group) => (
                         <div key={group[0].windowKey} role="group">
-                            {group.map(({ windowKey, labelKey }) => (
-                                <button key={windowKey} type="button" role="menuitem" onClick={() => choose(windowKey)}>
-                                    {t(labelKey)}
-                                </button>
-                            ))}
+                            {group.map(({ windowKey, labelKey }) => renderItem(t(labelKey), () => openWindow(windowKey)))}
                         </div>
                     ))}
+                    <div role="group">
+                        {gravity.isOn
+                            ? renderItem(t('gravity.reset'), gravity.stop)
+                            : renderItem(t('gravity.start'), () => gravity.start())}
+                    </div>
                 </div>
             )}
         </div>

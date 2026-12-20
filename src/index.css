@@ -777,6 +777,15 @@ body {
         }
     }
 
+    [data-gravity-item] {
+        @apply cursor-grab touch-none select-none active:cursor-grabbing;
+        will-change: transform;
+    }
+
+    .gravity-reset {
+        @apply fixed top-14 left-1/2 z-10 -translate-x-1/2 cursor-pointer rounded-full px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-white;
+    }
+
     .desktop-item:focus-visible {
         @apply outline-2 outline-offset-2 outline-white;
     }

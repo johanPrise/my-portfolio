@@ -7,6 +7,7 @@ import SearchScreen from '#mobile/SearchScreen.jsx'
 import StatusBar from '#mobile/StatusBar.jsx'
 import useToast from '#mobile/island/useToast.js'
 import useMobileMotion from '#mobile/useMobileMotion.js'
+import useMobileGravity from '#gravity/useMobileGravity.js'
 import './MobileExperience.css'
 
 const HOME = 'home'
@@ -29,6 +30,7 @@ const MobileExperience = () => {
         isSearchOpen,
         onClosed: () => setSection(HOME),
     })
+    const gravity = useMobileGravity({ homeRef, isHome })
 
     // Le focus suit l'écran affiché, pour le clavier et les lecteurs d'écran
     useEffect(() => {
@@ -63,6 +65,7 @@ const MobileExperience = () => {
                 headingRef={homeHeadingRef}
                 searchButtonRef={searchButtonRef}
                 inert={isSearchOpen || !isHome}
+                gravity={gravity}
                 onOpen={openApp}
                 onSearch={() => setIsSearchOpen(true)}
                 onLanguageSwitch={notifyLanguage}
