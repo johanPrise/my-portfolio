@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import AppWindow from '#mobile/AppWindow.jsx'
+import DynamicIsland from '#mobile/island/DynamicIsland.jsx'
 import HomeScreen from '#mobile/HomeScreen.jsx'
 import SearchScreen from '#mobile/SearchScreen.jsx'
 import StatusBar from '#mobile/StatusBar.jsx'
+import useToast from '#mobile/island/useToast.js'
 import useMobileMotion from '#mobile/useMobileMotion.js'
 import './MobileExperience.css'
 
@@ -18,6 +20,7 @@ const MobileExperience = () => {
     const pageHeadingRef = useRef(null)
     const searchButtonRef = useRef(null)
     const previousView = useRef({ section, isSearchOpen })
+    const { toast, notify } = useToast()
     const { t } = useTranslation()
     const isHome = section === HOME
 
@@ -42,13 +45,17 @@ const MobileExperience = () => {
 
     const openApp = (element, nextSection, nextProjectId = null) => {
         setIsSearchOpen(false)
+        if (nextSection === section) return
         setOrigin(element)
         setProjectId(nextProjectId)
         setSection(nextSection)
     }
 
+    const notifyLanguage = (name) => notify('language', name)
+
     return (
         <div className="mobile-experience" ref={rootRef} data-view={isHome ? HOME : 'app'}>
+            <DynamicIsland toast={toast} onOpenApp={openApp} />
             <StatusBar />
 
             <HomeScreen
@@ -58,6 +65,7 @@ const MobileExperience = () => {
                 inert={isSearchOpen || !isHome}
                 onOpen={openApp}
                 onSearch={() => setIsSearchOpen(true)}
+                onLanguageSwitch={notifyLanguage}
             />
 
             {!isHome && (
@@ -66,8 +74,9 @@ const MobileExperience = () => {
                     section={section}
                     windowRef={windowRef}
                     headingRef={pageHeadingRef}
-                    pageProps={{ projectId }}
+                    pageProps={{ projectId, onDownload: () => notify('download', t('mobile.island.download')) }}
                     onClose={closeApp}
+                    onLanguageSwitch={notifyLanguage}
                 />
             )}
 

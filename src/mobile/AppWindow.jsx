@@ -22,7 +22,7 @@ const PAGES = {
 }
 
 /** Une app ouverte. pageProps : propriétés données à la page ; chacune ne lit que les siennes. */
-const AppWindow = ({ section, windowRef, headingRef, pageProps, onClose }) => {
+const AppWindow = ({ section, windowRef, headingRef, pageProps, onClose, onLanguageSwitch }) => {
     const { t } = useTranslation()
     const { titleKey, Page, hasIcon } = PAGES[section]
 
@@ -33,7 +33,7 @@ const AppWindow = ({ section, windowRef, headingRef, pageProps, onClose }) => {
                     <RoundButton label={t('mobile.homeTab')} onClick={onClose}>
                         <ChevronLeft aria-hidden="true" size={24} strokeWidth={2.4} />
                     </RoundButton>
-                    <LanguageButton />
+                    <LanguageButton onSwitch={onLanguageSwitch} />
                 </div>
 
                 <h1 className="mobile-page-title" ref={headingRef} tabIndex="-1">{t(titleKey)}</h1>

@@ -92,7 +92,16 @@
     "downloadResume": "Download PDF",
     "contactTitle": "Contact",
     "contactDescription": "Find me through one of these channels.",
-    "changeLanguage": "Switch language"
+    "changeLanguage": "Switch language",
+    "island": {
+      "open": "See what I am looking for",
+      "live": "Open to work-study",
+      "title": "Full-Stack work-study",
+      "rhythm": "3 weeks work / 1 week school",
+      "contact": "Contact me",
+      "resume": "View my CV",
+      "download": "Downloading CV"
+    }
   },
   "data": {
     "about": {

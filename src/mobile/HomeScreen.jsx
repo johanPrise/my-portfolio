@@ -61,7 +61,7 @@ const ProjectsWidget = ({ onOpen }) => {
 }
 
 /** onOpen(element, section, projectId) : ouvre une app depuis l'élément touché. */
-const HomeScreen = ({ homeRef, headingRef, searchButtonRef, inert, onOpen, onSearch }) => {
+const HomeScreen = ({ homeRef, headingRef, searchButtonRef, inert, onOpen, onSearch, onLanguageSwitch }) => {
     const { t } = useTranslation()
 
     return (
@@ -77,7 +77,7 @@ const HomeScreen = ({ homeRef, headingRef, searchButtonRef, inert, onOpen, onSea
                     <Search aria-hidden="true" size={14} strokeWidth={2.6} />
                     {t('mobile.searchApps')}
                 </button>
-                <LanguageButton />
+                <LanguageButton onSwitch={onLanguageSwitch} />
             </div>
 
             {/* Pas de <nav> : index.css le positionne en haut pour la barre de menus desktop */}

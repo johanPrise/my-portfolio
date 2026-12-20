@@ -92,7 +92,16 @@
     "downloadResume": "Télécharger le PDF",
     "contactTitle": "Contact",
     "contactDescription": "Retrouvez-moi via l’un de ces moyens.",
-    "changeLanguage": "Changer de langue"
+    "changeLanguage": "Changer de langue",
+    "island": {
+      "open": "Voir ma recherche d’alternance",
+      "live": "Dispo en alternance",
+      "title": "Alternance Full-Stack",
+      "rhythm": "3 sem. entreprise / 1 sem. école",
+      "contact": "Me contacter",
+      "resume": "Voir mon CV",
+      "download": "Téléchargement du CV"
+    }
   },
   "data": {
     "about": {

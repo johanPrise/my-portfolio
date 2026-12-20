@@ -37,7 +37,7 @@ const StatusBar = () => {
     return (
         <div className="mobile-status-bar" aria-hidden="true">
             <span className="mobile-status-time">{formatTime(now, i18n.language)}</span>
-            {/* Au milieu, la place de la caméra */}
+            {/* Place de la Dynamic Island */}
             <span />
             <StatusIcons />
         </div>

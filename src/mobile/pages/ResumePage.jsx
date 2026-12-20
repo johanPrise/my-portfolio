@@ -2,7 +2,7 @@ import { Download, ExternalLink, FileText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { RESUME_URL } from '#constants/index.js'
 
-const ResumePage = () => {
+const ResumePage = ({ onDownload }) => {
     const { t } = useTranslation()
 
     return (
@@ -14,7 +14,7 @@ const ResumePage = () => {
                     <span>{t('mobile.openResume')}</span>
                     <ExternalLink aria-hidden="true" size={16} />
                 </a>
-                <a className="mobile-row" href={RESUME_URL} download="Johan_Priso_CV.pdf">
+                <a className="mobile-row" href={RESUME_URL} download="Johan_Priso_CV.pdf" onClick={onDownload}>
                     <Download aria-hidden="true" size={22} />
                     <span>{t('mobile.downloadResume')}</span>
                 </a>

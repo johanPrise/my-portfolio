@@ -1,11 +1,17 @@
 import { useTranslation } from 'react-i18next'
 
-/** Passe le site du français à l'anglais, et inversement. */
+const LANGUAGE_NAMES = { fr: 'Français', en: 'English' }
+
+/** Passe le site du français à l'anglais, et inversement. switchLanguage renvoie le nom de la nouvelle langue. */
 const useLanguageSwitch = () => {
     const { i18n } = useTranslation()
     const language = i18n.language.startsWith('fr') ? 'fr' : 'en'
 
-    const switchLanguage = () => i18n.changeLanguage(language === 'fr' ? 'en' : 'fr')
+    const switchLanguage = () => {
+        const nextLanguage = language === 'fr' ? 'en' : 'fr'
+        i18n.changeLanguage(nextLanguage)
+        return LANGUAGE_NAMES[nextLanguage]
+    }
 
     return { language, switchLanguage }
 }

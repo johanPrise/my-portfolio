@@ -88,7 +88,7 @@
   -webkit-backdrop-filter: blur(12px) saturate(1.7);
 }
 
-/* Barre d'état */
+/* Barre d'état et Dynamic Island */
 .mobile-status-bar {
   position: absolute;
   inset: 0 0 auto;
@@ -161,6 +161,168 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+}
+
+/* Dynamic Island : taille et contenu animés dans useIslandMotion.js */
+.mobile-island {
+  position: absolute;
+  top: calc((var(--status-bar) + env(safe-area-inset-top) - 35px) / 2);
+  left: 50%;
+  z-index: 7;
+  width: 122px;
+  height: 35px;
+  border-radius: 18px;
+  color: #fff;
+  translate: -50% 0;
+}
+
+.mobile-island-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: rgba(0, 0, 0, 0.3);
+  animation: mobile-search-open 200ms ease;
+}
+
+/* Plus large que l'île pour être facile à toucher */
+.mobile-island-trigger {
+  position: absolute;
+  inset: -6px;
+  z-index: 1;
+  border-radius: 24px;
+}
+
+.mobile-island-shape {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #000;
+}
+
+.mobile-island[data-mode="expanded"] .mobile-island-shape {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* L'heure et la batterie laissent la place quand l'île s'étire */
+.mobile-status-bar > * {
+  transition: opacity 180ms ease;
+}
+
+.mobile-island:not([data-mode="idle"]) ~ .mobile-status-bar > * {
+  opacity: 0;
+}
+
+.mobile-island-layer {
+  position: absolute;
+  top: 0;
+  left: 50%; /* recentré par GSAP dans useIslandMotion.js */
+  box-sizing: border-box;
+}
+
+.mobile-island-layer:not(.mobile-island-idle) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.mobile-island-idle {
+  display: flex;
+  width: 122px;
+  height: 35px;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.mobile-island-camera {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1b2a4a 0 2.5px, #0b0d14 3.5px);
+}
+
+.mobile-island-compact {
+  display: flex;
+  height: 35px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mobile-island-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #32d74b;
+  box-shadow: 0 0 8px rgba(50, 215, 75, 0.7);
+}
+
+.mobile-island-panel {
+  width: min(380px, calc(100vw - 20px));
+  padding: 18px;
+  outline: none;
+}
+
+.mobile-island-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-island-header img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.mobile-island-header div {
+  min-width: 0;
+  flex: 1;
+}
+
+.mobile-island-header div > * {
+  display: block;
+}
+
+.mobile-island-header strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.mobile-island-header div span {
+  margin-top: 2px;
+  color: rgba(235, 235, 245, 0.7);
+  font-size: 14px;
+}
+
+.mobile-island-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.mobile-experience .mobile-island-actions button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 999px;
+  background: #2c2c2e;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mobile-experience .mobile-island-actions button:first-child {
+  background: #32d74b;
+  color: #04240a;
 }
 
 .mobile-status-icons {
@@ -452,7 +614,6 @@
 .mobile-home-tools .mobile-round-button:last-child {
   justify-self: end;
 }
-
 
 .mobile-dock {
   display: grid;
