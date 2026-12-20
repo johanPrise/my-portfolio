@@ -1,11 +1,13 @@
 {
   "search": {
+    "label": "Rechercher",
     "placeholder": "Recherche rapide (Cmd+K)",
     "tooltip": "Recherche rapide : cliquez ici<br/>ou tapez <b>{{shortcut}}</b>",
     "esc": "esc",
     "noResults": "Aucun résultat"
   },
   "navbar": {
+    "menu": "Menu Pomme",
     "title": "Portfolio de Johan",
     "projects": "Projets",
     "contact": "Contact",
@@ -97,12 +99,12 @@
   },
   "data": {
     "about": {
-      "subtitle": "Développeur Full Stack | JavaScript | UX | API",
+      "subtitle": "Développeur Full-Stack | React, Node.js | IA et LLM",
       "description": [
-        "Salut ! Je suis Johan 👋, développeur web Full Stack passionné par la stack MERN.",
-        "Je conçois des interfaces réactives côté frontend et des API RESTful robustes côté backend avec des bases NoSQL.",
-        "Actuellement en 3ᵉ année de bachelor à l'ESGI, j'explore l'innovation avec JavaScript, Angular, WordPress et l'IA.",
-        "Je recherche un stage alterné de six mois en développement Full-Stack ou Frontend pour mettre mes compétences en pratique ! 🚀"
+        "Salut ! Je suis Johan 👋, développeur Full-Stack React et Node.js, en Mastère Architecture Logicielle à l'ESGI.",
+        "J'ai près de 2 ans d'expérience en équipe sur des applications en production : plateformes bancaires, application fiscale et application mobile utilisée par plus de 1 000 personnes.",
+        "Je travaille surtout avec TypeScript, React, Next.js, React Native, Angular et NestJS, et j'apprends à concevoir des outils métier qui intègrent l'IA.",
+        "Je recherche une alternance en développement Full-Stack ou Frontend, au rythme de 3 semaines en entreprise et 1 semaine à l'école. 🚀"
       ]
     },
     "projects": {
@@ -119,7 +121,7 @@
           "App-Venture est une plateforme full-stack innovante dédiée au partage d'idées de startups.",
           "Les utilisateurs peuvent soumettre leurs concepts entrepreneuriaux, recevoir des feedbacks de la communauté et collaborer sur des projets prometteurs.",
           "La plateforme offre un espace sécurisé pour l'échange d'idées avec des fonctionnalités de vote, commentaires et mise en relation.",
-          "Développé avec la stack MERN (MongoDB, Express, React, Node.js) pour une expérience utilisateur fluide et réactive."
+          "Développé avec Next.js 15, TypeScript, Sanity, NextAuth et Sentry."
         ]
       },
       "blogmern": {
@@ -156,5 +158,35 @@
     "assistant": "Outil d’IA",
     "learningText": "En cours d’apprentissage : pas encore utilisé en entreprise.",
     "doc": "Documentation officielle"
+  },
+  "aboutMac": {
+    "title": "À propos de ce Mac",
+    "chip": {
+      "label": "Puce",
+      "value": "React / Node.js, TypeScript"
+    },
+    "memory": {
+      "label": "Mémoire",
+      "value": "Près de 2 ans d’expérience en équipe"
+    },
+    "system": {
+      "label": "Système",
+      "value": "Mastère Architecture Logicielle, ESGI"
+    },
+    "rhythm": {
+      "label": "Rythme",
+      "value": "3 semaines en entreprise, 1 semaine à l’école"
+    },
+    "location": {
+      "label": "Emplacement",
+      "value": "Paris et Île-de-France"
+    },
+    "resume": "Voir mon CV",
+    "experience": "Expériences",
+    "education": "Formations"
+  },
+  "widgets": {
+    "now": "En ce moment",
+    "learning": "J’apprends"
   }
 }

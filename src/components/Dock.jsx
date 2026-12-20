@@ -11,6 +11,7 @@ import { reducedMotion } from '#utils/motion.js'
 const TILES = [
     { id: 'txtfile', icon: 'txt.png' },
     { id: 'imgfile', icon: 'image.png' },
+    { id: 'aboutmac', icon: 'about-mac.svg', nameKey: 'aboutMac.title' },
 ]
 
 // Loupe : l'icône sous la souris grandit et monte, ses voisines un peu moins
@@ -101,12 +102,12 @@ const Dock = () => {
                 ))}
 
                 {tiles.length > 0 && <span className="dock-separator" />}
-                {tiles.map(({ id, icon }) => (
+                {tiles.map(({ id, icon, nameKey }) => (
                     <DockItem
                         key={id}
                         id={id}
                         icon={icon}
-                        label={windows[id].data.name}
+                        label={nameKey ? t(nameKey) : windows[id].data.name}
                         className="dock-tile"
                         onClick={() => openWindow(id)}
                     />

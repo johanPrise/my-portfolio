@@ -1,11 +1,13 @@
 {
   "search": {
+    "label": "Search",
     "placeholder": "Quick Search (Cmd+K)",
     "tooltip": "Quick Search: click here<br/>or type <b>{{shortcut}}</b>",
     "esc": "esc",
     "noResults": "No results"
   },
   "navbar": {
+    "menu": "Apple menu",
     "title": "Johan's Portfolio",
     "projects": "Projects",
     "contact": "Contact",
@@ -97,12 +99,12 @@
   },
   "data": {
     "about": {
-      "subtitle": "Full Stack Developer | JavaScript | UX | API",
+      "subtitle": "Full-Stack Developer | React, Node.js | AI and LLMs",
       "description": [
-        "Hi! I'm Johan 👋, a Full Stack web developer passionate about the MERN stack.",
-        "I design responsive frontend interfaces and robust RESTful APIs on the backend with NoSQL databases.",
-        "Currently in my 3rd year of bachelor's at ESGI, I explore innovation with JavaScript, Angular, WordPress, and AI.",
-        "I am looking for a six-month alternating internship in Full-Stack or Frontend development to put my skills into practice! 🚀"
+        "Hi! I'm Johan 👋, a Full-Stack React and Node.js developer, studying for a Master's in Software Architecture at ESGI.",
+        "I have almost 2 years of team experience on applications in production: banking platforms, a tax application and a mobile app used by more than 1,000 people.",
+        "I mostly work with TypeScript, React, Next.js, React Native, Angular and NestJS, and I am learning to design business tools that use AI.",
+        "I am looking for a work-study position (alternance) in Full-Stack or Frontend development: 3 weeks at the company, 1 week at school. 🚀"
       ]
     },
     "projects": {
@@ -119,7 +121,7 @@
           "App-Venture is an innovative full-stack platform dedicated to sharing startup ideas.",
           "Users can submit their entrepreneurial concepts, receive feedback from the community, and collaborate on promising projects.",
           "The platform offers a secure space for exchanging ideas with voting, commenting, and networking features.",
-          "Developed with the MERN stack (MongoDB, Express, React, Node.js) for a fluid and responsive user experience."
+          "Built with Next.js 15, TypeScript, Sanity, NextAuth and Sentry."
         ]
       },
       "blogmern": {
@@ -156,5 +158,35 @@
     "assistant": "AI tool",
     "learningText": "Currently learning: not used on the job yet.",
     "doc": "Official documentation"
+  },
+  "aboutMac": {
+    "title": "About This Mac",
+    "chip": {
+      "label": "Chip",
+      "value": "React / Node.js, TypeScript"
+    },
+    "memory": {
+      "label": "Memory",
+      "value": "Nearly 2 years of team experience"
+    },
+    "system": {
+      "label": "System",
+      "value": "Master’s in Software Architecture, ESGI"
+    },
+    "rhythm": {
+      "label": "Rhythm",
+      "value": "3 weeks at work, 1 week at school"
+    },
+    "location": {
+      "label": "Location",
+      "value": "Paris area, France"
+    },
+    "resume": "See my resume",
+    "experience": "Experience",
+    "education": "Education"
+  },
+  "widgets": {
+    "now": "Right now",
+    "learning": "Learning"
   }
 }

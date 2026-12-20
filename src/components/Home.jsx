@@ -1,43 +1,43 @@
-import React from 'react'
-import clsx from "clsx";
-import {useGSAP} from "@gsap/react";
-import gsap from "gsap";
-import {locations} from "#constants/index.js";
-import { Draggable } from "gsap/all";
-import useWindowStore from "#store/window.js";
-import useLocationStore from "#store/location.js";
+import { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import Widgets from '#components/Widgets.jsx'
+import { locations } from '#constants/index.js'
+import useDesktopDrag from '#hooks/useDesktopDrag.js'
+import useLocationStore from '#store/location.js'
+import useWindowStore from '#store/window.js'
 
-gsap.registerPlugin(Draggable);
-
-const projects = locations.work?.children ?? [];
 const Home = () => {
-    const {setActiveLocation} = useLocationStore();
-    const {openWindow} = useWindowStore();
+    const root = useRef(null)
+    const { t } = useTranslation()
+    const setActiveLocation = useLocationStore((state) => state.setActiveLocation)
+    const openWindow = useWindowStore((state) => state.openWindow)
+    useDesktopDrag(root)
 
-    const handleOpenProjectFinder = (project) => {
-        setActiveLocation(project);
-        openWindow("finder");
+    const openProject = (project) => {
+        setActiveLocation(project)
+        openWindow('finder')
     }
-    useGSAP(() => {
-        Draggable.create(".folder");
 
-
-    }, []);
     return (
-        <section id={"home"}>
-            <ul>
-                {projects.map((project) => (
-                    <li
-                        key={project.id}
-                        className={clsx("group folder", project.windowPosition)}
-                        onDoubleClick={() => handleOpenProjectFinder(project)}
-                    >
-                        <img src={"/images/folder.png"} alt={project.name} />
-                        <p>{project.name}</p>
-                    </li>
-                ))}
+        <section id="home" ref={root}>
+            <Widgets />
+            <ul className="project-icons" aria-label={t('dock.work')}>
+                {locations.work.children.map((project) => {
+                    const { Icon, label, colors } = project.shortcut
+                    return (
+                        <li key={project.id}>
+                            <button type="button" className="desktop-item project-icon" onClick={() => openProject(project)}>
+                                <span style={{ backgroundImage: `linear-gradient(${colors.join(', ')})` }}>
+                                    <Icon aria-hidden="true" />
+                                </span>
+                                {label}
+                            </button>
+                        </li>
+                    )
+                })}
             </ul>
         </section>
     )
 }
+
 export default Home

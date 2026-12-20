@@ -1,39 +1,4 @@
-const navLinks = [
-    {
-        id: 1,
-        name: "Projects",
-        type: "finder",
-    },
-    {
-        id: 3,
-        name: "Contact",
-        type: "contact",
-    },
-    {
-        id: 4,
-        name: "Resume",
-        type: "resume",
-    },
-];
-
-const navIcons = [
-    {
-        id: 1,
-        img: "/icons/wifi.svg",
-    },
-    {
-        id: 2,
-        img: "/icons/search.svg",
-    },
-    {
-        id: 3,
-        img: "/icons/user.svg",
-    },
-    {
-        id: 4,
-        img: "/icons/mode.svg",
-    },
-];
+import { Newspaper, Rocket, Trophy } from 'lucide-react'
 
 const dockApps = [
     {
@@ -145,11 +110,9 @@ const socials = [
 ];
 
 export {
-    navLinks,
-    navIcons,
-    dockApps,
     blogPosts,
     techStack,
+    dockApps,
     socials,
 };
 
@@ -165,10 +128,11 @@ const WORK_LOCATION = {
         {
             id: "1.1",
             name: "Scory-Bot (Telegram Bot)",
+            // Icône posée sur le bureau
+            shortcut: { Icon: Trophy, label: 'Scory-Bot', colors: ['#37aee2', '#1769b5'] },
             icon: "/images/folder.png",
             kind: "folder",
             position: "top-10 left-5",
-            windowPosition: "top-[5vh] left-5",
             children: [
                 {
                     id: "1.1.1",
@@ -204,10 +168,10 @@ const WORK_LOCATION = {
         {
             id: "1.2",
             name: "App-Venture",
+            shortcut: { Icon: Rocket, label: 'App-Venture', colors: ['#ff5c9d', '#c2185b'] },
             icon: "/images/folder.png",
             kind: "folder",
             position: "top-52 right-80",
-            windowPosition: "top-[20vh] left-7",
             children: [
                 {
                     id: "1.2.1",
@@ -243,10 +207,10 @@ const WORK_LOCATION = {
         {
             id: "1.3",
             name: "Blog Full-Stack MERN",
+            shortcut: { Icon: Newspaper, label: 'Blog MERN', colors: ['#34c77b', '#0c7a45'] },
             icon: "/images/folder.png",
             kind: "folder",
             position: "top-10 left-80",
-            windowPosition: "top-[33vh] left-7",
             children: [
                 {
                     id: "1.3.1",
