@@ -42,9 +42,22 @@
     "title": "Me Contacter"
   },
   "terminal": {
-    "title": "Stack Technique",
-    "category": "Catégorie",
-    "technologies": "Technologies"
+    "title": "Terminal",
+    "placeholder": "Tape help, puis Entrée",
+    "code": "Voir le code",
+    "list": "Liste",
+    "view": "Affichage",
+    "game": {
+      "rule": "Relance les conteneurs qui tombent, avant la fin de leur barre.",
+      "quit": "Quitter",
+      "failures": "Pannes",
+      "won": "Johan est en production",
+      "lost": "Le serveur est tombé",
+      "score": "Conteneurs relancés : {{count}}",
+      "pitch": "Le vrai Johan cherche une alternance : 3 semaines en entreprise, 1 semaine à l’école.",
+      "resume": "Voir mon CV",
+      "again": "Rejouer"
+    }
   },
   "photos": {
     "all": "Toutes",
@@ -52,9 +65,6 @@
     "About": "À propos",
     "gallery": "Galerie",
     "title": "Catégories"
-  },
-  "trash": {
-    "welcome": "Bienvenue dans ma zone secrète de dev"
   },
   "mobile": {
     "navigationLabel": "Navigation principale",
@@ -129,7 +139,6 @@
     "gallery": "Galerie",
     "contact": "Me Contacter",
     "skills": "Compétences",
-    "funzone": "Zone Fun",
     "resume": "CV",
     "work": "Projets",
     "about": "À Propos"

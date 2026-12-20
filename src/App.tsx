@@ -13,7 +13,6 @@ const Text = lazy(() => import('#windows/Text.jsx'));
 const Image = lazy(() => import('#windows/Image.jsx'));
 const Contact = lazy(() => import('#windows/Contact.jsx'));
 const Photos = lazy(() => import('#windows/Photos.jsx'));
-const Trash = lazy(() => import('#windows/Trash.jsx'));
 
 function App() {
   const { openWindow, windows } = useWindowStore();
@@ -35,8 +34,6 @@ function App() {
       openWindow('finder');
     } else if (item.type === 'work') {
       openWindow('finder');
-    } else if (item.type === 'trash') {
-      openWindow('trash');
     } else if (item.type === 'resume') {
       openWindow('resume');
     } else if (item.type === 'photos') {
@@ -66,7 +63,6 @@ function App() {
             {windows.imgfile.isOpen && <Suspense fallback={null}><Image /></Suspense>}
             {windows.contact.isOpen && <Suspense fallback={null}><Contact /></Suspense>}
             {windows.photos.isOpen && <Suspense fallback={null}><Photos /></Suspense>}
-            {windows.trash.isOpen && <Suspense fallback={null}><Trash /></Suspense>}
             <Home/>
           </div>
           <MobileExperience />

@@ -432,110 +432,55 @@ body {
     }
 
     #terminal {
-        @apply w-xl absolute top-32 left-1/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-
-        h2 {
-            @apply font-bold text-sm text-center w-full;
-        }
-
-        .techstack {
-            @apply text-sm font-roboto p-5;
-
-            .label {
-                @apply flex items-center ms-10 mt-7;
-            }
-
-            .content {
-                @apply py-5 my-5 border-y border-dashed space-y-1;
-
-                li {
-                    .check {
-                        @apply text-[#00A154] w-5;
-                    }
-
-                    h3 {
-                        @apply font-semibold text-[#00A154] w-32 ms-5;
-                    }
-
-                    ul {
-                        @apply flex items-center gap-3;
-                    }
-                }
-            }
-
-            .footnote {
-                @apply text-[#00A154] space-y-1;
-
-                p {
-                    @apply flex items-center;
-
-                    svg {
-                        @apply w-5 me-5;
-                    }
-                }
-            }
-        }
-    }
-
-    #trash {
-        @apply w-sm absolute top-40 right-20 bg-gradient-to-br from-slate-900 to-slate-800 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        --window-top: 6rem;
+        @apply w-4xl absolute left-2/12 bg-[#16161c] text-[#d6d6de];
 
         #window-header {
-            @apply bg-slate-800/50 border-b border-slate-700;
+            @apply bg-[#26262e] border-black/40 text-gray-300;
 
             h2 {
-                @apply font-bold text-sm text-center w-full text-white;
+                @apply text-gray-200;
             }
         }
 
-        .trash-content {
-            @apply p-5 space-y-4;
+        .terminal-body {
+            @apply grid grid-cols-[1fr_1.35fr] h-[min(34rem,calc(100vh-14rem))] font-roboto text-[13px] leading-relaxed;
 
-            .trash-header {
-                @apply flex items-center gap-3 text-white;
+            &[data-playing="true"] {
+                @apply grid-cols-1;
+            }
+        }
 
-                h3 {
-                    @apply font-bold text-lg;
-                }
+        .terminal-list {
+            @apply p-5 overflow-y-auto;
+            @apply border-r border-white/10;
+        }
 
-                p {
-                    @apply text-xs text-slate-400;
-                }
+        .terminal-list h3 {
+            @apply mb-1 text-[#a5a5b4];
+        }
+
+        .terminal-list section + section {
+            @apply mt-4;
+        }
+
+        .terminal-list ul {
+            @apply flex flex-wrap gap-x-1 gap-y-0.5 -ml-1.5;
+        }
+
+        .terminal-list button {
+            @apply px-1.5 py-0.5 rounded cursor-pointer text-[#8ec7ff] hover:bg-white/10;
+
+            &[data-level="learning"] {
+                @apply text-[#e3b341];
             }
 
-            .fun-card {
-                @apply bg-slate-700/50 rounded-xl p-4 border border-slate-600 transition-all duration-300;
-
-                &.spinning {
-                    @apply opacity-50 scale-95;
-                }
-
-                .fun-icon {
-                    @apply w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white mb-3;
-                }
-
-                .fun-text {
-                    @apply text-white text-sm leading-relaxed mb-2;
-                }
-
-                .fun-author {
-                    @apply text-xs text-slate-400 italic;
-                }
+            &[aria-pressed="true"] {
+                @apply bg-[#8ec7ff] text-[#16161c] font-semibold;
             }
 
-            .refresh-btn {
-                @apply w-full py-2 px-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-medium text-sm;
-                @apply flex items-center justify-center gap-2 transition-all duration-200;
-                @apply hover:from-purple-600 hover:to-pink-600 hover:shadow-lg;
-                @apply disabled:opacity-50 disabled:cursor-not-allowed;
-            }
-
-            .trash-footer {
-                @apply text-center pt-2 border-t border-slate-700;
-
-                p {
-                    @apply text-xs text-slate-500;
-                }
+            &:focus-visible {
+                @apply outline-2 outline-[#8ec7ff] outline-offset-1;
             }
         }
     }

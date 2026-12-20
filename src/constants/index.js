@@ -62,9 +62,9 @@ const dockApps = [
         icon: "terminal.png",
     },
     {
-        id: "trash",
-        nameKey: "dock.funzone",
-        icon: "trash.png",
+        id: "resume",
+        nameKey: "dock.resume",
+        icon: "cv.svg",
     },
 ];
 
@@ -338,38 +338,8 @@ const RESUME_LOCATION = {
     ],
 };
 
-const TRASH_LOCATION = {
-    id: 4,
-    type: "trash",
-    name: "Trash",
-    nameKey: "dock.funzone",
-    icon: "/icons/trash.svg",
-    kind: "folder",
-    children: [
-        {
-            id: "4.1",
-            name: "trash1.png",
-            icon: "/images/image.png",
-            kind: "file",
-            fileType: "img",
-            position: "top-10 left-10",
-            imageUrl: "/images/trash-1.png",
-        },
-        {
-            id: "4.2",
-            name: "trash2.png",
-            icon: "/images/image.png",
-            kind: "file",
-            fileType: "img",
-            position: "top-40 left-80",
-            imageUrl: "/images/trash-2.png",
-        },
-    ],
-};
-
 export const locations = {
     work: WORK_LOCATION,
     about: ABOUT_LOCATION,
     resume: RESUME_LOCATION,
-    trash: TRASH_LOCATION,
 };

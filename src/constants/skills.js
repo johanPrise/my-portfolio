@@ -12,10 +12,10 @@ export const PLACES = {
     plizzi: { name: 'Devvly / Plizzi', period: '2026' },
     londo: { name: 'Londo Technology', period: '2024 - 2025' },
     iwomi: { name: 'IWOMI Technologies', period: '2024' },
-    plafond: { name: { fr: 'Plafond (projet perso)', en: 'Plafond (personal project)' }, period: { fr: 'En cours', en: 'Ongoing' } },
+    plafond: { name: { fr: 'Plafond (projet perso)', en: 'Plafond (personal project)' }, period: { fr: 'En cours', en: 'Ongoing' }, isOngoing: true },
     appventure: { name: 'App-Venture', period: '2024', link: 'https://github.com/johanPrise/app-venture' },
     budgie: { name: 'Budgie', period: '2025' },
-    portfolio: { name: { fr: 'Ce portfolio', en: 'This portfolio' }, period: '2026' },
+    portfolio: { name: { fr: 'Ce portfolio', en: 'This portfolio' }, period: '2026', isOngoing: true },
 }
 
 const AI_TOOL_NOTE = {

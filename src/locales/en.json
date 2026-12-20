@@ -42,9 +42,22 @@
     "title": "Contact Me"
   },
   "terminal": {
-    "title": "Tech Stack",
-    "category": "Category",
-    "technologies": "Technologies"
+    "title": "Terminal",
+    "placeholder": "Type help, then Enter",
+    "code": "See the code",
+    "list": "List",
+    "view": "View",
+    "game": {
+      "rule": "Restart crashed containers before their bar runs out.",
+      "quit": "Quit",
+      "failures": "Failures",
+      "won": "Johan is in production",
+      "lost": "The server went down",
+      "score": "Containers restarted: {{count}}",
+      "pitch": "The real Johan is looking for a work-study position: 3 weeks at work, 1 week at school.",
+      "resume": "See my resume",
+      "again": "Play again"
+    }
   },
   "photos": {
     "all": "All",
@@ -52,9 +65,6 @@
     "About": "About me",
     "gallery": "Gallery",
     "title": "Categories"
-  },
-  "trash": {
-    "welcome": "Welcome to my secret dev zone"
   },
   "mobile": {
     "navigationLabel": "Main navigation",
@@ -129,7 +139,6 @@
     "gallery": "Gallery",
     "contact": "Contact",
     "skills": "Skills",
-    "funzone": "Fun Zone",
     "resume": "Resume",
     "work": "Work",
     "about": "About Me"
