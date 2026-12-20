@@ -641,7 +641,9 @@ body {
 
     #txtfile {
         --window-top: 9rem;
-        @apply w-md absolute right-32 left-auto;
+        @apply w-md absolute;
+        /* À 8rem du bord droit, mais accrochée à gauche : sinon, agrandie, elle sort de l'écran */
+        left: calc(100% - 28rem - 8rem);
     }
 
     #imgfile {
