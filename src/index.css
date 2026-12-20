@@ -765,6 +765,22 @@ body {
         @apply col-span-2 cursor-pointer gap-1;
     }
 
+    .widget-phone {
+        @apply col-span-2 h-auto cursor-grab flex-row items-stretch gap-4 p-3 active:cursor-grabbing;
+
+        img {
+            @apply size-30 flex-none rounded-xl;
+        }
+
+        > span {
+            @apply flex min-w-0 flex-1 flex-col gap-1 py-1;
+        }
+
+        b {
+            @apply mt-auto font-semibold text-[#b9c6ff];
+        }
+    }
+
     .widget-label {
         @apply text-[11px] font-semibold text-[#b9c6ff];
     }
@@ -806,6 +822,25 @@ body {
         }
 
         .widget-now {
+            @apply hidden;
+        }
+
+        .widget-phone {
+            @apply col-span-1 flex-col gap-2;
+
+            img {
+                @apply h-auto w-full;
+            }
+
+            > span > span {
+                @apply hidden;
+            }
+        }
+    }
+
+    /* Écran trop bas : le QR code passerait derrière le dock */
+    @media (max-height: 679px) {
+        .widget-phone {
             @apply hidden;
         }
     }

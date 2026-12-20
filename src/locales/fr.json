@@ -198,7 +198,10 @@
     "job": "Alternance Full‑Stack",
     "rhythm": "3 sem. entreprise, 1 sem. école",
     "now": "En ce moment",
-    "learning": "J’apprends"
+    "learning": "J’apprends",
+    "phone": "Continuez sur votre téléphone",
+    "scan": "Visez le code avec l’appareil photo",
+    "qr": "QR code qui ouvre {{site}}"
   },
   "interview": {
     "title": "Entretien",

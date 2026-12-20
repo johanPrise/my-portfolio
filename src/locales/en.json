@@ -198,7 +198,10 @@
     "job": "Full‑Stack work‑study",
     "rhythm": "3 weeks at work, 1 at school",
     "now": "Right now",
-    "learning": "Learning"
+    "learning": "Learning",
+    "phone": "Continue on your phone",
+    "scan": "Point your camera at the code",
+    "qr": "QR code that opens {{site}}"
   },
   "interview": {
     "title": "Interview",

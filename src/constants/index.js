@@ -40,6 +40,8 @@ const systemApps = [
 ];
 
 const EMAIL = "prisojohan2@gmail.com";
+// Encodé aussi dans public/images/qr-site.svg : refaire l'image si l'adresse change
+const SITE_HOST = "www.johan-priso.dev";
 const RESUME_URL = "/files/resume.pdf";
 
 const socials = [
@@ -70,6 +72,7 @@ export {
     dockApps,
     systemApps,
     EMAIL,
+    SITE_HOST,
     RESUME_URL,
     socials,
 };
