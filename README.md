@@ -1,63 +1,88 @@
 # Portfolio - Johan Priso
 
-Welcome to my interactive portfolio, designed to mimic a macOS desktop experience directly in the browser.
+My interactive portfolio: a macOS-style desktop on a computer, an iPhone-style home screen on a phone. Available in French and English.
 
-## 🚀 Technologies
+**Live site:** [www.johan-priso.dev](https://www.johan-priso.dev/)
 
-This project is built with a modern stack focusing on performance and interactivity:
+I am currently looking for a work-study position (*alternance*).
 
-*   **Framework**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
-*   **Language**: JavaScript / TypeScript
-*   **Styling**: [Tailwind CSS](https://tailwindcss.com/) + Custom CSS
-*   **Animations**: [GSAP](https://gsap.com/) (GreenSock Animation Platform)
-*   **Icons**: [Lucide React](https://lucide.dev/)
-*   **Internationalization**: [i18next](https://www.i18next.com/)
+## Features
 
-## ✨ Key Features
+### On a computer
 
-*   **MacOS-like Interface**:
-    *   **Dock**: Animated dock with magnifying effect on hover.
-    *   **Spotlight Search**: Quick search (`Cmd+K` / `Ctrl+K`) to navigate projects and apps.
-    *   **Window Management**: Draggable, minimizing, and maximizing windows.
-*   **Interactive Apps**:
-    *   **Finder**: Navigate through project files and personal info.
-    *   **Safari**: "Tech Watch" with curated resources.
-    *   **Terminal**: Displaying tech stack with a CLI feel.
-    *   **Photos**: Gallery with categorization.
-    *   **Trash**: A "Fun Zone" with jokes and facts.
-*   **Internationalization (i18n)**:
-    *   Full English/French translation support.
-    *   Language toggle in the top navigation bar.
-    *   Dynamic content translation (titles, descriptions, search data, dock tooltips).
-    *   Persistent language preference detection.
+- **Windows and Dock**: windows open from the Dock, can be dragged, maximized, and minimized with a genie effect.
+- **Finder, Photos, Resume and Contact**: projects, gallery, resume and contact links.
+- **Safari**: a tech watch with one page per technology, showing where I used it.
+- **Terminal**: type `help` to explore my skills and resume from the command line.
+- **Spotlight**: search apps, skills and projects with `Cmd+K` or `Ctrl+K`.
+- **Interview**: pick a day and a time, and the app prepares the email.
+- **QR code**: continue the visit on a phone.
 
-## 🌍 Internationalization (i18n) setup
+### On a phone
 
-Usage of `i18next` allows seamless switching between English (`en`) and French (`fr`).
+- **Home screen**: apps open from their icon and close with a swipe.
+- **Dynamic Island**: shows my job search status, language changes and resume downloads.
 
--   **Locales**: Translation files are located in `src/locales/`.
--   **Dynamic Data**: Project descriptions and other data-driven texts use Translation Keys (`nameKey`, `descriptionKey`) in `src/constants/index.js` to support switching.
--   **Animation**: The `Welcome` component includes GSAP animations that reactively replay when the language changes.
+### On both
 
-## 🛠️ Installation & Setup
+- **Gravity mode**: icons and widgets fall, and can be grabbed and thrown. On a phone, they follow its tilt.
+- **Language**: follows the browser on the first visit, then remembers the visitor's choice.
+- **Reduced motion**: animations are toned down when the visitor's system asks for it.
 
-1.  **Clone the repository**
-    ```bash
-    git clone https://github.com/johanPrise/my-portfolio.git
-    cd my-portfolio
-    ```
+## Tech stack
 
-2.  **Install dependencies**
-    ```bash
-    npm install
-    ```
+| Role | Tools |
+|---|---|
+| Interface | [React 19](https://react.dev/), [Vite 7](https://vite.dev/) |
+| Styling | [Tailwind CSS 4](https://tailwindcss.com/) |
+| Animations | [GSAP](https://gsap.com/) |
+| Physics | [Matter.js](https://brm.io/matter-js/), loaded only when gravity mode starts |
+| State | [Zustand](https://zustand.docs.pmnd.rs/), [Immer](https://immerjs.github.io/immer/) |
+| Translations | [i18next](https://www.i18next.com/) |
+| Resume viewer | [react-pdf](https://github.com/wojtekmaj/react-pdf) |
+| Icons | [Lucide](https://lucide.dev/) |
 
-3.  **Run locally**
-    ```bash
-    npm run dev
-    ```
+## Getting started
 
-4.  **Build for production**
-    ```bash
-    npm run build
-    ```
+Requires Node.js 20.19+ or 22.12+.
+
+```bash
+git clone https://github.com/johanPrise/my-portfolio.git
+cd my-portfolio
+npm install
+npm run dev
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm test` | Runs the tests |
+| `npm run lint` | Checks the code with ESLint |
+| `npm run build` | Checks the types and builds the site into `dist/` |
+| `npm run preview` | Serves the built site locally |
+
+## Project structure
+
+```text
+src/
+├── constants/    Content: projects, skills, career, resources
+├── locales/      French and English texts
+├── windows/      Content of each desktop window
+├── hoc/          Shared window behavior: drag, minimize, maximize, close
+├── components/   Desktop: Dock, menu bar, Spotlight, wallpaper…
+├── widgets/      Desktop widgets
+├── safari/       Tech watch pages
+├── terminal/     Commands of the Terminal
+├── spotlight/    Search
+├── interview/    Calendar and email
+├── mobile/       iPhone-style version
+├── gravity/      Gravity mode
+├── wallpaper/    Animated wallpaper
+├── hooks/        Shared React hooks
+├── store/        Global state
+└── utils/        Dates, text and motion helpers
+```
+
+To change the content, start with `src/constants/` and `src/locales/`.
+
+Imports starting with `#` point to `src/`: `#utils/date.js` is `src/utils/date.js`. The shortcut is defined once, in `package.json`.
