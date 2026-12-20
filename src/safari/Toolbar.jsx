@@ -13,7 +13,7 @@ const Toolbar = ({ history, resource, query, onSearch, isSidebarOpen, onToggleSi
     }
 
     return (
-        <div id="window-header">
+        <div className="window-header">
             <div className="browser-tools">
                 <WindowControls target="safari" />
                 <button type="button" onClick={onToggleSidebar} aria-label={t('safari.sidebar')} aria-pressed={isSidebarOpen}>

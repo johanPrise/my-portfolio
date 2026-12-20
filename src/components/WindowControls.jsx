@@ -8,7 +8,7 @@ const WindowControls = ({ target }) => {
     const maximizeLabel = windows[target]?.isMaximized ? 'window.restore' : 'window.maximize'
 
     return (
-        <div id="window-controls">
+        <div className="window-controls">
             <button type="button" className="close" onClick={() => closeWindow(target)} aria-label={t('window.close')}>
                 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5" /></svg>
             </button>

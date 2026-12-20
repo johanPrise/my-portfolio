@@ -29,7 +29,7 @@ const Terminal = () => {
 
     return (
         <>
-            <div id="window-header">
+            <div className="window-header">
                 <WindowControls target="terminal" />
                 <h2>{t('terminal.title')}</h2>
             </div>

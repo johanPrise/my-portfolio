@@ -33,7 +33,7 @@ const Finder = () => {
 
     return (
         <div className="flex flex-col h-full">
-            <div id="window-header">
+            <div className="window-header">
                 <WindowControls target="finder" />
                 <h2>{getName(activeLocation)}</h2>
                 <Search className="icon" />

@@ -26,7 +26,7 @@ const AboutMac = () => {
 
     return (
         <>
-            <div id="window-header">
+            <div className="window-header">
                 <WindowControls target="aboutmac" />
                 <h2>{t('aboutMac.title')}</h2>
             </div>

@@ -7,7 +7,7 @@ const Contact = () => {
     const { t } = useTranslation();
     return (
         <>
-            <div id={"window-header"}>
+            <div className="window-header">
                 <WindowControls target={"contact"}/>
                 <h2>{t('contact.title')}</h2>
             </div>

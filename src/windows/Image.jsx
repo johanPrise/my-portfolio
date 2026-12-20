@@ -7,7 +7,7 @@ const Image = () => {
 
     return (
         <div className="flex flex-col h-full">
-            <div id="window-header">
+            <div className="window-header">
                 <WindowControls target="imgfile" />
                 <h2>{name}</h2>
             </div>

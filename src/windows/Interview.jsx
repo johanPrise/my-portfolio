@@ -37,7 +37,7 @@ const Interview = () => {
 
     return (
         <>
-            <div id="window-header">
+            <div className="window-header">
                 <WindowControls target="interview" />
                 <h2>{t('interview.title')}</h2>
             </div>

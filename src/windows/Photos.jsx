@@ -33,7 +33,7 @@ const Photos = () => {
 
     return (
         <>
-            <div id="window-header">
+            <div className="window-header">
                 <WindowControls target="photos" />
                 <h2>{t('photos.gallery')} ({images.length})</h2>
             </div>

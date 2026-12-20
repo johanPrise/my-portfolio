@@ -182,7 +182,7 @@ body {
             box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.35), 0 24px 60px rgb(0 0 0 / 0.42);
         }
 
-        > :not(#window-header) {
+        > :not(.window-header) {
             @apply flex-auto min-h-0 overflow-auto;
         }
 
@@ -208,7 +208,7 @@ body {
         }
     }
 
-    #window-controls {
+    .window-controls {
         @apply flex gap-2 relative z-10;
 
         button {
@@ -251,11 +251,11 @@ body {
         }
     }
 
-    .mac-window[data-active="false"] #window-controls:not(:hover) button {
+    .mac-window[data-active="false"] .window-controls:not(:hover) button {
         @apply bg-gray-400/60;
     }
 
-    #window-header {
+    .window-header {
         @apply relative flex flex-none items-center justify-between h-12 px-4 bg-white border-b border-black/8 select-none text-sm text-gray-500 cursor-grab active:cursor-grabbing;
 
         h2 {
@@ -263,7 +263,7 @@ body {
         }
     }
 
-    .mac-window[data-maximized="true"] #window-header {
+    .mac-window[data-maximized="true"] .window-header {
         @apply cursor-default;
     }
 
@@ -279,7 +279,7 @@ body {
         --window-top: 6rem;
         @apply w-4xl h-[38rem] absolute left-3/12;
 
-        #window-header {
+        .window-header {
             @apply gap-4;
         }
 
@@ -290,7 +290,7 @@ body {
                 @apply rounded-md p-1 text-gray-600 cursor-pointer hover:bg-gray-100 disabled:text-gray-300 disabled:cursor-default disabled:hover:bg-transparent;
             }
 
-            > #window-controls + button {
+            > .window-controls + button {
                 @apply ml-5;
             }
 
@@ -298,7 +298,7 @@ body {
                 @apply size-5;
             }
 
-            #window-controls svg {
+            .window-controls svg {
                 @apply size-full;
             }
         }
@@ -447,7 +447,7 @@ body {
         --window-top: 6rem;
         @apply w-4xl absolute left-2/12 bg-[#16161c] text-[#d6d6de];
 
-        #window-header {
+        .window-header {
             @apply bg-[#26262e] border-black/40 text-gray-300;
 
             h2 {
@@ -648,7 +648,7 @@ body {
         --window-top: 10rem;
         @apply w-xl absolute left-2/12;
 
-        #window-header {
+        .window-header {
             p {
                 @apply font-bold text-[#5f6266];
             }
@@ -1034,7 +1034,7 @@ body {
             @apply mt-2 mb-5;
         }
 
-        button:not(#window-controls button) {
+        button:not(.window-controls button) {
             @apply cursor-pointer disabled:cursor-default;
         }
 

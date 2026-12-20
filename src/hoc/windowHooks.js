@@ -41,7 +41,7 @@ export const useDragging = (ref, isMaximized) => {
 
         draggable.current = Draggable.create(element, {
             type: 'x,y',
-            trigger: element.querySelector('#window-header') ?? element,
+            trigger: element.querySelector('.window-header') ?? element,
             // Seuls les champs de saisie gardent leur clic : tout le reste de la barre se tire
             dragClickables: false,
             clickableTest: (target) => Boolean(target.closest('input')),

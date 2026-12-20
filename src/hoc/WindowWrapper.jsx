@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useClosing, useDragging, useMaximizing, useMinimizing, useOpening } from '#hoc/windowHooks.js'
 import useWindowStore, { getFrontWindow } from '#store/window.js'
 
-const isHeader = (target) => Boolean(target.closest('#window-header'))
+const isHeader = (target) => Boolean(target.closest('.window-header'))
 
 /** Donne à un composant le cadre et les comportements d'une fenêtre du Mac. */
 const WindowWrapper = (Component, windowKey) => {
