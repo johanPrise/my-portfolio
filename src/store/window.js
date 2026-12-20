@@ -3,7 +3,7 @@ import { immer } from 'zustand/middleware/immer'
 
 const INITIAL_Z_INDEX = 1000
 
-const WINDOW_KEYS = ['finder', 'contact', 'resume', 'safari', 'photos', 'terminal', 'txtfile', 'imgfile', 'aboutmac']
+const WINDOW_KEYS = ['finder', 'contact', 'resume', 'safari', 'photos', 'terminal', 'txtfile', 'imgfile', 'aboutmac', 'interview']
 
 const CLOSED_WINDOW = {
     isOpen: false,

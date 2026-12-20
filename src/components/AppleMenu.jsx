@@ -8,6 +8,7 @@ const WINDOW_GROUPS = [
     [
         { windowKey: 'resume', labelKey: 'aboutMac.resume' },
         { windowKey: 'terminal', labelKey: 'dock.skills' },
+        { windowKey: 'interview', labelKey: 'widgets.propose' },
         { windowKey: 'contact', labelKey: 'dock.contact' },
     ],
 ]

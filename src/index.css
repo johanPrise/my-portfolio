@@ -704,6 +704,63 @@ body {
         }
     }
 
+    .widget-interview {
+        @apply col-span-2 h-44 cursor-pointer flex-row gap-4;
+    }
+
+    .widget-pitch {
+        @apply flex min-w-0 flex-1 flex-col gap-1;
+
+        strong {
+            @apply mt-2;
+        }
+    }
+
+    .widget-action {
+        @apply mt-auto self-start whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#1c1f4a];
+    }
+
+    .widget-calendar {
+        @apply flex w-36 flex-none flex-col;
+
+        > b {
+            @apply mb-1 text-[11px] font-semibold text-[#ff9a92] uppercase;
+        }
+    }
+
+    .widget-days {
+        @apply grid flex-1 grid-cols-7 place-items-center text-[10px] font-medium;
+
+        small {
+            @apply text-white/65;
+        }
+
+        span {
+            @apply grid size-[18px] place-items-center rounded-full text-white/55;
+        }
+
+        [data-date] {
+            @apply text-white hover:bg-white hover:text-[#1c1f4a];
+        }
+
+        [data-today="true"] {
+            @apply bg-[#d92d20] font-bold text-white;
+        }
+
+        [data-proposed="true"] {
+            @apply bg-[#7ee787] font-bold text-[#10240f];
+        }
+    }
+
+    .widget-live {
+        @apply flex items-center gap-1.5 font-medium text-[#7ee787];
+
+        &::before {
+            @apply size-2 rounded-full bg-current;
+            content: "";
+        }
+    }
+
     .widget-now {
         @apply col-span-2 cursor-pointer gap-1;
     }
@@ -729,6 +786,14 @@ body {
         .widgets {
             @apply grid-cols-1;
             width: 10rem;
+        }
+
+        .widget-interview {
+            @apply col-span-1 h-auto flex-col;
+        }
+
+        .widget-calendar {
+            @apply h-36 w-full;
         }
 
         .widget-now {
@@ -889,6 +954,126 @@ body {
 
         [role="group"] + [role="group"] {
             @apply mt-1 border-t border-white/20 pt-1;
+        }
+    }
+
+    #interview {
+        --window-top: 6rem;
+        @apply absolute w-3xl left-1/4;
+
+        .interview {
+            @apply grid grid-cols-2;
+        }
+
+        section {
+            @apply p-6;
+        }
+
+        section + section {
+            @apply flex flex-col bg-gray-50;
+        }
+
+        h3 {
+            @apply text-2xl leading-tight font-bold;
+        }
+
+        h3 + p {
+            @apply mt-2 text-sm text-gray-600;
+        }
+
+        h4,
+        label {
+            @apply text-[13px] font-medium text-gray-700;
+        }
+
+        h4 + div {
+            @apply mt-2 mb-5;
+        }
+
+        button:not(#window-controls button) {
+            @apply cursor-pointer disabled:cursor-default;
+        }
+
+        .interview-month {
+            @apply mt-6 mb-3 flex items-center gap-1;
+
+            strong {
+                @apply flex-1 font-semibold first-letter:uppercase;
+            }
+
+            button {
+                @apply rounded-md p-1 hover:bg-gray-100 disabled:bg-transparent disabled:text-gray-300;
+            }
+
+            svg {
+                @apply size-5;
+            }
+        }
+
+        .interview-days {
+            @apply grid grid-cols-7 place-items-center gap-y-1 text-sm;
+
+            span {
+                @apply text-xs text-gray-500;
+            }
+
+            button {
+                @apply size-10 rounded-full font-medium hover:bg-blue-100 disabled:bg-transparent disabled:font-normal disabled:text-gray-400;
+
+                &[data-today="true"] {
+                    @apply text-red-600 ring-1 ring-red-300;
+                }
+
+                &[aria-pressed="true"] {
+                    @apply bg-blue-600 text-white;
+                }
+            }
+        }
+
+        .interview-choices {
+            @apply flex flex-wrap gap-2;
+
+            button {
+                @apply rounded-full bg-white px-3 py-1.5 text-[13px] font-medium ring-1 ring-gray-300 hover:bg-blue-50;
+
+                &[aria-pressed="true"] {
+                    @apply bg-blue-600 text-white ring-blue-600;
+                }
+            }
+        }
+
+        label {
+            @apply mb-3 block;
+        }
+
+        input {
+            @apply mt-1 block w-full rounded-lg bg-white px-3 py-2 text-sm text-gray-900 ring-1 ring-gray-300 outline-none focus:ring-2 focus:ring-blue-500;
+        }
+
+        .interview-summary {
+            @apply mt-auto min-h-10 pt-2 text-[13px] leading-snug text-gray-700;
+        }
+
+        .interview-actions {
+            @apply mt-3 flex flex-wrap gap-2;
+
+            > * {
+                @apply flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium;
+            }
+
+            a,
+            .interview-send {
+                @apply bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-300 disabled:text-gray-600;
+            }
+
+            button:not(.interview-send) {
+                @apply bg-gray-200 hover:bg-gray-300;
+            }
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            @apply outline-2 outline-offset-2 outline-blue-500;
         }
     }
 

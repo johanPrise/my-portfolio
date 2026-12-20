@@ -88,7 +88,10 @@ const techStack = [
 // Apps sans icône fixe dans le dock
 const systemApps = [
     { id: "aboutmac", nameKey: "aboutMac.title", icon: "about-mac.svg" },
+    { id: "interview", nameKey: "interview.title", icon: "calendar.svg" },
 ];
+
+const EMAIL = "prisojohan2@gmail.com";
 
 const socials = [
     {
@@ -110,7 +113,7 @@ const socials = [
         text: "Email",
         icon: "/icons/mail.svg",
         bg: "#4bcb63",
-        link: "mailto:prisojohan2@gmail.com",
+        link: `mailto:${EMAIL}`,
     },
 ];
 
@@ -119,6 +122,7 @@ export {
     techStack,
     dockApps,
     systemApps,
+    EMAIL,
     socials,
 };
 

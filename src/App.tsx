@@ -9,6 +9,7 @@ import useWindowStore from "#store/window.js";
 const Finder = lazy(() => import('#windows/Finder.jsx'));
 const Resume = lazy(() => import('#windows/Resume.jsx'));
 const AboutMac = lazy(() => import('#windows/AboutMac.jsx'));
+const Interview = lazy(() => import('#windows/Interview.jsx'));
 const Safari = lazy(() => import('#windows/Safari.jsx'));
 const Terminal = lazy(() => import('#windows/Terminal.jsx'));
 const Text = lazy(() => import('#windows/Text.jsx'));
@@ -36,6 +37,7 @@ function App() {
             {windows.contact.isOpen && <Suspense fallback={null}><Contact /></Suspense>}
             {windows.photos.isOpen && <Suspense fallback={null}><Photos /></Suspense>}
             {windows.aboutmac.isOpen && <Suspense fallback={null}><AboutMac /></Suspense>}
+            {windows.interview.isOpen && <Suspense fallback={null}><Interview /></Suspense>}
             <Home/>
           </div>
           <MobileExperience />

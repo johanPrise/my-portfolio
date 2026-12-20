@@ -11,6 +11,7 @@ const KEYWORDS = {
     resume: 'cv resume curriculum',
     contact: 'email mail linkedin github alternance work-study',
     aboutmac: 'parcours career formation education experience johan',
+    interview: 'entretien interview rendez-vous rdv meeting calendrier calendar agenda',
     terminal: 'terminal docker skills competences',
     safari: 'safari docs documentation',
 }

@@ -187,7 +187,51 @@
     "education": "Education"
   },
   "widgets": {
+    "pick": "Pick a day",
+    "propose": "Suggest an interview",
+    "available": "Available",
+    "job": "Full‑Stack work‑study",
+    "rhythm": "3 weeks at work, 1 at school",
     "now": "Right now",
     "learning": "Learning"
+  },
+  "interview": {
+    "title": "Interview",
+    "heading": "Just tell me when to come",
+    "intro": "Suggest a day. I’ll check if I can make it and get back to you.",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "time": "What time?",
+    "where": "Where?",
+    "format": {
+      "onsite": "At your office",
+      "video": "Video call",
+      "phone": "By phone"
+    },
+    "company": "Your company (optional)",
+    "detail": {
+      "onsite": "Address",
+      "video": "Video call link",
+      "phone": "Your phone number"
+    },
+    "missingDate": "Pick a day first.",
+    "missingTime": "Now pick a time.",
+    "summary": "Interview on {{date}} at {{time}}.",
+    "sent": "Your mail app is opening with the message ready. All you have to do is send it. Nothing opens? Copy the message.",
+    "send": "Prepare the email",
+    "copy": "Copy message",
+    "copied": "Copied",
+    "copyFailed": "Your browser blocked the copy",
+    "mail": {
+      "subject": "Interview proposal, {{date}} at {{time}}",
+      "hello": "Hello Johan,",
+      "intro": "We would like to invite you to an interview for a work-study position.",
+      "date": "Date:",
+      "time": "Time:",
+      "format": "Format:",
+      "company": "Company:",
+      "colon": ":",
+      "end": "Could you confirm that you can make it?"
+    }
   }
 }

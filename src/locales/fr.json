@@ -187,7 +187,51 @@
     "education": "Formations"
   },
   "widgets": {
+    "pick": "Choisir un jour",
+    "propose": "Proposer un entretien",
+    "available": "Disponible",
+    "job": "Alternance Full‑Stack",
+    "rhythm": "3 sem. entreprise, 1 sem. école",
     "now": "En ce moment",
     "learning": "J’apprends"
+  },
+  "interview": {
+    "title": "Entretien",
+    "heading": "Dites-moi juste quand venir",
+    "intro": "Proposez un jour, je regarde si je peux et je vous réponds.",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "time": "À quelle heure ?",
+    "where": "Où ?",
+    "format": {
+      "onsite": "Dans vos locaux",
+      "video": "En visio",
+      "phone": "Par téléphone"
+    },
+    "company": "Votre entreprise (facultatif)",
+    "detail": {
+      "onsite": "Adresse",
+      "video": "Lien de la visio",
+      "phone": "Votre numéro"
+    },
+    "missingDate": "Choisissez d’abord un jour.",
+    "missingTime": "Il reste à choisir l’heure.",
+    "summary": "Entretien le {{date}} à {{time}}.",
+    "sent": "Votre messagerie s’ouvre avec le message prêt. Il ne reste qu’à l’envoyer. Rien ne s’ouvre ? Copiez le message.",
+    "send": "Préparer l’e-mail",
+    "copy": "Copier le message",
+    "copied": "Copié",
+    "copyFailed": "Copie refusée par le navigateur",
+    "mail": {
+      "subject": "Proposition d’entretien, {{date}} à {{time}}",
+      "hello": "Bonjour Johan,",
+      "intro": "Nous vous proposons un entretien pour une alternance.",
+      "date": "Date :",
+      "time": "Heure :",
+      "format": "Format :",
+      "company": "Entreprise :",
+      "colon": " :",
+      "end": "Pouvez-vous nous confirmer votre présence ?"
+    }
   }
 }
