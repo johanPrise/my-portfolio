@@ -1,5 +1,6 @@
 import React from 'react'
 import {WindowControls} from "#components/index.js";
+import {RESUME_URL} from "#constants/index.js";
 import WindowWrapper from "#hoc/WindowWrapper.jsx";
 import {Download} from "lucide-react";
 import {Document, Page, pdfjs} from "react-pdf";
@@ -17,7 +18,7 @@ const Resume = () => {
             <WindowControls target={"resume"} />
             <h2>Resume.pdf</h2>
 
-            <a href={"files/resume.pdf"}
+            <a href={RESUME_URL}
                download
                className={"cursor-pointer"}
                title={"Download resume"} >
@@ -25,7 +26,7 @@ const Resume = () => {
             </a>
         </div>
 
-            <Document file={"files/resume.pdf"}>
+            <Document file={RESUME_URL}>
                 <Page pageNumber={1}
                       renderTextLayer
                       renderAnnotationLayer />

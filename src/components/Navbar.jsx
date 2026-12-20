@@ -1,5 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next'
 import AppleMenu from '#components/AppleMenu.jsx'
+import useLanguageSwitch from '#hooks/useLanguageSwitch.js'
 import useNow from '#hooks/useNow.js'
 import useSpotlightStore from '#store/spotlight.js'
 import useWindowStore from '#store/window.js'
@@ -33,9 +34,8 @@ const Navbar = () => {
     const { t, i18n } = useTranslation()
     const openWindow = useWindowStore((state) => state.openWindow)
     const openSpotlight = useSpotlightStore((state) => state.open)
+    const { switchLanguage } = useLanguageSwitch()
     const now = useNow()
-
-    const switchLanguage = () => i18n.changeLanguage(i18n.language.startsWith('fr') ? 'en' : 'fr')
 
     return (
         <nav>

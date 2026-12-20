@@ -1,23 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ProtectedImage, WindowControls } from '#components/index.js'
-import { locations } from '#constants/index.js'
+import { IMAGES } from '#constants/images.js'
 import WindowWrapper from '#hoc/WindowWrapper.jsx'
 import useWindowStore from '#store/window.js'
 
 const ALL = 'all'
 const LARGE_COUNT = 4
-
-// Toutes les images d'un dossier et de ses sous-dossiers
-const collectImages = (items, category) => items.flatMap((item) => [
-    ...(item.fileType === 'img' ? [{ id: item.id, name: item.name, imageUrl: item.imageUrl, category }] : []),
-    ...collectImages(item.children ?? [], category),
-])
-
-const IMAGES = [
-    ...collectImages(locations.work.children, 'Projects'),
-    ...collectImages(locations.about.children, 'About'),
-]
 
 const CATEGORIES = [
     { id: ALL, icon: '/icons/gicon1.svg' },

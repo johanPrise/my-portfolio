@@ -33,58 +33,6 @@ const dockApps = [
     },
 ];
 
-const blogPosts = [
-    {
-        id: 1,
-        date: "Ressource",
-        title:
-            "React Documentation - Le guide officiel pour maîtriser React",
-        image: "/images/blog1.png",
-        link: "https://react.dev/learn",
-    },
-    {
-        id: 2,
-        date: "Ressource",
-        title: "Node.js Best Practices - Guide complet des bonnes pratiques Node",
-        image: "/images/blog2.png",
-        link: "https://github.com/goldbergyoni/nodebestpractices",
-    },
-    {
-        id: 3,
-        date: "Ressource",
-        title: "JavaScript.info - Le tutoriel JavaScript moderne et complet",
-        image: "/images/blog3.png",
-        link: "https://javascript.info/",
-    },
-];
-
-const techStack = [
-    {
-        category: "Frontend",
-        items: ["React", "Angular", "HTML/CSS", "Tailwind CSS"],
-    },
-    {
-        category: "Backend",
-        items: ["Node.js", "Express", "NestJS"],
-    },
-    {
-        category: "Langages",
-        items: ["JavaScript", "TypeScript", "Python"],
-    },
-    {
-        category: "Styling",
-        items: ["SCSS", "Tailwind CSS", "WordPress/Elementor"],
-    },
-    {
-        category: "Database",
-        items: ["MongoDB", "NoSQL"],
-    },
-    {
-        category: "Dev Tools",
-        items: ["Git", "Docker", "Postman"],
-    },
-];
-
 // Apps sans icône fixe dans le dock
 const systemApps = [
     { id: "aboutmac", nameKey: "aboutMac.title", icon: "about-mac.svg" },
@@ -92,6 +40,7 @@ const systemApps = [
 ];
 
 const EMAIL = "prisojohan2@gmail.com";
+const RESUME_URL = "/files/resume.pdf";
 
 const socials = [
     {
@@ -118,11 +67,10 @@ const socials = [
 ];
 
 export {
-    blogPosts,
-    techStack,
     dockApps,
     systemApps,
     EMAIL,
+    RESUME_URL,
     socials,
 };
 
