@@ -3,20 +3,13 @@ import { useTranslation } from 'react-i18next'
 import Widgets from '#components/Widgets.jsx'
 import { locations } from '#constants/index.js'
 import useDesktopDrag from '#hooks/useDesktopDrag.js'
-import useLocationStore from '#store/location.js'
-import useWindowStore from '#store/window.js'
+import useOpenItem from '#hooks/useOpenItem.js'
 
 const Home = () => {
     const root = useRef(null)
     const { t } = useTranslation()
-    const setActiveLocation = useLocationStore((state) => state.setActiveLocation)
-    const openWindow = useWindowStore((state) => state.openWindow)
+    const openItem = useOpenItem()
     useDesktopDrag(root)
-
-    const openProject = (project) => {
-        setActiveLocation(project)
-        openWindow('finder')
-    }
 
     return (
         <section id="home" ref={root}>
@@ -26,7 +19,7 @@ const Home = () => {
                     const { Icon, label, colors } = project.shortcut
                     return (
                         <li key={project.id}>
-                            <button type="button" className="desktop-item project-icon" onClick={() => openProject(project)}>
+                            <button type="button" className="desktop-item project-icon" onClick={() => openItem(project)}>
                                 <span style={{ backgroundImage: `linear-gradient(${colors.join(', ')})` }}>
                                     <Icon aria-hidden="true" />
                                 </span>

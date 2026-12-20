@@ -1,9 +1,10 @@
 {
   "search": {
     "label": "Rechercher",
-    "placeholder": "Recherche rapide (Cmd+K)",
+    "placeholder": "Rechercher une app, une techno, un projet",
+    "app": "App",
+    "skill": "Compétence",
     "tooltip": "Recherche rapide : cliquez ici<br/>ou tapez <b>{{shortcut}}</b>",
-    "esc": "esc",
     "noResults": "Aucun résultat"
   },
   "navbar": {

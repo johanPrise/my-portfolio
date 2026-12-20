@@ -3,7 +3,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { useTranslation } from 'react-i18next'
 import { Tooltip } from 'react-tooltip'
-import { dockApps } from '#constants/index.js'
+import { dockApps, systemApps } from '#constants/index.js'
 import useWindowStore, { getFrontWindow } from '#store/window.js'
 import { reducedMotion } from '#utils/motion.js'
 
@@ -11,7 +11,7 @@ import { reducedMotion } from '#utils/motion.js'
 const TILES = [
     { id: 'txtfile', icon: 'txt.png' },
     { id: 'imgfile', icon: 'image.png' },
-    { id: 'aboutmac', icon: 'about-mac.svg', nameKey: 'aboutMac.title' },
+    ...systemApps,
 ]
 
 // Loupe : l'icône sous la souris grandit et monte, ses voisines un peu moins

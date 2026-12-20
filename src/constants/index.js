@@ -85,6 +85,11 @@ const techStack = [
     },
 ];
 
+// Apps sans icône fixe dans le dock
+const systemApps = [
+    { id: "aboutmac", nameKey: "aboutMac.title", icon: "about-mac.svg" },
+];
+
 const socials = [
     {
         id: 1,
@@ -113,6 +118,7 @@ export {
     blogPosts,
     techStack,
     dockApps,
+    systemApps,
     socials,
 };
 

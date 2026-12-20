@@ -7,12 +7,10 @@ import ResourceGrid from '#safari/ResourceGrid.jsx'
 import ResourcePage from '#safari/ResourcePage.jsx'
 import Toolbar from '#safari/Toolbar.jsx'
 import useHistory from '#safari/useHistory.js'
+import { normalize } from '#utils/text.js'
 
 // Adresse interne d'une page : « all », un groupe (« group/backend ») ou une ressource (« doc/react »)
 const HOME = 'all'
-
-// Sans accents ni majuscules, pour la recherche
-const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 const Safari = () => {
     const { t } = useTranslation()

@@ -1,9 +1,10 @@
 {
   "search": {
     "label": "Search",
-    "placeholder": "Quick Search (Cmd+K)",
+    "placeholder": "Search for an app, a skill or a project",
+    "app": "App",
+    "skill": "Skill",
     "tooltip": "Quick Search: click here<br/>or type <b>{{shortcut}}</b>",
-    "esc": "esc",
     "noResults": "No results"
   },
   "navbar": {

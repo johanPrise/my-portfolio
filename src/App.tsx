@@ -17,44 +17,13 @@ const Contact = lazy(() => import('#windows/Contact.jsx'));
 const Photos = lazy(() => import('#windows/Photos.jsx'));
 
 function App() {
-  const { openWindow, windows } = useWindowStore();
-
-  // Ouvre la bonne fenêtre selon le type d'item
-  const handleSpotlightSelect = (item: any) => {
-    if (!item) return;
-    if (item.fileType === 'img') {
-      openWindow('imgfile', item);
-    } else if (item.fileType === 'txt') {
-      openWindow('txtfile', item);
-    } else if (item.fileType === 'pdf') {
-      openWindow('resume');
-    } else if (item.type === 'folder' && item.parent === 'Work') {
-      openWindow('finder');
-    } else if (item.type === 'folder' && item.parent === 'About me') {
-      openWindow('finder');
-    } else if (item.type === 'about') {
-      openWindow('finder');
-    } else if (item.type === 'work') {
-      openWindow('finder');
-    } else if (item.type === 'resume') {
-      openWindow('resume');
-    } else if (item.type === 'photos') {
-      openWindow('photos');
-    } else if (item.type === 'contact') {
-      openWindow('contact');
-    } else if (item.type === 'terminal') {
-      openWindow('terminal');
-    } else if (item.type === 'safari') {
-      openWindow('safari');
-    }
-  };
+  const { windows } = useWindowStore();
 
   return (
         <main>
           <div className="desktop-experience">
             <Wallpaper />
-            {/* @ts-ignore */}
-            <SpotlightSearch onSelect={handleSpotlightSelect} />
+            <SpotlightSearch />
             <Navbar />
             <Welcome />
             <Dock />

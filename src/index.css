@@ -781,6 +781,100 @@ body {
         backdrop-filter: blur(30px) saturate(1.8);
     }
 
+    .spotlight-layer {
+        @apply fixed inset-0 z-[9999] flex items-start justify-center px-4 pt-[20vh];
+    }
+
+    .spotlight {
+        @apply w-full max-w-3xl overflow-hidden rounded-[1.75rem];
+        animation: spotlight-in 260ms cubic-bezier(0.32, 0.72, 0, 1);
+
+        > p {
+            @apply border-t border-white/15 p-5 text-center text-white/70;
+        }
+    }
+
+    @keyframes spotlight-in {
+        from {
+            opacity: 0;
+            transform: scale(0.94);
+        }
+    }
+
+    .spotlight-field {
+        @apply flex h-16 items-center gap-3.5 px-5;
+
+        svg {
+            @apply size-6 flex-none text-white/70;
+        }
+
+        input {
+            @apply min-w-0 flex-1 bg-transparent text-xl caret-blue-400 outline-none placeholder:text-white/55;
+        }
+
+        button {
+            @apply cursor-pointer rounded-md bg-white/15 px-2 py-0.5 text-xs text-white/80 hover:bg-white/25;
+        }
+    }
+
+    .spotlight-apps {
+        @apply grid grid-cols-8 gap-1 border-t border-white/15 p-3;
+
+        button {
+            @apply flex cursor-pointer flex-col items-center gap-1.5 rounded-xl px-1 py-2 text-center text-xs leading-tight text-white/90 hover:bg-white/12;
+        }
+
+        img {
+            @apply size-11 object-contain;
+        }
+    }
+
+    .spotlight-results {
+        @apply max-h-[50vh] overflow-y-auto border-t border-white/15 p-2;
+
+        li {
+            @apply flex h-12 cursor-pointer items-center gap-3 rounded-xl px-3;
+
+            &[aria-selected="true"] {
+                @apply bg-blue-600;
+            }
+        }
+
+        span {
+            @apply grid size-8 flex-none place-items-center rounded-lg;
+        }
+
+        img {
+            @apply size-7 object-contain;
+        }
+
+        .spotlight-logo img {
+            @apply size-5;
+        }
+
+        strong {
+            @apply min-w-0 flex-1 truncate text-[15px] font-medium;
+        }
+
+        small {
+            @apply text-xs text-white/70;
+        }
+
+        [aria-selected="true"] small {
+            @apply text-white;
+        }
+    }
+
+    .spotlight button:focus-visible {
+        @apply outline-2 outline-white;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .spotlight {
+            animation: none;
+        }
+    }
+
     .apple-menu-list {
         @apply absolute top-full left-0 mt-2 flex w-56 flex-col items-stretch gap-0 rounded-xl p-1.5 text-sm;
         text-shadow: none;

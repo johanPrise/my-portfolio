@@ -3,23 +3,15 @@ import { useTranslation } from 'react-i18next'
 import { WindowControls } from '#components/index.js'
 import { locations } from '#constants/index.js'
 import WindowWrapper from '#hoc/WindowWrapper.jsx'
+import useOpenItem from '#hooks/useOpenItem.js'
 import useLocationStore from '#store/location.js'
-import useWindowStore from '#store/window.js'
 
 const Finder = () => {
-    const openWindow = useWindowStore((state) => state.openWindow)
     const { activeLocation, setActiveLocation } = useLocationStore()
+    const openItem = useOpenItem()
     const { t } = useTranslation()
 
     const getName = ({ name, nameKey }) => (nameKey ? t(nameKey) : name)
-
-    const openItem = (item) => {
-        if (item.kind === 'folder') setActiveLocation(item)
-        else if (item.fileType === 'pdf') openWindow('resume')
-        else if (item.fileType === 'txt') openWindow('txtfile', item)
-        else if (item.fileType === 'img') openWindow('imgfile', item)
-        else if (item.href) window.open(item.href, '_blank')
-    }
 
     const renderList = (title, items) => (
         <div>
