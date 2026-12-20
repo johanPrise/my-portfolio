@@ -19,8 +19,22 @@
     "work": "Travail"
   },
   "safari": {
-    "title": "Ma Veille Tech",
-    "subtitle": "Ressources que je recommande"
+    "title": "Ma veille tech",
+    "subtitle": "Les docs de ma stack, rangées par techno. Chaque fiche montre où je m’en suis servi.",
+    "favorites": "Favoris",
+    "byTech": "Par techno",
+    "all": "Tout",
+    "search": "Chercher une techno ou un site",
+    "clear": "Effacer la recherche",
+    "noResult": "Aucune ressource pour « {{query}} ».",
+    "back": "Page précédente",
+    "forward": "Page suivante",
+    "sidebar": "Barre latérale",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "copyFailed": "Copie refusée par le navigateur",
+    "open": "Ouvrir le site",
+    "practice": "{{name}} en pratique"
   },
   "contact": {
     "heading": "Connectons-nous !",
@@ -125,5 +139,13 @@
     "minimize": "Réduire dans le dock",
     "maximize": "Agrandir la fenêtre",
     "restore": "Rétablir la taille"
+  },
+  "skills": {
+    "production": "En entreprise",
+    "project": "Projet",
+    "learning": "J’apprends",
+    "assistant": "Outil d’IA",
+    "learningText": "En cours d’apprentissage : pas encore utilisé en entreprise.",
+    "doc": "Documentation officielle"
   }
 }

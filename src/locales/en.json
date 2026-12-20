@@ -19,8 +19,22 @@
     "work": "Work"
   },
   "safari": {
-    "title": "My Tech Watch",
-    "subtitle": "Resources I recommend"
+    "title": "My tech watch",
+    "subtitle": "The docs behind my stack, sorted by tech. Open a page to see where I used it.",
+    "favorites": "Favorites",
+    "byTech": "By tech",
+    "all": "All",
+    "search": "Search a tech or a site",
+    "clear": "Clear search",
+    "noResult": "No resource for “{{query}}”.",
+    "back": "Previous page",
+    "forward": "Next page",
+    "sidebar": "Sidebar",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Your browser blocked the copy",
+    "open": "Open website",
+    "practice": "{{name}} in practice"
   },
   "contact": {
     "heading": "Let's connect!",
@@ -125,5 +139,13 @@
     "minimize": "Minimize to dock",
     "maximize": "Maximize window",
     "restore": "Restore size"
+  },
+  "skills": {
+    "production": "On the job",
+    "project": "Project",
+    "learning": "Learning",
+    "assistant": "AI tool",
+    "learningText": "Currently learning: not used on the job yet.",
+    "doc": "Official documentation"
   }
 }
