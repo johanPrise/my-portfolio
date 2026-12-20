@@ -24,9 +24,17 @@ export const createMail = ({ longDate, time, format, company, detail }, t) => {
         t('interview.mail.end'),
     ].join('\r\n')
 
+    const to = encodeURIComponent(EMAIL)
+    const encodedSubject = encodeURIComponent(subject)
+    const encodedBody = encodeURIComponent(body)
+
     return {
-        href: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-        // Pour les visiteurs sans messagerie installée
+        // Sans messagerie installée, un lien mailto ne fait rien : Gmail et Outlook s'ouvrent dans le navigateur
+        links: {
+            gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${encodedSubject}&body=${encodedBody}`,
+            outlook: `https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${encodedSubject}&body=${encodedBody}`,
+            app: `mailto:${EMAIL}?subject=${encodedSubject}&body=${encodedBody}`,
+        },
         text: `${EMAIL}\n${subject}\n\n${body}`,
     }
 }

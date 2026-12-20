@@ -12,6 +12,8 @@ import { formatDate, fromIso } from '#utils/date.js'
 const TIMES = ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00', '17:00']
 const FORMATS = ['onsite', 'video', 'phone']
 
+const MAIL_APPS = ['gmail', 'outlook', 'app']
+
 const COPY_FEEDBACK = {
     idle: { Icon: Copy, label: 'interview.copy' },
     copied: { Icon: Check, label: 'interview.copied' },
@@ -32,8 +34,6 @@ const Interview = () => {
         if (mail) return t('interview.summary', { date: longDate, time })
         return t(date ? 'interview.missingTime' : 'interview.missingDate')
     }
-
-    const sendContent = <><Send aria-hidden="true" size={16} /> {t('interview.send')}</>
 
     return (
         <>
@@ -78,14 +78,28 @@ const Interview = () => {
                     <div className="interview-actions">
                         {mail ? (
                             <>
-                                <a href={mail.href} onClick={() => update({ isSent: true })}>{sendContent}</a>
+                                <p>{t('interview.sendWith')}</p>
+                                {MAIL_APPS.map((app) => (
+                                    <a
+                                        key={app}
+                                        href={mail.links[app]}
+                                        // La messagerie installée s'ouvre à part : pas de nouvel onglet vide
+                                        target={app === 'app' ? undefined : '_blank'}
+                                        rel="noreferrer"
+                                        onClick={() => update({ isSent: true })}
+                                    >
+                                        {t(`interview.mailApp.${app}`)}
+                                    </a>
+                                ))}
                                 <button type="button" onClick={() => copy(mail.text)}>
                                     <CopyIcon aria-hidden="true" size={16} />
                                     {t(copyLabel)}
                                 </button>
                             </>
                         ) : (
-                            <button type="button" className="interview-send" disabled>{sendContent}</button>
+                            <button type="button" className="interview-send" disabled>
+                                <Send aria-hidden="true" size={16} /> {t('interview.send')}
+                            </button>
                         )}
                     </div>
                 </section>

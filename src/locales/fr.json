@@ -225,8 +225,14 @@
     "missingDate": "Choisissez d’abord un jour.",
     "missingTime": "Il reste à choisir l’heure.",
     "summary": "Entretien le {{date}} à {{time}}.",
-    "sent": "Votre messagerie s’ouvre avec le message prêt. Il ne reste qu’à l’envoyer. Rien ne s’ouvre ? Copiez le message.",
+    "sent": "Le message est prêt dans votre messagerie : il ne reste qu’à l’envoyer. Rien ne s’ouvre ? Essayez un autre bouton ou copiez le message.",
     "send": "Préparer l’e-mail",
+    "sendWith": "Envoyer avec",
+    "mailApp": {
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "app": "Autre messagerie"
+    },
     "copy": "Copier le message",
     "copied": "Copié",
     "copyFailed": "Copie refusée par le navigateur",
