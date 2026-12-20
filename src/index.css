@@ -110,10 +110,33 @@ body {
     }
 
     #dock {
-        @apply absolute bottom-5 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
+        @apply absolute bottom-3 left-1/2 -translate-x-1/2 z-[5000] select-none max-sm:hidden;
 
         .dock-container {
-            @apply bg-white/20 backdrop-blur-md justify-between rounded-2xl p-1.5 flex items-end gap-1.5;
+            @apply justify-between rounded-[1.4rem] px-2.5 pt-2 pb-3 flex items-end gap-2;
+            background: linear-gradient(160deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.08) 60%), rgb(255 255 255 / 0.14);
+            box-shadow:
+                inset 1px 1.5px 1px -0.5px rgb(255 255 255 / 0.7),
+                inset -1px -1.5px 1px -0.5px rgb(255 255 255 / 0.4),
+                0 0 0 0.5px rgb(0 0 0 / 0.2),
+                0 10px 30px rgb(0 0 0 / 0.25);
+            backdrop-filter: blur(14px) saturate(1.6);
+        }
+
+        .dock-dot {
+            @apply absolute -bottom-2 left-1/2 size-1 -translate-x-1/2 rounded-full bg-white;
+        }
+
+        .dock-separator {
+            @apply self-stretch w-px mx-1 bg-white/35;
+        }
+
+        .dock-tile {
+            @apply size-14 p-1.5 cursor-pointer;
+
+            img {
+                @apply size-full object-contain;
+            }
         }
 
         .tooltip {
@@ -129,48 +152,107 @@ body {
         }
     }
 
-    #window-controls {
-        @apply flex gap-2;
+    /* Style commun à toutes les fenêtres */
+    .mac-window {
+        @apply absolute bg-white text-gray-900 rounded-2xl overflow-hidden;
+        max-width: calc(100vw - 2rem);
+        top: var(--window-top);
+        /* S'arrête au-dessus du dock */
+        max-height: calc(100dvh - var(--window-top) - 6.5rem);
+        box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.2);
+        transition: box-shadow 200ms ease;
 
-        .close {
-            @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer;
-
-            &:hover {
-                @apply bg-[#e5574e];
-            }
-
-            &:focus-visible {
-                @apply outline-none ring-2 ring-[#ff6157] ring-offset-2 ring-offset-white;
-            }
+        &[open] {
+            @apply flex flex-col;
         }
 
-        .minimize {
-            @apply size-3.5 rounded-full bg-[#ffc030] cursor-pointer;
-
-            &:hover {
-                @apply bg-[#e6ad2b];
-            }
-
-            &:focus-visible {
-                @apply outline-none ring-2 ring-[#ffc030] ring-offset-2 ring-offset-white;
-            }
+        &[data-active="true"] {
+            box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.35), 0 24px 60px rgb(0 0 0 / 0.42);
         }
 
-        .maximize {
-            @apply size-3.5 rounded-full bg-[#2acb42] cursor-pointer;
+        > :not(#window-header) {
+            @apply flex-auto min-h-0 overflow-auto;
+        }
 
-            &:hover {
-                @apply bg-[#26b73b];
-            }
-
-            &:focus-visible {
-                @apply outline-none ring-2 ring-[#2acb42] ring-offset-2 ring-offset-white;
-            }
+        .sidebar {
+            @apply m-2 rounded-xl bg-gray-100;
         }
     }
 
+    .genie-stage {
+        @apply fixed inset-0 overflow-hidden pointer-events-none;
+        z-index: 4000;
+
+        > div {
+            @apply absolute top-0 left-0 overflow-hidden;
+            transform-origin: 0 0;
+            will-change: transform;
+        }
+
+        /* Le flou et les transitions, recopiés dans chaque bande, figeraient la page */
+        * {
+            backdrop-filter: none !important;
+            transition: none !important;
+        }
+    }
+
+    #window-controls {
+        @apply flex gap-2 relative z-10;
+
+        button {
+            @apply relative size-3 rounded-full cursor-pointer;
+
+            /* Zone de clic plus large que le bouton */
+            &::after {
+                @apply absolute -inset-1;
+                content: "";
+            }
+
+            &:focus-visible {
+                @apply outline-2 outline-offset-2 outline-blue-500;
+            }
+        }
+
+        svg {
+            @apply size-full opacity-0;
+            fill: none;
+            stroke: rgb(0 0 0 / 0.6);
+            stroke-width: 1.3;
+            stroke-linecap: round;
+        }
+
+        &:hover svg,
+        button:focus-visible svg {
+            @apply opacity-100;
+        }
+
+        .close {
+            @apply bg-[#ff6157];
+        }
+
+        .minimize {
+            @apply bg-[#ffc030];
+        }
+
+        .maximize {
+            @apply bg-[#2acb42];
+        }
+    }
+
+    .mac-window[data-active="false"] #window-controls:not(:hover) button {
+        @apply bg-gray-400/60;
+    }
+
     #window-header {
-        @apply flex items-center justify-between px-4 py-3 rounded-t-lg bg-gray-50 border-b border-gray-200 select-none text-sm text-gray-400;
+        @apply relative flex flex-none items-center justify-between h-12 px-4 bg-white border-b border-black/8 select-none text-sm text-gray-500 cursor-grab active:cursor-grabbing;
+
+        h2 {
+            @apply absolute left-1/2 -translate-x-1/2 max-w-[60%] truncate text-[13px] font-semibold text-gray-800 pointer-events-none;
+        }
+    }
+
+    .mac-window[data-maximized="true"] #window-header {
+        @apply cursor-default;
     }
 
     #safari {
@@ -370,11 +452,8 @@ body {
     }
 
     #contact {
-        @apply max-w-2xl absolute top-60 left-5/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-
-        h2 {
-            @apply font-bold text-sm text-center w-full;
-        }
+        --window-top: 13rem;
+        @apply w-2xl absolute left-4/12;
 
         h3 {
             @apply text-xl font-semibold;
@@ -398,10 +477,11 @@ body {
     }
 
     #photos {
-        @apply max-w-3xl absolute top-96 left-1/2 -translate-y-1/2 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        --window-top: 7rem;
+        @apply w-3xl absolute left-1/4;
 
         .sidebar {
-            @apply w-3/12 flex-none bg-gray-50 border-r border-gray-200 flex flex-col p-5;
+            @apply w-3/12 flex-none flex flex-col p-3;
 
             h2 {
                 @apply text-xs font-medium text-gray-400 mb-1;
@@ -410,10 +490,6 @@ body {
             ul {
                 li {
                     @apply flex space-y-1 items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-colors;
-
-                    &:first-child {
-                        @apply bg-blue-100 text-blue-700;
-                    }
 
                     img {
                         @apply w-4;
@@ -429,10 +505,16 @@ body {
         .gallery {
             @apply p-5;
 
-            ul {
-                @apply grid grid-cols-5 grid-rows-5 gap-2.5;
+            > ul:first-child {
+                @apply grid grid-cols-5 grid-rows-5 gap-2.5 aspect-[4/3];
 
                 li {
+                    @apply min-h-0;
+
+                    > div {
+                        @apply size-full;
+                    }
+
                     img {
                         @apply size-full object-cover rounded-lg;
                     }
@@ -449,7 +531,7 @@ body {
                         @apply row-start-4 row-span-2 col-start-3 col-span-3;
                     }
 
-                    &:last-child {
+                    &:nth-child(4) {
                         @apply row-start-4 row-span-2 col-start-1 col-span-2;
                     }
                 }
@@ -458,20 +540,20 @@ body {
     }
 
     #resume {
-        @apply w-fit h-fit absolute top-16 left-7/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        --window-top: 3.5rem;
+        @apply w-[612px] h-[890px] absolute left-5/12;
 
-        #window-header {
-            h2 {
-                @apply font-bold text-sm text-center flex-1;
-            }
+        .react-pdf__Page {
+            @apply mx-auto w-fit;
         }
     }
 
     #finder {
-        @apply absolute w-3xl h-[70vh] left-40 top-20 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl;
+        --window-top: 5rem;
+        @apply absolute w-3xl h-[70vh] left-52;
 
         .sidebar {
-            @apply w-48 bg-gray-50 border-r border-gray-200 flex flex-col p-5 space-y-3 overflow-y-auto h-full;
+            @apply w-48 flex flex-col p-3 space-y-3 overflow-y-auto;
 
             h3 {
                 @apply text-xs font-medium text-gray-400 mb-1;
@@ -495,7 +577,7 @@ body {
         }
 
         .content {
-            @apply flex-1 p-8 bg-white max-w-2xl relative;
+            @apply flex-1 p-8 bg-white relative;
 
             li {
                 @apply absolute flex items-center flex-col gap-3;
@@ -512,15 +594,13 @@ body {
     }
 
     #txtfile {
-        @apply w-md absolute top-36 right-32 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-
-        h2 {
-            @apply font-bold text-sm text-center w-full;
-        }
+        --window-top: 9rem;
+        @apply w-md absolute right-32 left-auto;
     }
 
     #imgfile {
-        @apply w-xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        --window-top: 10rem;
+        @apply w-xl absolute left-2/12;
 
         #window-header {
             p {

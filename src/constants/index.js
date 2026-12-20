@@ -38,45 +38,33 @@ const navIcons = [
 const dockApps = [
     {
         id: "finder",
-        name: "Portfolio", 
         nameKey: "dock.portfolio",
         icon: "finder.png",
-        canOpen: true,
     },
     {
         id: "safari",
-        name: "Veille Tech", 
         nameKey: "dock.veille",
         icon: "safari.png",
-        canOpen: true,
     },
     {
         id: "photos",
-        name: "Gallery", 
         nameKey: "dock.gallery",
         icon: "photos.png",
-        canOpen: true,
     },
     {
         id: "contact",
-        name: "Contact", 
         nameKey: "dock.contact",
         icon: "contact.png",
-        canOpen: true,
     },
     {
         id: "terminal",
-        name: "Skills", 
         nameKey: "dock.skills",
         icon: "terminal.png",
-        canOpen: true,
     },
     {
         id: "trash",
-        name: "Fun Zone", 
         nameKey: "dock.funzone",
         icon: "trash.png",
-        canOpen: true,
     },
 ];
 
@@ -145,7 +133,7 @@ const socials = [
         text: "LinkedIn",
         icon: "/icons/linkedin.svg",
         bg: "#0077b5",
-        link: "http://www.linkedin.com/in/johan-yorick-priso-1ba271285",
+        link: "https://www.linkedin.com/in/johan-yorick-priso-1ba271285",
     },
     {
         id: 3,
@@ -156,35 +144,6 @@ const socials = [
     },
 ];
 
-const photosLinks = [
-    {
-        id: 1,
-        icon: "/icons/gicon1.svg",
-        title: "Library",
-    },
-    {
-        id: 2,
-        icon: "/icons/gicon2.svg",
-        title: "Memories",
-    },
-    {
-        id: 3,
-        icon: "/icons/file.svg",
-        title: "Places",
-    },
-    {
-        id: 4,
-        icon: "/icons/gicon4.svg",
-        title: "People",
-    },
-    {
-        id: 5,
-        icon: "/icons/gicon5.svg",
-        title: "Favorites",
-    },
-];
-
-
 export {
     navLinks,
     navIcons,
@@ -192,7 +151,6 @@ export {
     blogPosts,
     techStack,
     socials,
-    photosLinks,
 };
 
 const WORK_LOCATION = {
@@ -376,8 +334,6 @@ const RESUME_LOCATION = {
             icon: "/images/pdf.png",
             kind: "file",
             fileType: "pdf",
-            // you can add `href` if you want to open a hosted resume
-            // href: "/your/resume/path.pdf",
         },
     ],
 };
@@ -417,19 +373,3 @@ export const locations = {
     resume: RESUME_LOCATION,
     trash: TRASH_LOCATION,
 };
-
-const INITIAL_Z_INDEX = 1000;
-
-const WINDOW_CONFIG = {
-    finder: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    contact: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    resume: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    safari: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    photos: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    terminal: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    txtfile: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    imgfile: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-    trash: { isOpen: false,  zIndex: INITIAL_Z_INDEX, data: null },
-};
-
-export { INITIAL_Z_INDEX, WINDOW_CONFIG };

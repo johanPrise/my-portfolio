@@ -1,6 +1,6 @@
 {
   "search": {
-     "placeholder": "Recherche rapide (Cmd+K)",
+    "placeholder": "Recherche rapide (Cmd+K)",
     "tooltip": "Recherche rapide : cliquez ici<br/>ou tapez <b>{{shortcut}}</b>",
     "esc": "esc",
     "noResults": "Aucun résultat"
@@ -23,6 +23,8 @@
     "subtitle": "Ressources que je recommande"
   },
   "contact": {
+    "heading": "Connectons-nous !",
+    "text": "Une idée de projet ? Un bug à résoudre ? Ou juste envie de parler tech ? Je suis disponible !",
     "title": "Me Contacter"
   },
   "terminal": {
@@ -31,8 +33,11 @@
     "technologies": "Technologies"
   },
   "photos": {
-    "title": "Catégories",
-    "noImage": "Aucune image dans cette catégorie"
+    "all": "Toutes",
+    "Projects": "Projets",
+    "About": "À propos",
+    "gallery": "Galerie",
+    "title": "Catégories"
   },
   "trash": {
     "welcome": "Bienvenue dans ma zone secrète de dev"
@@ -114,5 +119,11 @@
     "resume": "CV",
     "work": "Projets",
     "about": "À Propos"
+  },
+  "window": {
+    "close": "Fermer la fenêtre",
+    "minimize": "Réduire dans le dock",
+    "maximize": "Agrandir la fenêtre",
+    "restore": "Rétablir la taille"
   }
 }

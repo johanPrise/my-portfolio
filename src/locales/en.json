@@ -23,6 +23,8 @@
     "subtitle": "Resources I recommend"
   },
   "contact": {
+    "heading": "Let's connect!",
+    "text": "A project idea? A bug to solve? Or just want to talk tech? I'm available!",
     "title": "Contact Me"
   },
   "terminal": {
@@ -31,8 +33,11 @@
     "technologies": "Technologies"
   },
   "photos": {
-    "title": "Categories",
-    "noImage": "No image in this category"
+    "all": "All",
+    "Projects": "Projects",
+    "About": "About me",
+    "gallery": "Gallery",
+    "title": "Categories"
   },
   "trash": {
     "welcome": "Welcome to my secret dev zone"
@@ -114,5 +119,11 @@
     "resume": "Resume",
     "work": "Work",
     "about": "About Me"
+  },
+  "window": {
+    "close": "Close window",
+    "minimize": "Minimize to dock",
+    "maximize": "Maximize window",
+    "restore": "Restore size"
   }
 }
