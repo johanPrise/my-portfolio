@@ -16,16 +16,18 @@ await i18n.init({
 const DRAFT = { longDate: 'lundi 4 janvier 2027', time: '10:00', format: 'onsite', company: '', detail: '' }
 const readLink = (href) => Object.fromEntries(new URL(href).searchParams)
 
-test('les caractères spéciaux arrivent intacts dans la messagerie', () => {
-    const { href } = createMail({ ...DRAFT, company: 'Café & Co "50%"', detail: '12 rue de l’Été #3' }, i18n.t)
-    const { subject, body } = readLink(href)
-    assert.equal(subject, 'Proposition d’entretien, lundi 4 janvier 2027 à 10:00')
-    assert.match(body, /Entreprise\s: Café & Co "50%"\r\n/)
-    assert.match(body, /Adresse\s: 12 rue de l’Été #3\r\n/)
+test('les caractères spéciaux arrivent intacts dans chaque messagerie', () => {
+    const { links } = createMail({ ...DRAFT, company: 'Café & Co "50%"', detail: '12 rue de l’Été #3' }, i18n.t)
+    for (const href of Object.values(links)) {
+        const { subject, su, body } = readLink(href)
+        assert.equal(subject ?? su, 'Proposition d’entretien, lundi 4 janvier 2027 à 10:00')
+        assert.match(body, /Entreprise\s: Café & Co "50%"\r\n/)
+        assert.match(body, /Adresse\s: 12 rue de l’Été #3\r\n/)
+    }
 })
 
 test('les champs facultatifs laissés vides ne sont pas écrits', () => {
-    const { body } = readLink(createMail({ ...DRAFT, company: '   ' }, i18n.t).href)
+    const { body } = readLink(createMail({ ...DRAFT, company: '   ' }, i18n.t).links.app)
     assert.doesNotMatch(body, /Entreprise|Adresse/)
 })
 

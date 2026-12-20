@@ -225,8 +225,14 @@
     "missingDate": "Pick a day first.",
     "missingTime": "Now pick a time.",
     "summary": "Interview on {{date}} at {{time}}.",
-    "sent": "Your mail app is opening with the message ready. All you have to do is send it. Nothing opens? Copy the message.",
+    "sent": "The message is ready in your mailbox: all you have to do is send it. Nothing opens? Try another button or copy the message.",
     "send": "Prepare the email",
+    "sendWith": "Send with",
+    "mailApp": {
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "app": "Other mail app"
+    },
     "copy": "Copy message",
     "copied": "Copied",
     "copyFailed": "Your browser blocked the copy",
